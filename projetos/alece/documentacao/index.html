@@ -1,2 +1,1148 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>ALECE — Documentação técnica</title><link href="assets/identidade/favicon_original.svg" rel="icon"/><link href="assets/documentacao.css" rel="stylesheet"/></head><body><header><div class="bar"><a class="brand" href="index.html"><img alt="Ícone ALECE" src="assets/identidade/favicon_original.svg"/>ALECE · Documentação</a><div class="nav-actions"><a class="button" href="../">Voltar ao site</a><a class="button" href="../teste/">Live teste</a><a class="button" href="manual.html">Manual</a><a class="button" href="INDICE.md">Markdown</a><button aria-label="Alternar tema" data-theme-toggle="" type="button">Claro / Escuro</button></div></div></header><main><section class="hero"><img alt="ALECE Finance" src="assets/identidade/logo_horizontal_derivado.svg"/><h1>Documentação técnica consolidada</h1><p class="subtitle">Arquitetura, MVT/MVC, stack, domínio financeiro, diagramas, modelos de dados, segurança, deploy, qualidade e operação. Documentos técnicos consolidados e inventários de código. Snapshot de 25/10/2026: alguns itens históricos podem diferir do código atual; confira no repositório.</p><div class="stats"><span>30 capítulos</span><span>12 diagramas novos</span><span>26 modelos ORM</span><span>219 campos</span><span>100 chamadas path literais</span></div><p><a class="button" href="manual.html">Abrir manual completo</a> <a class="button" href="REGISTRO_DAS_FONTES.md">Ver metodologia e fontes</a></p></section><h2>Capítulos por área</h2><div class="tiles"><a class="tile" href="manual.html#01_PRODUTO-01_IDENTIDADE_ESCOPO"><strong>Produto</strong><small>2 capítulos · Identidade, propósito e contrato do produto</small></a><a class="tile" href="manual.html#02_ARQUITETURA-01_ESTILO_CAMADAS"><strong>Arquitetura</strong><small>3 capítulos · Estilo arquitetural e fronteiras</small></a><a class="tile" href="manual.html#03_DOMINIO-01_GLOSSARIO_INVARIANTES"><strong>Domínio financeiro</strong><small>7 capítulos · Glossário financeiro e invariantes</small></a><a class="tile" href="manual.html#04_DADOS-01_MODELO_RELACIONAL"><strong>Modelagem de dados</strong><small>3 capítulos · Modelagem de dados: conceitos, relacionamentos e integridade</small></a><a class="tile" href="manual.html#05_INTERFACE-01_DESIGN_SYSTEM"><strong>Interface e rotas</strong><small>3 capítulos · Design system e experiência responsiva</small></a><a class="tile" href="manual.html#06_SEGURANCA-01_MODELO_AMEACAS"><strong>Segurança</strong><small>2 capítulos · Segurança: ativos, ameaças e controles</small></a><a class="tile" href="manual.html#07_OPERACOES-01_IMPLANTACAO_SELF_HOST"><strong>Operação e deploy</strong><small>5 capítulos · Implantação self-hosted e infraestrutura</small></a><a class="tile" href="manual.html#08_QUALIDADE-01_ESTRATEGIA_TESTES"><strong>Qualidade e testes</strong><small>3 capítulos · Estratégia de testes: qualidade funcional e estabilidade</small></a><a class="tile" href="manual.html#09_DECISOES-01_ADRS_E_STATUS"><strong>Decisões e roadmap</strong><small>2 capítulos · Decisões de arquitetura e estado das evidências</small></a></div><h2>Diagramas em SVG</h2><div class="gallery"><figure><a href="diagramas/01_contexto_sistema.svg"><img alt="Diagrama 01 contexto sistema" src="diagramas/01_contexto_sistema.svg"/></a><figcaption>01 contexto sistema</figcaption><a href="diagramas/01_contexto_sistema.mmd">Mermaid</a> · <a href="diagramas/01_contexto_sistema.dot">Graphviz DOT</a></figure><figure><a href="diagramas/02_deploy_containers.svg"><img alt="Diagrama 02 deploy containers" src="diagramas/02_deploy_containers.svg"/></a><figcaption>02 deploy containers</figcaption><a href="diagramas/02_deploy_containers.mmd">Mermaid</a> · <a href="diagramas/02_deploy_containers.dot">Graphviz DOT</a></figure><figure><a href="diagramas/03_camadas_mvt.svg"><img alt="Diagrama 03 camadas mvt" src="diagramas/03_camadas_mvt.svg"/></a><figcaption>03 camadas mvt</figcaption><a href="diagramas/03_camadas_mvt.mmd">Mermaid</a> · <a href="diagramas/03_camadas_mvt.dot">Graphviz DOT</a></figure><figure><a href="diagramas/04_modelo_entidades.svg"><img alt="Diagrama 04 modelo entidades" src="diagramas/04_modelo_entidades.svg"/></a><figcaption>04 modelo entidades</figcaption><a href="diagramas/04_modelo_entidades.mmd">Mermaid</a> · <a href="diagramas/04_modelo_entidades.dot">Graphviz DOT</a></figure><figure><a href="diagramas/05_permissoes_acesso.svg"><img alt="Diagrama 05 permissoes acesso" src="diagramas/05_permissoes_acesso.svg"/></a><figcaption>05 permissoes acesso</figcaption><a href="diagramas/05_permissoes_acesso.mmd">Mermaid</a> · <a href="diagramas/05_permissoes_acesso.dot">Graphviz DOT</a></figure><figure><a href="diagramas/06_importacao_conciliacao.svg"><img alt="Diagrama 06 importacao conciliacao" src="diagramas/06_importacao_conciliacao.svg"/></a><figcaption>06 importacao conciliacao</figcaption><a href="diagramas/06_importacao_conciliacao.mmd">Mermaid</a> · <a href="diagramas/06_importacao_conciliacao.dot">Graphviz DOT</a></figure><figure><a href="diagramas/07_pagamento_estorno.svg"><img alt="Diagrama 07 pagamento estorno" src="diagramas/07_pagamento_estorno.svg"/></a><figcaption>07 pagamento estorno</figcaption><a href="diagramas/07_pagamento_estorno.mmd">Mermaid</a> · <a href="diagramas/07_pagamento_estorno.dot">Graphviz DOT</a></figure><figure><a href="diagramas/08_startup_saude.svg"><img alt="Diagrama 08 startup saude" src="diagramas/08_startup_saude.svg"/></a><figcaption>08 startup saude</figcaption><a href="diagramas/08_startup_saude.mmd">Mermaid</a> · <a href="diagramas/08_startup_saude.dot">Graphviz DOT</a></figure><figure><a href="diagramas/09_backup_portavel.svg"><img alt="Diagrama 09 backup portavel" src="diagramas/09_backup_portavel.svg"/></a><figcaption>09 backup portavel</figcaption><a href="diagramas/09_backup_portavel.mmd">Mermaid</a> · <a href="diagramas/09_backup_portavel.dot">Graphviz DOT</a></figure><figure><a href="diagramas/10_ia_exclusiva.svg"><img alt="Diagrama 10 ia exclusiva" src="diagramas/10_ia_exclusiva.svg"/></a><figcaption>10 ia exclusiva</figcaption><a href="diagramas/10_ia_exclusiva.mmd">Mermaid</a> · <a href="diagramas/10_ia_exclusiva.dot">Graphviz DOT</a></figure><figure><a href="diagramas/11_testes_cicd.svg"><img alt="Diagrama 11 testes cicd" src="diagramas/11_testes_cicd.svg"/></a><figcaption>11 testes cicd</figcaption><a href="diagramas/11_testes_cicd.mmd">Mermaid</a> · <a href="diagramas/11_testes_cicd.dot">Graphviz DOT</a></figure><figure><a href="diagramas/12_navegacao_telas.svg"><img alt="Diagrama 12 navegacao telas" src="diagramas/12_navegacao_telas.svg"/></a><figcaption>12 navegacao telas</figcaption><a href="diagramas/12_navegacao_telas.mmd">Mermaid</a> · <a href="diagramas/12_navegacao_telas.dot">Graphviz DOT</a></figure></div><footer>Snapshot de documentos: 25/10/2026. Sem alterações no aplicativo ou banco de dados. Consulte a seção de proveniência antes de citar uma funcionalidade como implementada.</footer></main><script src="assets/documentacao.js"></script><footer aria-label="Origem brasileira e cearense do projeto" class="doc-identity-footer"><div class="doc-identity-flags"><img alt="Bandeira do Brasil" loading="lazy" src="../assets/identidade/bandeira-brasil.png"/><img alt="Bandeira do Ceará" loading="lazy" src="../assets/identidade/bandeira-ceara.png"/><img alt="Marca NTEC fornecida pelo autor" loading="lazy" src="../assets/identidade/ntec-original.png"/></div><p>ALECE · Projeto brasileiro de origem cearense, iniciado por profissionais da NTEC e aberto à colaboração mundial. Sem vínculo com instituições governamentais.</p><a href="../">Voltar à apresentação</a></footer></body></html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALECE — Documentação Oficial</title>
+  <meta name="description" content="Documentação completa do ALECE: conceitos financeiros, instalação, uso, arquitetura em Go/SQLite/Vue 3, compilação do executável Windows, AppImage Linux e imagem Docker Hub." />
+  <link rel="icon" type="image/svg+xml" href="../assets/alece.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("alece_site_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+  <header class="docs-topbar">
+    <div class="tb-left">
+      <button type="button" class="icon-btn mobile-nav-btn" id="mobile-nav-btn" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+      <a href="../index.html" class="docs-brand" title="Página inicial do ALECE">
+        <img src="../assets/alece.svg" alt="ALECE" width="26" height="26" />
+        <span>ALECE</span>
+        <span class="brand-sub">Docs</span>
+      </a>
+    </div>
+
+    <div class="tb-center">
+      <button type="button" class="search-trigger" id="search-open" aria-label="Buscar na documentação">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span>Buscar na documentação...</span>
+        <kbd>⌘ K</kbd>
+      </button>
+    </div>
+
+    <div class="tb-right">
+      <a href="alece-docs-vault.zip" download="alece-docs-vault.zip" class="icon-btn" aria-label="Download para Vault Cianita" title="Download para Vault Cianita">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="ic ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <a href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Repositório no GitHub" title="GitHub">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="sb-backdrop" id="sb-backdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Navegação da documentação">
+      <details class="sb-group" open>
+        <summary>Começando</summary>
+        <div class="sb-links">
+          <a href="#conceitos" data-page="conceitos" class="is-active">Conceitos</a>
+          <a href="#sobre" data-page="sobre">Sobre o projeto</a>
+          <a href="#instalacao" data-page="instalacao">Instalação</a>
+          <a href="#como-usar" data-page="como-usar">Como usar</a>
+        </div>
+      </details>
+
+      <details class="sb-group" open>
+        <summary>Código &amp; Engenharia</summary>
+        <div class="sb-links">
+          <a href="#codigo" data-page="codigo">Organização do código</a>
+          <a href="#fluxo" data-page="fluxo">Como funciona por dentro</a>
+          <a href="#banco" data-page="banco">Banco SQLite &amp; Backup</a>
+        </div>
+      </details>
+
+      <details class="sb-group" open>
+        <summary>Build &amp; Distribuição</summary>
+        <div class="sb-links">
+          <a href="#build-windows" data-page="build-windows">Compilar EXE Windows</a>
+          <a href="#build-linux" data-page="build-linux">Compilar AppImage Linux</a>
+          <a href="#build-docker" data-page="build-docker">Docker &amp; Docker Hub</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="docs-main">
+      <div class="article-meta-bar">
+        <div class="breadcrumb" aria-label="Localização">
+          <span id="bc-section">Começando</span>
+          <span>/</span>
+          <span id="bc-page">Conceitos</span>
+        </div>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar Markdown
+        </button>
+      </div>
+
+      <!-- 1. CONCEITOS -->
+      <article class="doc-page is-active" data-page="conceitos" data-section="Começando" data-title="Conceitos">
+        <h1>Conceitos</h1>
+        <p class="docs-lead">O modelo mental do ALECE para responder com precisão quanto dinheiro está livre hoje, o que já está comprometido na competência e o que sobra após quitar todas as obrigações.</p>
+
+        <h2 id="posicao-vs-fluxo">Posição não é fluxo</h2>
+        <p>O erro mais comum em planilhas e aplicativos pessoais é somar o salário do mês em cima de um saldo que já recebeu aquele salário. No ALECE, <strong>posição</strong> e <strong>fluxo</strong> são grandezas separadas:</p>
+        <ul>
+          <li><strong>Saldo atual (posição):</strong> quanto existe agora nas contas correntes, carteiras e dinheiro em espécie.</li>
+          <li><strong>Renda (fluxo):</strong> explica de onde veio o recurso na competência (salário, pró-labore, freela, rendimentos).</li>
+          <li><strong>Despesas (fluxo):</strong> obrigações e consumos atribuídos ao mês, classificados por finalidade e previsibilidade.</li>
+        </ul>
+
+        <div class="callout callout-tip">
+          <strong>Exemplo prático de liquidação</strong>
+          Suponha <strong>R$ 5.000,00</strong> em caixa e <strong>R$ 3.200,00</strong> em despesas em aberto no mês. Ao pagar uma conta de <strong>R$ 1.500,00</strong>, o saldo atual cai para <strong>R$ 3.500,00</strong> e o valor pendente cai para <strong>R$ 1.700,00</strong>. A projeção de saldo livre após obrigações continua exatamente <strong>R$ 1.800,00</strong> — pagar uma conta muda caixa e pendência, não cria nem destrói obrigação.
+        </div>
+
+        <h2 id="classificacao-despesas">Classificação de despesas</h2>
+        <p>Cada saída recebe uma classe de finalidade que conversa diretamente com o planejamento mensal e com o cálculo da reserva de emergência:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classe</th>
+                <th>O que entra</th>
+                <th>Impacto no sistema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Essenciais</strong></td>
+                <td>Moradia, energia, água, internet, alimentação básica, saúde e transporte necessário.</td>
+                <td>Base direta para o cálculo automático da meta de reserva de emergência.</td>
+              </tr>
+              <tr>
+                <td><strong>Estratégicas</strong></td>
+                <td>Educação, certificações, ferramentas de trabalho e gastos que ampliam renda ou patrimônio.</td>
+                <td>Acompanham o percentual planejado sem inflar o custo mínimo de sobrevivência.</td>
+              </tr>
+              <tr>
+                <td><strong>Discricionárias</strong></td>
+                <td>Lazer, viagens, assinaturas opcionais, restaurantes e compras não essenciais.</td>
+                <td>Fácil visualização de onde cortar quando a projeção do mês aperta.</td>
+              </tr>
+              <tr>
+                <td><strong>Imprevisíveis</strong></td>
+                <td>Manutenções urgentes, reparos e despesas fora da rotina mensal prevista.</td>
+                <td>Separadas do orçamento previsível para não distorcer a média histórica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="cartoes-sem-duplicidade">Cartões de crédito sem duplicidade</h2>
+        <p>Compras no cartão entram como <strong>consumo</strong> na competência da compra ou parcela correspondente. Quando você quita a fatura do cartão, o sistema registra uma <strong>liquidação financeira</strong> (saída de caixa + baixa do passivo) — evitando contar o mesmo gasto duas vezes no relatório de despesas.</p>
+
+        <h2 id="dados-ausentes-vs-zero">Ausência de dado vs. R$ 0,00</h2>
+        <p>Um saldo ainda não informado não é tratado silenciosamente como zero. O ALECE distingue explicitamente entre <em>“Sem dados”</em> (campo não preenchido ou sem histórico no mês anterior) e um valor real <em>R$ 0,00</em> informado pelo usuário.</p>
+
+        <figure class="doc-fig">
+          <img src="../assets/real-visao-geral-clara.webp" alt="Visão geral do ALECE mostrando saldo atual, renda, despesas, objetivos e planejamento no modo claro" />
+          <figcaption>Visão geral real (dados demonstrativos de Marina Silva): separação visual entre saldo atual, renda, despesas, objetivos e distribuição planejada.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 2. SOBRE O PROJETO -->
+      <article class="doc-page" data-page="sobre" data-section="Começando" data-title="Sobre o projeto">
+        <h1>Sobre o projeto</h1>
+        <p class="docs-lead">O ALECE é um gerenciador financeiro pessoal livre, auto-hospedado e 100% local, projetado para rodar no Windows, no Linux ou continuamente em um servidor doméstico/NAS via Docker.</p>
+
+        <h2 id="filosofia">Princípios e licença</h2>
+        <ul>
+          <li><strong>Local-first:</strong> todos os dados ficam no arquivo SQLite da sua máquina ou do volume persistente do container. Sem telemetria e sem dependência obrigatória de nuvem.</li>
+          <li><strong>Auditável:</strong> regras financeiras centrais em pacotes Go testáveis, migrações versionadas e histórico de liquidações.</li>
+          <li><strong>Software livre:</strong> distribuído sob licença <code>GNU GPL-3.0-only</code> (arquivo <code>LICENSE</code> na raiz do repositório).</li>
+        </ul>
+
+        <h2 id="stack-tecnica">Stack técnica real</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Camada</th>
+                <th>Tecnologia</th>
+                <th>Papel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Backend / Servidor</td>
+                <td><strong>Go</strong> (<code>go 1.27.5</code> no Dockerfile)</td>
+                <td>Servidor HTTP único, regras de domínio, autenticação, migrações, backup e atualização.</td>
+              </tr>
+              <tr>
+                <td>Banco de dados</td>
+                <td><strong>SQLite</strong> (WAL + foreign keys)</td>
+                <td>Armazenamento local transacional em arquivo único (<code>alece.db</code>).</td>
+              </tr>
+              <tr>
+                <td>Interface Web</td>
+                <td><strong>Vue 3 + TypeScript</strong> (<code>web/</code>)</td>
+                <td>SPA responsiva embutida dentro do binário Go via <code>web/embed.go</code>.</td>
+              </tr>
+              <tr>
+                <td>Importador auxiliar</td>
+                <td><strong>Python 3.12+</strong> (<code>tools/importador/</code>)</td>
+                <td>Processo sob demanda para leitura de planilhas e PDFs (<code>openpyxl</code>, <code>pdfplumber</code>, empacotado com <code>PyInstaller</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Sobre a linha legada</strong>
+          Existiu uma versão anterior do projeto em Django + PostgreSQL. A linha atual em Go + SQLite + Vue 3 substitui essa arquitetura e não possui migração validada a partir do banco legado.
+        </div>
+
+        <h2 id="modos-execucao">Modos de execução</h2>
+        <ul>
+          <li><strong>Desktop Windows:</strong> executável único com instalador nativo, servidor local em loopback, abertura no navegador e ícone na bandeja do sistema para encerrar o processo com segurança.</li>
+          <li><strong>Desktop Linux:</strong> pacote <code>AppImage</code> portátil que inicia o servidor local em <code>http://127.0.0.1:19761</code> e abre a interface no navegador.</li>
+          <li><strong>NAS / Servidor Docker:</strong> container Linux AMD64 executado como usuário não-root (<code>10001:10001</code>) com persistência em <code>/data</code> e healthcheck em <code>GET /healthz</code>.</li>
+        </ul>
+      </article>
+
+      <!-- 3. INSTALAÇÃO -->
+      <article class="doc-page" data-page="instalacao" data-section="Começando" data-title="Instalação">
+        <h1>Instalação</h1>
+        <p class="docs-lead">Escolha o ambiente onde o ALECE vai rodar: aplicativo local no Windows, AppImage no Linux ou container contínuo em um NAS/servidor com Docker.</p>
+
+        <h2 id="escolher-ambiente">Escolha seu ambiente</h2>
+        <div class="code-tabs" data-code-tabs>
+          <div class="ct-bar">
+            <div class="ct-tabs" role="tablist">
+              <button type="button" class="ct-tab is-active" data-tab="win" role="tab" aria-selected="true">Windows (.exe)</button>
+              <button type="button" class="ct-tab" data-tab="linux" role="tab" aria-selected="false">Linux (AppImage)</button>
+              <button type="button" class="ct-tab" data-tab="nas" role="tab" aria-selected="false">Docker / NAS</button>
+            </div>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <div class="ct-panel is-active" data-panel="win">
+            <pre><code># 1. Baixe alece-&lt;versão&gt;-windows-amd64.exe e execute
+# Instalação padrão: C:\Program Files\alece
+# Alternativa sem privilégio de administrador: %LOCALAPPDATA%\alece
+
+# Para encerrar o ALECE em execução no Windows:
+# Clique com o botão direito no ícone na bandeja do sistema → Sair</code></pre>
+          </div>
+          <div class="ct-panel" data-panel="linux">
+            <pre><code># Dê permissão de execução e inicie o AppImage
+chmod u+x alece-dev-linux-amd64.AppImage
+./alece-dev-linux-amd64.AppImage
+
+# Endereço padrão aberto no navegador:
+# http://127.0.0.1:19761</code></pre>
+          </div>
+          <div class="ct-panel" data-panel="nas">
+            <pre><code># Suba o modelo oficial para NAS / servidor (setup/alece-nas.yaml)
+docker compose -f setup/alece-nas.yaml up -d
+
+# Verificar integridade do servidor
+curl -fsS http://localhost:8080/healthz</code></pre>
+          </div>
+        </div>
+
+        <h2 id="detalhes-windows">Detalhes no Windows</h2>
+        <p>O instalador nativo (construído a partir de <code>cmd/installer/</code>) verifica o ambiente, instala os arquivos em <code>C:\Program Files\alece</code> (ou <code>%LOCALAPPDATA%\alece</code> como fallback) e cria o atalho de execução. O servidor sobe localmente e abre o painel no navegador padrão enquanto mantém um ícone na bandeja do sistema.</p>
+
+        <h2 id="detalhes-linux">Detalhes no Linux</h2>
+        <p>O <code>AppImage</code> empacota o binário Go e o importador auxiliar para Linux AMD64. Após conceder permissão com <code>chmod u+x</code>, não há etapa de instalação adicional: basta executar o arquivo e acessar <code>http://127.0.0.1:19761</code>.</p>
+
+        <h2 id="detalhes-docker">Detalhes no Docker / NAS</h2>
+        <p>No modo servidor, o processo roda com <code>ALECE_MODE=nas</code> e usuário <code>10001:10001</code>. Todos os dados mutáveis ficam concentrados no volume montado em <code>/data</code> (no modelo <code>setup/alece-nas.yaml</code>, mapeado para <code>/DATA/AppData/alece</code> no host).</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variável</th>
+                <th>Valor padrão no Dockerfile</th>
+                <th>Finalidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ALECE_MODE</code></td><td><code>nas</code></td><td>Ativa o modo servidor contínuo para Docker/NAS.</td></tr>
+              <tr><td><code>ALECE_ADDR</code></td><td><code>0.0.0.0:8080</code></td><td>Endereço e porta escutados pelo servidor HTTP.</td></tr>
+              <tr><td><code>ALECE_DATA_DIR</code></td><td><code>/data</code></td><td>Diretório raiz do banco SQLite, backups, uploads e logs.</td></tr>
+              <tr><td><code>ALECE_IMPORTER</code></td><td><code>/usr/local/bin/importador</code></td><td>Caminho do binário Python auxiliar de importação.</td></tr>
+              <tr><td><code>ALECE_DOCKER_IMAGE</code></td><td><code>caiotomaz/alece:latest</code></td><td>Referência da imagem publicada no Docker Hub.</td></tr>
+              <tr><td><code>TZ</code></td><td><code>America/Sao_Paulo</code></td><td>Fuso horário usado em backups e registros.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 4. COMO USAR -->
+      <article class="doc-page" data-page="como-usar" data-section="Começando" data-title="Como usar">
+        <h1>Como usar</h1>
+        <p class="docs-lead">Fluxo recomendado para configurar seu primeiro espaço financeiro e manter o controle mensal em poucos minutos.</p>
+
+        <h2 id="primeiros-passos">Configuração inicial</h2>
+        <ol class="step-list">
+          <li><strong>Crie seu perfil e espaço de trabalho:</strong> defina o nome do espaço (ex.: <em>Casa</em>) para separar despesas pessoais, domésticas ou de projetos.</li>
+          <li><strong>Cadastre contas e saldos reais:</strong> informe quanto há hoje em conta corrente, carteira ou dinheiro em espécie. Essa é a base da sua posição atual.</li>
+          <li><strong>Registre a renda da competência:</strong> adicione salário e outras entradas informando se já foram recebidas ou se ainda estão previstas.</li>
+          <li><strong>Lance despesas previsíveis e variáveis:</strong> classifique cada item entre Essenciais, Estratégicas, Discricionárias ou Imprevisíveis e defina a forma de pagamento (conta ou cartão).</li>
+          <li><strong>Configure objetivos e reserva de emergência:</strong> acompanhe a evolução mensal de aportes e visualize quanto falta para completar a meta de segurança.</li>
+        </ol>
+
+        <h2 id="rotina-despesas">Acompanhamento de despesas</h2>
+        <p>Na tela de <strong>Despesas</strong>, você acompanha a evolução mês a mês, filtra por classe e visualiza lançamentos parcelados, recorrentes e pendentes. Ao confirmar o pagamento de uma conta, o sistema baixa a pendência e atualiza o saldo da conta utilizada sem duplicar o consumo.</p>
+        <figure class="doc-fig">
+          <img src="../assets/real-despesas-escura.webp" alt="Tela real de Despesas do ALECE no tema escuro" />
+          <figcaption>Tela de Despesas no tema escuro com totais separados por Essenciais, Estratégicas, Discricionárias e Imprevisíveis.</figcaption>
+        </figure>
+
+        <h2 id="investimentos-e-objetivos">Investimentos e objetivos</h2>
+        <p>A área de <strong>Investimentos</strong> consolida aplicações por instituição e categoria (reserva de emergência, aquisição patrimonial, consumo planejado e desenvolvimento), mantendo o vínculo com metas e progresso acumulado.</p>
+        <figure class="doc-fig">
+          <img src="../assets/real-investimentos-escura.webp" alt="Tela real de Investimentos do ALECE no tema escuro" />
+          <figcaption>Tela de Investimentos agrupada por instituição e finalidade financeira.</figcaption>
+        </figure>
+
+        <h2 id="backup-na-interface">Backups e restauração</h2>
+        <p>Nas configurações de <strong>Backup e manutenção</strong>, você pode gerar cópias imediatas, conferir a retenção automática e restaurar um snapshot anterior com criação de backup preventivo antes de substituir o banco ativo.</p>
+        <figure class="doc-fig">
+          <img src="../assets/real-backup-clara.webp" alt="Tela de Backup e restauração do ALECE" />
+          <figcaption>Gestão de backups locais diretamente pela interface.</figcaption>
+        </figure>
+      </article>
+
+      <!-- 5. ORGANIZAÇÃO DO CÓDIGO -->
+      <article class="doc-page" data-page="codigo" data-section="Código & Engenharia" data-title="Organização do código">
+        <h1>Organização do código</h1>
+        <p class="docs-lead">Referência completa de cada script, struct, classe e função do repositório ALECE — mapeada diretamente dos arquivos em Go, Python e Vue 3/TypeScript.</p>
+
+        <h2 id="arvore-repositorio">Estrutura de diretórios</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>alece/</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>alece/
+├── cmd/
+│   ├── server/               # Servidor HTTP, navegador e bandeja do sistema (Windows)
+│   └── installer/            # Assistente gráfico, extração e registro do instalador Windows
+├── internal/                 # 14 pacotes Go de domínio, API, segurança e persistência
+│   ├── accounts/             # Contas, perfis, saldos e transferências
+│   ├── app/                  # Bootstrap, ciclo de vida HTTP, backup ZIP e auto-backup
+│   ├── cards/                # Cartões, ciclos, compras parceladas e pagamento de faturas
+│   ├── expenses/             # Despesas, recorrências, liquidação e resumos mensais
+│   ├── finance/              # Resumo financeiro consolidado mensal
+│   ├── httpapi/              # Roteador JSON, avatares, backup/auditoria, e-mail e updater
+│   ├── identity/             # Papéis, permissões, hash de senha/token e códigos de recuperação
+│   ├── imports/              # Protocolo JSON estrito e executor limitado do importador Python
+│   ├── income/               # Recebimentos de renda e geração de eventos contábeis
+│   ├── investments/          # Normalização de lançamentos da carteira de investimentos
+│   ├── ledger/               # Dinheiro em centavos int64, partidas dobradas, alocação e estorno
+│   ├── planning/             # Validação do plano percentual e fontes de renda
+│   ├── storage/sqlite/       # Conexão WAL, 20 migrações e repositórios SQLite
+│   └── updater/              # Detecção de modo, comparação semver e consulta ao GitHub Releases
+├── web/                      # Frontend Vue 3 + TypeScript (embutido via web/embed.go)
+│   └── src/                  # App.vue, 9 componentes em components/ e 13 módulos em features/
+├── tools/importador/         # Utilitário Python sob demanda (CSV/XLSX/PDF/OFX)
+├── packaging/
+│   ├── windows/build.ps1     # Receita do instalador alece-&lt;versão&gt;-windows-amd64.exe
+│   └── linux/build.sh        # Receita do pacote alece-&lt;versão&gt;-linux-amd64.AppImage
+├── docker/
+│   ├── Dockerfile            # Build multi-stage (Node + Go + Python → runtime slim)
+│   └── compose.yaml          # Compose para desenvolvimento local
+└── setup/
+    └── alece-nas.yaml        # Modelo pronto para NAS/ZimaOS</code></pre>
+        </div>
+
+        <h2 id="cmd-server-installer">Pontos de entrada (<code>cmd/</code>)</h2>
+        <p>O ALECE possui dois binários independentes em <code>cmd/</code>: o servidor local/NAS e o instalador nativo para Windows.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arquivo</th>
+                <th>Structs / Tipos</th>
+                <th>Funções principais e papel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cmd/server/main.go</code><br/><small>(361 linhas)</small></td>
+                <td>—</td>
+                <td><code>main()</code> e <code>run()</code> iniciam o processo, resolvem diretórios (<code>defaultDesktopRootDir</code>, <code>resolvePaths</code>, <code>ensureLayout</code>), gravam log da execução (<code>openRunLog</code>), checam permissão de escrita (<code>isDirWritable</code>) e leem envs com <code>envOr</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/server/browser.go</code><br/><small>(19 linhas)</small></td>
+                <td>—</td>
+                <td><code>openBrowser(url)</code> abre automaticamente o painel no navegador padrão no modo desktop.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/server/tray_windows.go</code><br/><small>(323 linhas)</small></td>
+                <td><code>wndClassExW</code>, <code>point</code>, <code>msg</code>, <code>notifyIconDataW</code></td>
+                <td>Cria o ícone nativo na bandeja do Windows via Win32: <code>startSystemTray(onOpen, onExit)</code>, <code>loadTrayIcon</code>, <code>setTrayTip</code>, <code>showTrayMenu</code>, <code>trayWndProc</code> e <code>showInfoDialog</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/server/tray_other.go</code><br/><small>(9 linhas)</small></td>
+                <td>—</td>
+                <td>Stub sem interface gráfica para Linux/Docker com as mesmas assinaturas <code>startSystemTray</code> e <code>showInfoDialog</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/installer/main_windows.go</code><br/><small>(639 linhas)</small></td>
+                <td>—</td>
+                <td>Orquestra instalação, reparo e desinstalação: <code>detectExistingInstall</code>, <code>checkClosed</code>, <code>isElevated</code>, <code>relaunchElevated</code>, <code>defaultInstallDir</code>, <code>preventiveBackup</code>, <code>installWithBackup</code>, <code>install</code>, <code>uninstallFlow</code>, <code>extractPayload</code>, <code>createShortcuts</code>, <code>removeShortcuts</code>, <code>writeUninstallRegistry</code> e <code>notifyShell</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/installer/program_windows.go</code><br/><small>(98 linhas)</small></td>
+                <td>—</td>
+                <td>Manipulação segura de arquivos instalados: <code>installedDatabase(dir)</code> localiza o SQLite ativo, <code>replaceProgram(stage, dir, rename)</code> troca o binário em modo atômico e <code>removeComponents(dir, purge)</code> limpa na desinstalação.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/installer/wizard_windows.go</code><br/><small>(764 linhas)</small></td>
+                <td><code>wizardConfig</code>, <code>wizardState</code>, <code>countdownState</code>, <code>maintState</code>, <code>logFontW</code>, <code>openFileNameW</code></td>
+                <td>Interface gráfica Win32 do instalador (com DPI dinâmico via <code>initSystemUI</code>): <code>runInstallWizard</code>, <code>runMaintenanceWizard</code>, <code>runCountdownPopup</code> e diálogo de restauração <code>pickBackupZipDialog</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cmd/installer/payload_embed.go</code> / <code>payload_stub.go</code></td>
+                <td>—</td>
+                <td>Alternam via build tags entre embutir o pacote compactado da aplicação no <code>.exe</code> ou compilar um stub leve para testes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="pacotes-dominio">Núcleo de domínio em Go (<code>internal/</code>)</h2>
+        <p>Regras de negócio puras e isoladas do banco de dados, fáceis de auditar e testar com <code>go test ./...</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pacote / Arquivo</th>
+                <th>Structs &amp; Tipos</th>
+                <th>Funções e métodos</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>ledger/money.go</code><br/><small>(167 linhas)</small></td>
+                <td><code>Cents</code> (<code>int64</code>)</td>
+                <td>Aritmética exata em centavos (zero erro de ponto flutuante): <code>ParseCents</code>, <code>ParseDecimal</code>, <code>String</code>, <code>Decimal</code>, <code>Add</code>, <code>Sub</code>, <code>Negate</code>, <code>MarshalJSON</code> e <code>UnmarshalJSON</code>.</td>
+              </tr>
+              <tr>
+                <td><code>ledger/posting.go</code><br/><code>allocation.go</code> · <code>reversal.go</code></td>
+                <td><code>Side</code>, <code>Posting</code>, <code>Event</code>, <code>Totals</code>, <code>ReversalRequest</code></td>
+                <td><code>Posting.Validate()</code> e <code>Event.Validate()</code> garantem partidas balanceadas; <code>Allocate(total, weights)</code> rateia parcelas sem perder centavos; <code>Reverse()</code> cria lançamento de estorno espelhado.</td>
+              </tr>
+              <tr>
+                <td><code>identity/identity.go</code><br/><code>crypto.go</code> · <code>recovery.go</code></td>
+                <td><code>Role</code>, <code>Action</code>, <code>Permissions</code>, <code>User</code>, <code>Registration</code></td>
+                <td><code>Permissions.Validate</code>/<code>Allows</code>, <code>Registration.Normalize</code>/<code>NormalizeProfile</code>, <code>ValidatePassword</code>, <code>HashPassword</code>, <code>VerifyPassword</code>, <code>RandomToken</code>, <code>TokenHash</code>, <code>GenerateRecoveryCodes</code>, <code>NormalizeRecoveryCode</code> e <code>RecoverySecret</code>.</td>
+              </tr>
+              <tr>
+                <td><code>accounts/accounts.go</code><br/><code>balance.go</code> · <code>transfer.go</code></td>
+                <td><code>Kind</code>, <code>Profile</code>, <code>ProfileInput</code>, <code>Account</code>, <code>AccountInput</code>, <code>AccountUpdate</code>, <code>Balance</code>, <code>BalanceSummary</code>, <code>Transfer</code></td>
+                <td><code>ProfileInput.Normalize</code>, <code>AccountInput.Normalize</code>, <code>Summarize()</code> (consolida saldos por conta) e <code>Transfer.Validate</code>/<code>Event</code> (gera o evento contábil entre duas contas).</td>
+              </tr>
+              <tr>
+                <td><code>income/income.go</code><br/><small>(94 linhas)</small></td>
+                <td><code>Receipt</code></td>
+                <td><code>Receipt.Normalize()</code> valida descrição, competência e valor; <code>Receipt.Event()</code> converte o recebimento em evento do livro-razão.</td>
+              </tr>
+              <tr>
+                <td><code>expenses/expense.go</code><br/><code>settlement.go</code> · <code>recurrence.go</code> · <code>summary.go</code></td>
+                <td><code>Status</code>, <code>Kind</code>, <code>Expense</code>, <code>Position</code>, <code>PaymentMode</code>, <code>Funding</code>, <code>PaymentRequest</code>, <code>Settlement</code>, <code>Recurrence</code>, <code>Occurrence</code>, <code>Entry</code>, <code>Totals</code>, <code>MonthlySummary</code></td>
+                <td><code>Expense.Validate</code>/<code>Position</code>, <code>Settle()</code> (baixa parcial ou total sem duplicar consumo), <code>Recurrence.Validate</code>/<code>Active</code>/<code>Generate</code>, <code>ValidateRecurrenceVersions</code>, <code>GenerateOccurrences</code>, <code>Occurrence.Expense</code> e <code>Summarize()</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cards/card.go</code><br/><code>purchase.go</code> · <code>invoice.go</code></td>
+                <td><code>Card</code>, <code>Cycle</code>, <code>Purchase</code>, <code>Installment</code>, <code>PurchasePosting</code>, <code>Invoice</code>, <code>InvoicePosition</code>, <code>PaymentRequest</code>, <code>Payment</code></td>
+                <td><code>Card.Validate</code> e <code>CycleFor(purchaseDate)</code> (define em qual fatura a compra cai); <code>Purchase.Schedule</code>/<code>Event</code> (parcelamento); <code>Invoice.Position</code> e <code>Pay()</code> (quitação financeira separada do consumo).</td>
+              </tr>
+              <tr>
+                <td><code>finance/summary.go</code><br/><code>investments/entry.go</code> · <code>planning/plan.go</code></td>
+                <td><code>MonthlySummary</code>, <code>Entry</code>, <code>Plan</code>, <code>Source</code></td>
+                <td><code>MonthlySummary.Calculate()</code> calcula sobra livre e projeção; <code>Entry.Normalize()</code> saneia aportes da carteira; <code>Plan.Validate()</code> valida percentuais por categoria e fontes de renda.</td>
+              </tr>
+              <tr>
+                <td><code>imports/protocol.go</code><br/><code>imports/runner.go</code></td>
+                <td><code>Layout</code>, <code>Request</code>, <code>Row</code>, <code>Preview</code>, <code>RunnerConfig</code>, <code>Runner</code>, <code>boundedOutput</code>, <code>contextReader</code></td>
+                <td><code>DefaultLayout</code>, <code>EvidenceID(fileHash, record)</code>, <code>Preview.Validate</code>, <code>DecodePreview</code> (leitura JSON estrita); <code>NewRunner</code> e <code>Runner.Preview()</code> executam o binário Python com limite de memória/saída e cancelamento via contexto.</td>
+              </tr>
+              <tr>
+                <td><code>updater/updater.go</code><br/><small>(409 linhas)</small></td>
+                <td><code>RuntimeMode</code>, <code>Config</code>, <code>State</code>, <code>PreFlightSummary</code>, <code>Status</code>, <code>ReleaseAsset</code></td>
+                <td><code>DetectRuntimeMode</code>, <code>SupportsAutoUpdate</code>, <code>DockerImage</code>, <code>LoadConfig</code>/<code>SaveConfig</code>, <code>LoadState</code>/<code>SaveState</code>, <code>IsInProgress</code>, <code>ShouldCheckToday</code>, <code>CompareVersions</code>, <code>SelectReleaseAsset</code>, <code>BuildStatus</code> e <code>CheckLatestRelease</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="camada-app-http">Orquestração e API HTTP (<code>internal/app</code> e <code>internal/httpapi</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arquivo</th>
+                <th>Structs / Interfaces</th>
+                <th>Funções e responsabilidades</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>app/app.go</code><br/><small>(117 linhas)</small></td>
+                <td><code>App</code></td>
+                <td><code>Open(ctx, databasePath)</code> abre o SQLite e aplica migrações; <code>DataDir</code>, <code>WaitBackups</code>, <code>Health</code>, <code>Close</code>, <code>Handler</code> e <code>HandlerWithHooks(onActivity, onBye)</code>.</td>
+              </tr>
+              <tr>
+                <td><code>app/backup.go</code> · <code>autobackup.go</code> · <code>preflight.go</code></td>
+                <td><code>BackupFileMeta</code>, <code>BackupManifest</code>, <code>AutoBackupInfo</code></td>
+                <td><code>Backup</code>, <code>BackupZip</code>, <code>validateAndScrubSnapshot</code>, <code>ValidateBackupZip</code>, <code>isSafeArchivePath</code>, <code>RestoreZip</code>, <code>RestoreZipToDir</code>, <code>Restore</code>, <code>AutoBackup</code>, <code>PruneDailyBackups</code>, <code>ListAutoBackups</code> e <code>PreFlightCheck</code>.</td>
+              </tr>
+              <tr>
+                <td><code>httpapi/api.go</code><br/><small>(658 linhas)</small></td>
+                <td><code>api</code>, <code>input</code></td>
+                <td><code>Serve</code> / <code>ServeWithOptions</code> montam o servidor; <code>handle</code> faz roteamento/autenticação, <code>readBody</code> limita payload, <code>run</code> despacha operações JSON, <code>currentDB</code>, <code>identityRepo</code>, <code>sessionToken</code> e <code>recordAudit</code>.</td>
+              </tr>
+              <tr>
+                <td><code>httpapi/handler.go</code><br/><small>(50 linhas)</small></td>
+                <td><code>HealthChecker</code></td>
+                <td><code>New(health)</code> expõe o endpoint leve de checagem <code>GET /healthz</code>.</td>
+              </tr>
+              <tr>
+                <td><code>httpapi/avatar.go</code><br/><small>(228 linhas)</small></td>
+                <td>—</td>
+                <td><code>uploadAvatar</code>, <code>deleteAvatar</code>, <code>serveAvatar</code>, <code>avatarsDir</code> e <code>resizeIfNeeded(src, maxDim)</code> para fotos de perfil.</td>
+              </tr>
+              <tr>
+                <td><code>httpapi/backup_audit.go</code><br/><small>(298 linhas)</small></td>
+                <td><code>AutoBackupItem</code>, <code>Options</code></td>
+                <td><code>requireAdmin</code> protege ações sensíveis; <code>downloadBackup</code>, <code>listAutoBackups</code>, <code>downloadAutoBackup</code>, <code>restoreBackup</code> e <code>exportAuditLog</code>.</td>
+              </tr>
+              <tr>
+                <td><code>httpapi/import.go</code> · <code>mail.go</code> · <code>updater.go</code></td>
+                <td><code>mailer</code></td>
+                <td><code>preview</code> (importação via <code>importer()</code>); <code>mailer.configure</code>/<code>status</code>/<code>test</code>/<code>gmail</code> (teste SMTP opcional); <code>updateStatus</code>, <code>updateSettings</code> e <code>updateCheck</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="importador-python">Importador auxiliar em Python (<code>tools/importador/</code>)</h2>
+        <p>Pacote Python empacotado com PyInstaller para rodar apenas quando o usuário importa um arquivo, sem manter o interpretador carregado em memória.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Script</th>
+                <th>Classes / Funções</th>
+                <th>Responsabilidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>launcher.py</code><br/><small>(4 linhas)</small></td>
+                <td>—</td>
+                <td>Ponto de entrada usado pelo PyInstaller para iniciar <code>alece_importador</code>.</td>
+              </tr>
+              <tr>
+                <td><code>src/alece_importador/__main__.py</code><br/><small>(98 linhas)</small></td>
+                <td><code>unique_object(pairs)</code>, <code>decode_layout(raw)</code>, <code>main()</code></td>
+                <td>Rejeita chaves duplicadas no JSON de entrada, decodifica o layout solicitado e imprime a prévia padronizada no <code>stdout</code>.</td>
+              </tr>
+              <tr>
+                <td><code>src/alece_importador/delimited.py</code><br/><small>(340 linhas)</small></td>
+                <td><code>ImportFormatError</code>, <code>Layout</code>, <code>ImportedRow</code>, <code>ImportPreview</code> · <code>parse_amount</code>, <code>parse_date</code>, <code>checked_sum</code>, <code>preview_bytes</code>, <code>preview_file</code></td>
+                <td>Núcleo do parser: converte datas e valores monetários diretamente para inteiros em centavos, soma com verificação de overflow e gera a lista de linhas validadas.</td>
+              </tr>
+              <tr>
+                <td><code>src/alece_importador/tables.py</code><br/><small>(71 linhas)</small></td>
+                <td><code>table_text(data, layout)</code></td>
+                <td>Extrai tabelas de planilhas Excel (<code>openpyxl</code>) e arquivos PDF (<code>pdfplumber</code>) convertendo para texto delimitado.</td>
+              </tr>
+              <tr>
+                <td><code>src/alece_importador/ofx.py</code><br/><small>(45 linhas)</small></td>
+                <td><code>ofx_text(data, layout)</code></td>
+                <td>Lê extratos bancários no formato OFX e normaliza para o mesmo pipeline tabular.</td>
+              </tr>
+              <tr>
+                <td><code>src/alece_importador/protocol.py</code><br/><small>(49 linhas)</small></td>
+                <td><code>encode_preview(preview)</code></td>
+                <td>Serializa <code>ImportPreview</code> no contrato JSON estrito validado por <code>internal/imports/protocol.go</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="frontend-vue">Frontend Vue 3 + TypeScript (<code>web/src/</code>)</h2>
+        <p>Toda a pasta compilada (<code>web/dist</code>) é embutida dentro do binário Go por meio de <code>web/embed.go</code>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupo</th>
+                <th>Arquivos</th>
+                <th>Papel na interface</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Base e utilitários</strong></td>
+                <td><code>main.ts</code>, <code>App.vue</code> (2.614 linhas), <code>finance.ts</code>, <code>dismiss.ts</code></td>
+                <td>Inicialização da SPA, shell principal com navegação e estado global, cálculos/formatação monetária no cliente e gerenciamento de modais/popovers (<code>dismiss.ts</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>Componentes (<code>components/</code>)</strong></td>
+                <td><code>AleceLogo.vue</code>, <code>AppSelect.vue</code>, <code>BalancesModal.vue</code>, <code>DeleteDialog.vue</code>, <code>DonutChart.vue</code>, <code>ExpenseTrend.vue</code>, <code>HelpPanel.vue</code>, <code>RowActions.vue</code>, <code>SidebarMenu.vue</code></td>
+                <td>Menu lateral, seletor customizado, modal de saldos, confirmação de exclusão, gráfico de rosca do planejamento, linha de tendência de despesas, painel de ajuda e ações por linha.</td>
+              </tr>
+              <tr>
+                <td><strong>Funcionalidades (<code>features/</code>)</strong></td>
+                <td><code>expenses/Group.vue</code>, <code>imports/Import.vue</code>, <code>investments/Investments.vue</code>, <code>investments/portfolio.ts</code>, <code>planning/Plan.vue</code>, <code>planning/Projection.vue</code>, <code>reports/Combined.vue</code></td>
+                <td>Agrupamento de despesas, assistente de importação, gestão de carteira e metas de investimento, planejamento percentual, projeção de sobra e relatório consolidado.</td>
+              </tr>
+              <tr>
+                <td><strong>Configurações (<code>features/settings/</code>)</strong></td>
+                <td><code>SettingsAccount.vue</code>, <code>SettingsAccounts.vue</code>, <code>SettingsBackup.vue</code>, <code>SettingsLogs.vue</code>, <code>SettingsProfiles.vue</code>, <code>SettingsUpdates.vue</code>, <code>Mail.vue</code></td>
+                <td>Perfil/senha/avatar, contas bancárias, backups manuais e automáticos, visualização/exportação de logs de auditoria, espaços de trabalho, verificação de atualizações e e-mail SMTP.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 6. COMO FUNCIONA POR DENTRO -->
+      <article class="doc-page" data-page="fluxo" data-section="Código & Engenharia" data-title="Como funciona por dentro">
+        <h1>Como funciona por dentro</h1>
+        <p class="docs-lead">Especificação técnica dos fluxos críticos, contratos HTTP, garantias de segurança, trade-offs de engenharia e explicações simples para quem não programa.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — como o ALECE pensa</strong>
+          Imagine um cofre com um caderno de contabilidade dentro. A tela no navegador é apenas a janela de vidro; quem faz todas as contas, confere senhas e escreve no caderno é um único programa pequeno em Go. Quando você envia uma planilha ou PDF, ele chama um “ajudante” Python só durante alguns segundos e depois o dispensa para não gastar memória à toa.
+        </div>
+
+        <h2 id="ciclo-requisicao">Ciclo de uma requisição</h2>
+        <ol class="step-list">
+          <li><strong>Interface Vue 3 (<code>web/src/App.vue</code>):</strong> carrega os assets embutidos via <code>web.Handler()</code> (mesma origem HTTP, sem CORS) e envia ações em JSON.</li>
+          <li><strong>Middleware e barreira de manutenção (<code>internal/httpapi/api.go</code>):</strong> aplica <code>http.NewCrossOriginProtection()</code>, cabeçalhos de segurança e adquire <code>maintenance.RLock()</code> (ou <code>Lock()</code> exclusivo durante <code>POST /api/backup/restore</code> para drenar requisições antes da troca do banco).</li>
+          <li><strong>Validação de entrada:</strong> <code>handle()</code> exige <code>Content-Type: application/json</code>, lê o payload com limite via <code>readBody()</code>, extrai o cookie <code>alece</code> com <code>sessionToken()</code> e despacha para <code>run()</code>.</li>
+          <li><strong>Domínio puro (<code>internal/*</code>):</strong> valida invariantes de negócio (ex.: <code>expenses.Settle</code>, <code>cards.Pay</code>, <code>accounts.Transfer</code>) usando <code>ledger.Cents</code> (<code>int64</code>).</li>
+          <li><strong>Persistência SQLite e auditoria:</strong> executa em transação atômica com WAL, <em>foreign keys</em> e chave de idempotência. Operações sensíveis gravam em <code>AuditRepository.Record()</code> (hash-chain SHA-256) e devolvem o estado recalculado.</li>
+        </ol>
+
+        <h2 id="contrato-http">Contrato de rotas HTTP e segurança</h2>
+        <p>Todas as rotas registradas em <code>ServeWithOptions()</code> (<code>internal/httpapi/api.go</code>):</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Método &amp; Rota</th>
+                <th>Handler</th>
+                <th>Papel e restrição</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET /healthz</code></td><td><code>New(health)</code></td><td>Checagem leve usada pelo Docker/NAS (espera HTTP <code>200</code>).</td></tr>
+              <tr><td><code>GET /</code></td><td><code>web.Handler()</code></td><td>Serve a SPA Vue 3 compilada e embutida no binário.</td></tr>
+              <tr><td><code>POST /api/{action}</code></td><td><code>a.handle</code></td><td>Endpoint principal JSON para operações de domínio e autenticação.</td></tr>
+              <tr><td><code>POST /api/preview</code></td><td><code>a.preview</code></td><td>Envia planilha/PDF/OFX ao importador Python sob demanda.</td></tr>
+              <tr><td><code>POST/DELETE /api/avatar</code><br/><code>GET /api/avatar/{id}</code></td><td><code>uploadAvatar</code> / <code>deleteAvatar</code> / <code>serveAvatar</code></td><td>Upload, redimensionamento (<code>resizeIfNeeded</code>) e entrega de fotos de perfil.</td></tr>
+              <tr><td><code>GET /api/backup/download</code></td><td><code>a.downloadBackup</code></td><td>Gera e baixa backup ZIP consistente (requer admin).</td></tr>
+              <tr><td><code>GET /api/backup/auto</code><br/><code>GET /api/backup/auto/{name}</code></td><td><code>listAutoBackups</code> / <code>downloadAutoBackup</code></td><td>Lista e baixa cópias diárias geradas automaticamente.</td></tr>
+              <tr><td><code>POST /api/backup/restore</code></td><td><code>a.restoreBackup</code></td><td>Exclusivo com <code>maintenance.Lock()</code>; valida ZIP, faz backup preventivo e restaura.</td></tr>
+              <tr><td><code>POST /api/audit/export</code></td><td><code>a.exportAuditLog</code></td><td>Exporta a trilha de auditoria filtrada.</td></tr>
+              <tr><td><code>GET /api/update/status</code><br/><code>POST /api/update/settings</code><br/><code>POST /api/update/check</code></td><td><code>updateStatus</code> / <code>updateSettings</code> / <code>updateCheck</code></td><td>Gerencia verificação diária no GitHub Releases.</td></tr>
+              <tr><td><code>POST /api/heartbeat</code> · <code>POST /api/bye</code></td><td>Inline</td><td>Sinaliza atividade da aba ou encerramento gracioso no desktop.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Cabeçalhos HTTP injetados em toda resposta: <code>X-Alece: local</code>, <code>Cache-Control: no-store</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, <code>Permissions-Policy: camera=(), microphone=(), geolocation=()</code> e <code>Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'</code>.</p>
+        <p>Erros de domínio são traduzidos explicitamente para códigos HTTP: <code>400</code> (Content-Type/JSON inválido), <code>403</code> (<code>identity.ErrForbidden</code>), <code>422</code> (<code>expenses.ErrInsufficientBalance</code> / <code>ErrUnknownBalance</code>) e <code>429</code> (<code>identity.ErrRateLimited</code> — aguarde 15 min).</p>
+
+        <h2 id="dinheiro-e-idempotencia">Aritmética exata e idempotência</h2>
+        <div class="callout callout-simple">
+          <strong>Em português simples — por que não usar “número com vírgula”</strong>
+          Computadores cometem pequenos erros quando somam números decimais (ex.: <code>0.1 + 0.2 = 0.30000000000000004</code>). Para dinheiro isso é inaceitável. O ALECE guarda <strong>tudo em centavos inteiros</strong>: R$ 10,50 vira <code>1050</code>. Nunca some nem perca um único centavo.
+        </div>
+        <ul>
+          <li><strong>Contrato de <code>ledger.Cents</code> (<code>money.go</code>):</strong> tipo <code>int64</code> com validação regex estrita (<code>^-?(0|[1-9][0-9]*)$</code> para centavos e <code>^-?(0|[1-9][0-9]*)(\.[0-9]{1,2})?$</code> para decimais canônicos), conversão via <code>math/big.Int</code> com checagem <code>IsInt64()</code> e retorno explícito de <code>ErrInvalidAmount</code> ou <code>ErrOverflow</code> em <code>Add</code>, <code>Sub</code> e <code>Negate</code>.</li>
+          <li><strong>Rateio exato:</strong> <code>ledger.Allocate(total, weights)</code> divide valores entre parcelas/categorias garantindo que a soma das partes bata exatamente com <code>total</code>.</li>
+          <li><strong>Estorno imutável:</strong> <code>ledger.Reverse()</code> e <code>ReverseMovement()</code> registram um evento espelhado validando saldo disponível (<code>checkReversalFunds</code>) e regras de cartão (<code>validateCardReversal</code>), preservando o histórico auditável.</li>
+          <li><strong>Idempotência por hash:</strong> <code>eventHash</code>, <code>expenseRequestHash</code>, <code>invoicePaymentHash</code>, <code>cardPurchaseHash</code> e <code>movementHash</code> garantem que cliques duplos ou retries de rede não dupliquem lançamentos.</li>
+        </ul>
+
+        <h2 id="seguranca-e-auditoria">Autenticação, criptografia e auditoria</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mecanismo</th>
+                <th>Implementação real verificada</th>
+                <th>Objetivo de segurança</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hash de senha</strong><br/>(<code>identity/crypto.go</code>)</td>
+                <td><code>Argon2id v=19</code> — memória <code>64 MiB</code> (<code>m=65536</code>), <code>t=3</code> iterações, <code>p=1</code>, salt aleatório de <code>16 bytes</code>, chave de <code>32 bytes</code> e <code>subtle.ConstantTimeCompare</code>.</td>
+                <td>Resistente a força bruta com GPU e a ataques de temporização (<em>timing attacks</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Tokens de sessão</strong><br/>(<code>identity/crypto.go</code>)</td>
+                <td><code>RandomToken()</code> gera <code>32 bytes</code> via <code>crypto/rand</code> (Base64 URL); apenas <code>TokenHash()</code> (SHA-256 hex) é salvo no SQLite.</td>
+                <td>Mesmo que alguém leia o banco, não obtém tokens de sessão ativos reutilizáveis.</td>
+              </tr>
+              <tr>
+                <td><strong>Rate limit</strong><br/>(<code>auth_attempts.go</code>)</td>
+                <td><code>checkAttempts</code>, <code>recordFailure</code>, <code>clearAttempts</code> e <code>pruneAttempts</code> (janela de 15 min / HTTP <code>429</code>).</td>
+                <td>Bloqueia tentativas automatizadas de adivinhação de senha.</td>
+              </tr>
+              <tr>
+                <td><strong>Recuperação offline</strong><br/>(<code>recovery.go</code>)</td>
+                <td><code>GenerateRecoveryCodes</code>, <code>NormalizeRecoveryCode</code> e <code>RecoverySecret</code>.</td>
+                <td>Permite redefinir senha sem depender de servidor de e-mail ou nuvem.</td>
+              </tr>
+              <tr>
+                <td><strong>Auditoria encadeada</strong><br/>(<code>audit.go</code>)</td>
+                <td>Cada registro calcula <code>computeAuditHash(prevHash, entry)</code> (SHA-256 encadeado), validado por <code>VerifyChain()</code>; segredos são removidos via <code>sanitizeAuditDetails()</code>.</td>
+                <td>Detecta qualquer edição ou remoção indevida no histórico de logs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="importacao-sob-demanda">Importação auxiliar isolada</h2>
+        <p>Em vez de acoplar dependências pesadas dentro do binário Go, o upload passa por um subprocesso isolado:</p>
+        <ol class="step-list">
+          <li><code>httpapi/import.go</code> encaminha o arquivo para <code>Runner.Preview()</code> (<code>internal/imports/runner.go</code>).</li>
+          <li>O <code>Runner</code> dispara o binário de <code>tools/importador/</code> com <code>boundedOutput</code> (teto de saída contra abuso de memória) e <code>contextReader</code> (cancelamento por timeout).</li>
+          <li>No Python, <code>__main__.py</code> roteia para <code>tables.py</code> (XLSX/PDF), <code>ofx.py</code> (OFX) ou direto <code>delimited.py</code> (CSV), convertendo valores para centavos inteiros.</li>
+          <li><code>protocol.py</code> devolve JSON no <code>stdout</code>; <code>DecodePreview()</code> em Go rejeita formatos fora do contrato e gera <code>EvidenceID(fileHash, record)</code> para rastrear a origem de cada linha.</li>
+        </ol>
+
+        <h2 id="avaliacao-arquitetural">Avaliação arquitetural &amp; trade-offs</h2>
+        <p>Visão crítica e transparente das decisões técnicas adotadas — pontos fortes e limitações assumidas:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Decisão</th>
+                <th>O que ganha</th>
+                <th>Trade-off / Limite assumido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Go + <code>modernc.org/sqlite</code> (<code>CGO_ENABLED=0</code>)</strong></td>
+                <td>Binário estático único, cross-compile simples e zero dependência de libc/GCC ou servidor de banco externo.</td>
+                <td>Driver puro Go é ligeiramente mais lento que C-SQLite em carga extrema e SQLite segue sendo <em>single-writer</em> (ideal para uso pessoal/familiar, não para milhares de escritas/seg).</td>
+              </tr>
+              <tr>
+                <td><strong>UI embutida via <code>web/embed.go</code></strong></td>
+                <td>Zero Nginx separado, mesma origem HTTP e deploy trivial no desktop ou NAS.</td>
+                <td>Qualquer alteração de CSS/TS exige recompilar o binário Go / imagem Docker.</td>
+              </tr>
+              <tr>
+                <td><strong>Importador Python sob demanda</strong></td>
+                <td>Reaproveita <code>openpyxl</code> e <code>pdfplumber</code> maduros sem manter Python residente em memória RAM.</td>
+                <td>Pequena latência de inicialização ao importar arquivos e imagem Docker maior por incluir <code>python:3.14-slim</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Alvo AMD64 no Docker</strong></td>
+                <td>Build previsível e testado para PCs, mini-PCs e NAS x86_64.</td>
+                <td><code>Dockerfile</code> valida explicitamente <code>TARGETARCH=amd64</code>; ARM64 (ex.: Raspberry Pi) exigiria ajuste de pipeline e testes dedicados.</td>
+              </tr>
+              <tr>
+                <td><strong>CSP com <code>style-src 'unsafe-inline'</code></strong></td>
+                <td>Compatível com estilos dinâmicos do Vue sem quebrar gráficos e layout.</td>
+                <td>Mantém restrição total a scripts externos (<code>default-src 'self'</code>, sem <code>unsafe-eval</code>/<code>unsafe-inline</code> para JS), mas estilos inline permanecem permitidos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="ciclo-desktop-updater">Ciclo desktop e verificador de versões</h2>
+        <p>No Windows, <code>cmd/server/main.go</code> sobe o servidor local em loopback, chama <code>openBrowser()</code> e ativa o ícone na bandeja via <code>startSystemTray()</code>. O pacote <code>internal/updater/updater.go</code> detecta o modo (<code>DetectRuntimeMode</code>), consulta o GitHub Releases no máximo uma vez por dia (<code>ShouldCheckToday</code>), compara versões semânticas (<code>CompareVersions</code>) e seleciona o asset correto (<code>SelectReleaseAsset</code>).</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Verificação e testes</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>go test ./...
+npm --prefix web run test
+python -m unittest discover -s tools/importador/tests
+docker compose -f docker/compose.yaml config -q
+docker compose -f setup/alece-nas.yaml config -q</code></pre>
+        </div>
+      </article>
+
+      <!-- 7. BANCO SQLITE & BACKUP -->
+      <article class="doc-page" data-page="banco" data-section="Código & Engenharia" data-title="Banco SQLite & Backup">
+        <h1>Banco SQLite &amp; Backup</h1>
+        <p class="docs-lead">Configuração exata do SQLite (driver puro Go, PRAGMAs e pool), todos os repositórios, as 20 migrações SQL e o motor de backup ZIP verificado por SHA-256.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — onde ficam meus dados?</strong>
+          Tudo que você cadastra no ALECE mora dentro de uma única pasta (no Docker, <code>/data</code>). O arquivo <code>alece.db</code> guarda todas as suas contas e lançamentos, e a pasta <code>backups/</code> guarda cópias compactadas em <code>.zip</code> prontas para recuperar tudo se o computador ou servidor der problema.
+        </div>
+
+        <h2 id="sqlite-pragmas">Driver, PRAGMAs e pool (<code>database.go</code>)</h2>
+        <p>O ALECE utiliza o driver <code>modernc.org/sqlite</code> (Go puro, sem CGO) com permissões de diretório <code>0700</code> e verificação <em>fail-fast</em> na inicialização — se WAL ou <em>foreign keys</em> não estiverem ativos, o servidor recusa subir:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th>Valor exato</th>
+                <th>Por que foi escolhido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>journal_mode</code></td><td><code>WAL</code> (verificado)</td><td>Permite leituras concorrentes durante escritas e reduz travamentos em disco local.</td></tr>
+              <tr><td><code>foreign_keys</code></td><td><code>1</code> (verificado)</td><td>Garante integridade referencial no banco (impede registros órfãos).</td></tr>
+              <tr><td><code>busy_timeout</code></td><td><code>5000</code> ms</td><td>Aguarda até 5 s antes de falhar caso duas escritas disputem o arquivo.</td></tr>
+              <tr><td><code>synchronous</code></td><td><code>NORMAL</code></td><td>Equilíbrio recomendado para WAL: seguro contra crash da aplicação e rápido.</td></tr>
+              <tr><td><code>temp_store</code></td><td><code>MEMORY</code></td><td>Ordenações e índices temporários rodam em RAM.</td></tr>
+              <tr><td><code>cache_size</code></td><td><code>-16000</code> (~16 MiB)</td><td>Cache em memória controlado para baixo consumo em NAS/desktop.</td></tr>
+              <tr><td><code>SetMaxOpenConns</code> / <code>Idle</code></td><td><code>4</code> / <code>4</code></td><td>Evita contenção desnecessária sobre o <em>single-writer</em> do SQLite.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="layout-dados">Estrutura da pasta de dados</h2>
+        <p>No Docker/NAS, o diretório raiz é definido por <code>ALECE_DATA_DIR</code> (padrão <code>/data</code>). No desktop, <code>ensureLayout()</code> cria a mesma estrutura:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>/data/</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>/data/
+├── alece.db       # Banco SQLite principal (WAL + foreign keys + pool até 4 conexões)
+├── backups/       # Cópias automáticas diárias e backups preventivos pré-restauração
+├── uploads/       # Documentos enviados para importação e avatares
+├── config/        # Configurações e estado do updater
+├── logs/          # Registros operacionais de execução
+└── temp/          # Arquivos temporários de validação/restauração</code></pre>
+        </div>
+
+        <h2 id="repositorios-sqlite">Repositórios SQLite (<code>internal/storage/sqlite/</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Arquivo</th>
+                <th>Structs / Repositório</th>
+                <th>Funções principais</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>database.go</code> · <code>migrations.go</code></td>
+                <td><code>migration</code></td>
+                <td><code>Open(ctx, path)</code> configura WAL, <em>foreign keys</em> e limite de conexões; <code>loadMigrations</code> e <code>Migrate(ctx, db)</code> aplicam scripts em ordem.</td>
+              </tr>
+              <tr>
+                <td><code>identity.go</code> · <code>admin_users.go</code> · <code>self.go</code> · <code>recovery.go</code> · <code>auth_attempts.go</code></td>
+                <td><code>IdentityRepository</code>, <code>RecoveryStatus</code></td>
+                <td><code>Bootstrap</code>, <code>CreateUser</code>, <code>Login</code>, <code>LoginRemember</code>, <code>Authenticate</code>, <code>Authorize</code>, <code>Logout</code>, <code>SetPermissions</code>, <code>AdminUpdateUser</code>, <code>AdminDisableUser</code>, <code>UpdateAvatar</code>, <code>UpdateSelfProfile</code>, <code>UpdateSelfPassword</code>, <code>IssueRecoveryCodes</code>, <code>RecoverPassword</code> e controle de tentativas.</td>
+              </tr>
+              <tr>
+                <td><code>audit.go</code></td>
+                <td><code>AuditRepository</code>, <code>AuditEntry</code>, <code>AuditFilter</code>, <code>AuditPage</code></td>
+                <td><code>Record</code>, <code>VerifyChain</code>, <code>List</code>, <code>ExportLog</code> e <code>computeAuditHash</code>.</td>
+              </tr>
+              <tr>
+                <td><code>profiles.go</code> · <code>accounts.go</code> · <code>balance.go</code> · <code>periods.go</code></td>
+                <td><code>AccountsRepository</code>, <code>AccountEntry</code></td>
+                <td><code>CreateProfile</code>/<code>ListProfiles</code>/<code>UpdateProfile</code>/<code>ArchiveProfile</code>; <code>CreateAccount</code>, <code>saveOpeningEvent</code>, <code>ListAccounts</code>, <code>UpdateAccount</code>, <code>ArchiveAccount</code>; <code>Balances</code>, <code>Statement</code> e <code>Periods</code>.</td>
+              </tr>
+              <tr>
+                <td><code>ledger.go</code> · <code>movements.go</code> · <code>movement_reversal.go</code> · <code>history.go</code> · <code>evidence.go</code></td>
+                <td><code>LedgerRepository</code>, <code>MovementsRepository</code>, <code>MovementReceipt</code>, <code>MovementRow</code>, <code>Evidence</code></td>
+                <td><code>Save</code>/<code>Balance</code>/<code>validateReversal</code>; <code>RecordIncome</code>, <code>Transfer</code>, <code>ReverseMovement</code>, <code>History</code> e <code>Match</code>/<code>Evidence</code> (vincula linha importada ao lançamento).</td>
+              </tr>
+              <tr>
+                <td><code>expenses.go</code> · <code>expense_queries.go</code> · <code>expense_trend.go</code> · <code>monthly_expenses.go</code></td>
+                <td><code>ExpensesRepository</code>, <code>ExpensePaymentReceipt</code>, <code>PaymentItem</code>, <code>TrendItem</code></td>
+                <td><code>CreateExpense</code>, <code>Position</code>, <code>Settle</code>, <code>SettleGroup</code> (pagamento em lote), <code>MonthlySummary</code>, <code>Trend</code>, <code>SyncMonths</code> e <code>Change</code>.</td>
+              </tr>
+              <tr>
+                <td><code>recurrences.go</code> · <code>recurrence_cards.go</code> · <code>recurrence_settlement.go</code> · <code>matches.go</code></td>
+                <td><code>RecurrencesRepository</code>, <code>GenerationResult</code>, <code>RecurrenceCardLink</code>, <code>CardMatch</code></td>
+                <td><code>Create</code>, <code>List</code>, <code>Revise</code>, <code>End</code>, <code>Generate</code>, <code>LinkCardPurchase</code>, <code>CardLinks</code>, <code>Matches</code> e trava <code>guardRecurrenceSettlement</code>.</td>
+              </tr>
+              <tr>
+                <td><code>cards.go</code> · <code>card_purchases.go</code> · <code>card_invoices.go</code> · <code>card_payments.go</code></td>
+                <td><code>CardsRepository</code>, <code>InvoicePaymentReceipt</code></td>
+                <td><code>CreateCard</code>, <code>ListCards</code>, <code>CreatePurchase</code>, <code>ListInvoices</code>, <code>InvoicePosition</code> e <code>PayInvoice</code>.</td>
+              </tr>
+              <tr>
+                <td><code>income_schedules.go</code> · <code>finance_summary.go</code> · <code>latest.go</code> · <code>planning.go</code> · <code>portfolio.go</code></td>
+                <td><code>IncomeScheduleRepository</code>, <code>FinanceRepository</code>, <code>LastIncome</code></td>
+                <td>Agendamento de rendas (<code>Create</code>, <code>List</code>, <code>Pending</code>, <code>Confirm</code>, <code>Skip</code>), <code>MonthlySummary</code>, <code>LastIncome</code>, <code>Plan</code> e <code>Portfolio</code>/<code>RemoveEntries</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="migracoes-sql">Migrações SQL versionadas (<code>0001</code> a <code>0020</code>)</h2>
+        <p>Localizadas em <code>internal/storage/sqlite/migrations/</code> e embutidas no binário Go:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>internal/storage/sqlite/migrations/</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>0001_initial.sql               # Metadados iniciais do schema
+0002_ledger.sql                # Livro-razão, eventos e partidas dobradas
+0003_identity.sql              # Usuários, papéis, permissões e sessões
+0004_recovery.sql              # Códigos de recuperação de senha
+0005_accounts.sql              # Perfis/espaços e contas bancárias
+0006_expenses.sql              # Despesas e liquidações
+0007_movements.sql             # Recebimentos de renda e transferências
+0008_recurrences.sql           # Regras de recorrência e ocorrências
+0009_cards.sql                 # Cartões, ciclos e compras parceladas
+0010_card_payments.sql         # Faturas e quitações de cartão
+0011_recurrence_cards.sql      # Vínculo entre recorrência e compra no cartão
+0012_card_settlement_guard.sql # Trava contra liquidação duplicada no cartão
+0013_planning.sql              # Planejamento percentual por categoria
+0014_evidence.sql              # Vínculo de evidência importada ↔ movimentação
+0015_expense_category.sql      # Campo de categoria nas despesas
+0016_expense_details.sql       # Detalhes complementares de despesa
+0017_portfolio.sql             # Carteira de investimentos
+0018_monthly_expenses.sql      # Consolidação de despesas mensais
+0019_avatars_and_audit.sql     # Avatares de usuário e log de auditoria encadeado
+0020_income_schedules.sql      # Rendas recorrentes agendadas</code></pre>
+        </div>
+
+        <h2 id="politica-backup">Motor de Backup &amp; Restauração ZIP (<code>internal/app/backup.go</code>)</h2>
+        <ul>
+          <li><strong>Snapshot a quente com <code>VACUUM INTO</code>:</strong> sob <code>a.mu.RLock()</code>, gera uma cópia consistente de <code>alece.db</code> em diretório temporário sem interromper leituras.</li>
+          <li><strong>Higienização de sessões:</strong> <code>validateAndScrubSnapshot()</code> verifica integridade e remove sessões ativas antes de arquivar (quem restaurar precisa fazer login novamente).</li>
+          <li><strong>Manifesto SHA-256 (<code>format_version: 1</code>):</strong> o ZIP inclui <code>alece.db</code>, <code>uploads/</code>, <code>config/</code> e o manifesto com <code>created_at</code> (RFC3339), <code>schema_version</code> e <code>sha256</code>/<code>size</code> de cada arquivo. Criado com permissão <code>0600</code>.</li>
+          <li><strong>Limites e segurança anti-Zip-Slip:</strong> teto de <code>10.000</code> arquivos (<code>maxBackupFiles</code>) e <code>512 MiB</code> (<code>maxBackupBytes</code>); <code>isSafeArchivePath(name)</code> bloqueia caminhos maliciosos antes da extração.</li>
+          <li><strong>Restauração segura &amp; rotação:</strong> <code>POST /api/backup/restore</code> trava o <code>maintenance.Lock()</code>, valida o ZIP inteiro (<code>ValidateBackupZip</code>) e gera backup preventivo antes da troca. No diário (<code>autobackup.go</code>), <code>AutoBackup</code>, <code>PruneDailyBackups</code> e <code>ListAutoBackups</code> cuidam da retenção.</li>
+        </ul>
+
+        <div class="callout callout-warn">
+          <strong>Permissões no Docker/NAS</strong>
+          Como o container roda com UID/GID <code>10001:10001</code>, certifique-se de que a pasta montada no host (ex.: <code>/DATA/AppData/alece</code>) pertença ou seja gravável por esse usuário antes de subir a instância pela primeira vez.
+        </div>
+      </article>
+
+      <!-- 8. COMPILAR EXE WINDOWS -->
+      <article class="doc-page" data-page="build-windows" data-section="Build & Distribuição" data-title="Compilar EXE Windows">
+        <h1>Compilar EXE Windows</h1>
+        <p class="docs-lead">Passo a passo real para gerar o instalador nativo <code>alece-&lt;versão&gt;-windows-amd64.exe</code> usando as receitas do repositório.</p>
+
+        <h2 id="prerequisitos-win">Pré-requisitos</h2>
+        <ul>
+          <li>Go instalado e compatível com <code>go.mod</code>.</li>
+          <li>Node.js + npm para gerar o build estático da interface Vue 3 em <code>web/</code>.</li>
+          <li>Python 3.12+ (ambiente virtual <code>.venv</code>) com as dependências exatas do importador.</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>PowerShell — Dependências</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># 1. Instalar dependências e compilar frontend
+npm --prefix web ci
+npm --prefix web run build
+
+# 2. Instalar dependências do importador Python no .venv
+.\.venv\Scripts\python.exe -m pip install `
+  openpyxl==3.1.5 `
+  pdfplumber==0.11.11 `
+  pyinstaller==6.22.3</code></pre>
+        </div>
+
+        <h2 id="executar-build-win">Gerar o executável</h2>
+        <p>O script oficial <code>packaging/windows/build.ps1</code> compila o frontend (se necessário), empacota o importador auxiliar com PyInstaller, compila o servidor Go (<code>cmd/server</code>) e gera o instalador nativo (<code>cmd/installer</code>) em <code>dist/</code>:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>PowerShell — Build Windows</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>.\packaging\windows\build.ps1 -Python .\.venv\Scripts\python.exe</code></pre>
+        </div>
+
+        <h2 id="resultado-win">Saída e comportamento</h2>
+        <p>Ao concluir, o arquivo gerado segue o padrão <code>alece-&lt;versão&gt;-windows-amd64.exe</code>. Ao ser executado pelo usuário final:</p>
+        <ul>
+          <li>Instala por padrão em <code>C:\Program Files\alece</code> (ou <code>%LOCALAPPDATA%\alece</code> caso não haja permissão de administrador).</li>
+          <li>Inicia o servidor local em background, abre o navegador automaticamente e exibe o ícone na bandeja do sistema com a opção <strong>Sair</strong>.</li>
+        </ul>
+      </article>
+
+      <!-- 9. COMPILAR APPIMAGE LINUX -->
+      <article class="doc-page" data-page="build-linux" data-section="Build & Distribuição" data-title="Compilar AppImage Linux">
+        <h1>Compilar AppImage Linux</h1>
+        <p class="docs-lead">Como empacotar o ALECE em um único arquivo portátil <code>.AppImage</code> para distribuições Linux AMD64.</p>
+
+        <h2 id="prerequisitos-linux">Pré-requisitos</h2>
+        <ul>
+          <li>Ambiente Linux AMD64 (ou WSL2/container compatível) com Go, Node.js/npm e Python 3.12+.</li>
+          <li><code>appimagetool</code> disponível no <code>PATH</code> ou apontado pela variável <code>APPIMAGETOOL</code>.</li>
+          <li>Dependências do importador instaladas (<code>openpyxl==3.1.5</code>, <code>pdfplumber==0.11.11</code>, <code>pyinstaller==6.22.3</code>).</li>
+        </ul>
+
+        <h2 id="executar-build-linux">Executar o script de empacotamento</h2>
+        <p>A receita oficial fica em <code>packaging/linux/build.sh</code>. Ela aceita variáveis de ambiente úteis para acelerar builds repetidos:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Bash — Build AppImage</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># Build completo
+npm --prefix web ci
+npm --prefix web run build
+bash packaging/linux/build.sh
+
+# Exemplo reutilizando frontend já compilado e appimagetool customizado
+SKIP_FRONTEND_BUILD=1 APPIMAGETOOL=/caminho/appimagetool bash packaging/linux/build.sh</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variável opcional</th>
+                <th>Para que serve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>APPIMAGETOOL</code></td><td>Caminho explícito para o binário <code>appimagetool</code>.</td></tr>
+              <tr><td><code>LINUX_BIN</code></td><td>Permite apontar um binário Go Linux já compilado.</td></tr>
+              <tr><td><code>SKIP_FRONTEND_BUILD=1</code></td><td>Pula a etapa de <code>npm run build</code> se <code>web/dist</code> já estiver atualizado.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="testar-appimage">Testar o arquivo gerado</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Bash — Execução</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>chmod u+x alece-dev-linux-amd64.AppImage
+./alece-dev-linux-amd64.AppImage
+# Acesse http://127.0.0.1:19761</code></pre>
+        </div>
+      </article>
+
+      <!-- 10. DOCKER & DOCKER HUB -->
+      <article class="doc-page" data-page="build-docker" data-section="Build & Distribuição" data-title="Docker & Docker Hub">
+        <h1>Docker &amp; Docker Hub</h1>
+        <p class="docs-lead">Como construir a imagem Linux AMD64 localmente, validar o Compose, rodar no NAS e publicar no Docker Hub.</p>
+
+        <h2 id="build-local-docker">Build local da imagem</h2>
+        <p>O <code>docker/Dockerfile</code> usa build multi-stage para compilar a interface Vue 3, o servidor Go (<code>go 1.27.5</code>) e o importador Python antes de copiar apenas os binários finais para a imagem de execução com usuário <code>10001:10001</code>.</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Terminal — Build e teste local</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># Build local para Linux AMD64
+docker build --platform linux/amd64 -f docker/Dockerfile -t alece-local:dev .
+
+# Validar os arquivos Compose
+docker compose -f docker/compose.yaml config -q
+docker compose -f setup/alece-nas.yaml config -q
+
+# Subir ambiente de desenvolvimento com rebuild
+docker compose -f docker/compose.yaml up --build</code></pre>
+        </div>
+
+        <h2 id="publicar-docker-hub">Publicar no Docker Hub</h2>
+        <p>O modelo de NAS (<code>setup/alece-nas.yaml</code>) aponta para <code>caiotomaz/alece:latest</code>. Para compilar e enviar uma nova versão diretamente para o Docker Hub:</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Terminal — Build &amp; Push Docker Hub</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># 1. Faça login na sua conta do Docker Hub (uma vez)
+docker login
+
+# 2. Compile marcando a tag :latest
+docker build --platform linux/amd64 -f docker/Dockerfile -t caiotomaz/alece:latest .
+
+# 3. Envie a imagem para o Docker Hub
+docker push caiotomaz/alece:latest</code></pre>
+        </div>
+
+        <div class="callout callout-info">
+          <strong>Sobre o workflow de release no GitHub</strong>
+          O pipeline <code>.github/workflows/release.yml</code> prepara os artefatos candidatos automaticamente ao receber uma tag <code>vMAJOR.MINOR.PATCH</code>, mas <strong>não</strong> envia imagens para o registro automaticamente — o push ao Docker Hub é feito manualmente com o comando acima.
+        </div>
+
+        <h2 id="deploy-nas">Atualizar no NAS / ZimaOS</h2>
+        <p>Depois do <code>docker push</code>, basta puxar a nova imagem e recriar o container preservando o volume <code>/data</code> (<code>/DATA/AppData/alece</code> no host):</p>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Terminal — Atualizar container</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>docker compose -f setup/alece-nas.yaml pull
+docker compose -f setup/alece-nas.yaml up -d
+curl -fsS http://localhost:8080/healthz</code></pre>
+        </div>
+      </article>
+
+      <nav class="pager-nav" aria-label="Navegação entre páginas">
+        <a href="#conceitos" class="pager-card" id="pager-prev" style="display:none">
+          <span>Anterior</span>
+          <strong>← Conceitos</strong>
+        </a>
+        <a href="#sobre" class="pager-card is-next" id="pager-next">
+          <span>Próximo</span>
+          <strong>Sobre o projeto →</strong>
+        </a>
+      </nav>
+
+      <footer class="docs-footer">
+        <span>ALECE · Software livre sob licença GNU GPL-3.0-only</span>
+        <a href="../index.html">Ir para a apresentação do ALECE</a>
+      </footer>
+    </main>
+
+    <aside class="docs-toc" aria-label="Nesta página">
+      <p class="toc-title">Nesta página</p>
+      <nav class="toc-nav" id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <!-- Modal de busca global ⌘ K -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Buscar na documentação">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input type="search" id="search-input" placeholder="Buscar conceitos, pacotes Go, EXE, AppImage, Docker..." autocomplete="off" />
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="docs.js"></script>
+</body>
+</html>

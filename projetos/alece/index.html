@@ -1,146 +1,479 @@
 <!DOCTYPE html>
-
-<html data-theme="dark" lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="#0b2c21" name="theme-color"/>
-<meta content="ALECE: plataforma financeira livre self-hosted, Python/Django 5.2, PostgreSQL 16, Docker Compose, trilha de auditoria, perfis, relatórios, importação de extratos e IA opcional. Documentação técnica, diagramas e live teste." name="description"/>
-<meta content="Caio Tomaz Araújo Silva" name="author"/>
-<meta content="website" property="og:type"/>
-<meta content="pt_BR" property="og:locale"/>
-<meta content="ALECE — Finanças sob seu controle · Software livre" property="og:title"/>
-<meta content="ALECE: controle financeiro com privacidade, arquitetura Django/PostgreSQL, documentação técnica integral, UML, Docker Compose e demonstração pública fictícia." property="og:description"/>
-<meta content="https://caiotomaza.github.io/projetos/alece/" property="og:url"/>
-<meta content="https://caiotomaza.github.io/projetos/alece/assets/interface-alece.webp" property="og:image"/>
-<meta content="light dark" name="color-scheme"/>
-<link href="https://caiotomaza.github.io/projetos/alece/" rel="canonical"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="styles.css" rel="stylesheet"/>
-<script defer="" src="script.js"></script>
-<title>ALECE — Gestão financeira self-hosted · Documentação e live teste</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("alece_site_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+  <title>ALECE — Finanças pessoais e familiares, com os dados na sua máquina</title>
+  <meta name="description" content="ALECE é um aplicativo livre (GPL-3.0-only) para gestão financeira pessoal e familiar em Go, SQLite e Vue 3. Roda localmente no Windows, Linux e NAS com Docker." />
+  <meta name="author" content="Caio Tomaz Araújo Silva" />
+  <meta name="theme-color" content="#F4F7F5" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="i-arrow" viewbox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"></path></symbol>
-<symbol id="i-ext" viewbox="0 0 24 24"><path d="M13 5h6v6M10 14 19 5M19 13v6H5V5h6"></path></symbol>
-<symbol id="i-wallet" viewbox="0 0 24 24"><rect height="15" rx="3" width="18" x="3" y="5"></rect><path d="M3 9h18M15 15h3"></path></symbol>
-<symbol id="i-chart" viewbox="0 0 24 24"><path d="M4 19V5M4 19h17M8 15l4-5 3 2 5-7"></path></symbol>
-<symbol id="i-users" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"></path></symbol>
-<symbol id="i-shield" viewbox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6zM9 12l2 2 4-4"></path></symbol>
-<symbol id="i-repeat" viewbox="0 0 24 24"><path d="M4 9V5h4M20 15v4h-4M5 14a7 7 0 0 0 12 3l3-2M19 10A7 7 0 0 0 7 7L4 9"></path></symbol>
-<symbol id="i-file" viewbox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6M9 16h6"></path></symbol>
-<symbol id="i-layers" viewbox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"></path></symbol>
-<symbol id="i-terminal" viewbox="0 0 24 24"><rect height="18" rx="3" width="20" x="2" y="3"></rect><path d="m6 9 3 3-3 3M12 16h6"></path></symbol>
-<symbol id="i-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9 6.3 6.3M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></symbol>
-<symbol id="i-moon" viewbox="0 0 24 24"><path d="M20.6 14.5A9 9 0 0 1 9.5 3.4 9 9 0 1 0 20.6 14.5Z"></path></symbol>
-<symbol id="i-menu" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></symbol>
-<symbol id="i-close" viewbox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"></path></symbol>
-<symbol id="i-check" viewbox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
-</defs></svg>
-<header class="site-header" id="topo">
-<div class="container header-inner">
-<a aria-label="ALECE, início da apresentação" class="brand" href="./"><span class="brand-icon">A<span class="brand-tick"></span></span><span class="brand-text"><strong>ALECE<span class="brand-period">.</span></strong><small>FINANCE / PROJETO</small></span></a>
-<nav aria-label="Navegação principal" class="nav" id="menu"><a href="#sobre">Projeto</a><a href="#funcionalidades">Funcionalidades</a><a href="#logica">Lógica financeira</a><a href="#arquitetura">Arquitetura</a><a href="documentacao/">Documentação</a><a class="nav-demo" href="teste/">Live teste <svg class="icon"><use href="#i-arrow"></use></svg></a></nav>
-<div class="header-actions"><button aria-label="Ativar tema claro" class="icon-button" id="theme-toggle" title="Alternar tema" type="button"><svg class="icon"><use href="#i-sun" id="theme-icon"></use></svg></button><button aria-controls="menu" aria-expanded="false" aria-label="Abrir menu" class="icon-button menu-toggle" id="menu-toggle" type="button"><svg class="icon"><use href="#i-menu" id="menu-icon"></use></svg></button></div>
-</div>
-</header>
-<main id="conteudo">
-<section aria-labelledby="hero-title" class="hero hero-v3" id="inicio">
-<div aria-hidden="true" class="hero-radial"></div>
-<div class="container hero-layout">
-<div class="hero-copy">
-<div class="hero-overline"><span class="green-glint"></span> SOFTWARE LIVRE <span class="hero-separator">/</span> GNU GPL v3 <span class="hero-separator">/</span> SELF-HOSTED</div>
-<h1 id="hero-title">Suas finanças.<br/><em>Seu servidor.</em><br/>Suas regras.</h1>
-<p class="hero-lead">O ALECE é um projeto de gestão financeira pessoal e familiar pensado para devolver o controle a quem realmente importa: <strong>você</strong>. Código aberto, liberdade para modificar, dados sob sua administração e arquitetura preparada para execução com Docker — sem modelo de negócios baseado na coleta de dados.</p>
-<div class="hero-actions"><a class="button button-primary" href="#sobre">Conheça o projeto <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-outline-light" href="teste/">Live teste <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-outline-light" href="https://github.com/caiotomaza/alece" rel="noopener noreferrer" target="_blank">Ver código-fonte ↗</a></div>
-<div class="hero-footnote"><svg class="icon"><use href="#i-shield"></use></svg><span>Licença GPL-3.0-only no repositório. Compromisso de projeto: sem telemetria compulsória e sem venda de dados. O produto completo ainda está em desenvolvimento.</span></div>
-</div>
-<div class="hero-visual">
-<div class="screen-label"><span class="screen-dot"></span> PROTÓTIPO DE INTERFACE <span class="screen-version">DEMO ESTÁTICA</span></div>
-<div class="browser-frame"><div class="browser-chrome"><span class="traffic"><i></i><i></i><i></i></span><span class="browser-title">ALECE · Visão geral</span><span class="browser-icon">↗</span></div><img alt="Tela do protótipo ALECE, no tema escuro, com valores protegidos na imagem de apresentação" fetchpriority="high" height="900" src="assets/interface-alece.webp" width="1440"/></div>
-<div class="floating-card"><span class="floating-icon"><svg class="icon"><use href="#i-shield"></use></svg></span><span><strong>Privacidade desde a concepção</strong><small>Seus dados no ambiente que você escolher</small></span></div>
-<div class="visual-subtext">HTML demonstrativo no navegador · Sem movimentações bancárias</div>
-</div>
-</div>
-</section>
-<section aria-label="Pilares do projeto" class="trust-strip"><div class="container trust-grid">
-<div class="trust-item"><span class="trust-value">GPL<span>v3</span></span><span class="trust-label">Código aberto para estudar,<br/>modificar e redistribuir</span></div>
-<div class="trust-item"><span class="trust-value">100<span>%</span></span><span class="trust-label">Autonomia sobre a instalação<br/>e os dados armazenados</span></div>
-<div class="trust-item"><span class="trust-value">0<span>telemetria</span></span><span class="trust-label">Coleta compulsória não faz<br/>parte do modelo proposto</span></div>
-<div class="trust-item"><span class="trust-value">Docker</span><span class="trust-label">Portabilidade planejada<br/>para servidores compatíveis</span></div>
-</div></section>
-<section aria-labelledby="sobre-title" class="section intro-section" id="sobre"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> 01 / MANIFESTO DO PROJETO</span><h2 id="sobre-title">Gestão financeira sem<br/><span class="light-weight">abrir mão da sua liberdade.</span></h2></div><p class="section-top-caption">Mais do que uma interface bonita: a proposta é criar um núcleo financeiro transparente, coerente e auditável, sem depender de SaaS para funcionar.</p></div>
-<div class="manifesto-grid">
-<article class="manifesto-intro"><span class="manifesto-kicker">POR QUE O ALECE EXISTE</span><h3>Dinheiro organizado.<br/>Decisões conscientes.</h3><p>O projeto surge da dificuldade de conciliar renda, saldos, obrigações, aplicações e metas em planilhas isoladas. Ele busca minimizar digitação, separar o que é planejado do que aconteceu e manter toda sugestão sujeita à revisão humana.</p><div class="name-note"><span>ORIGEM DO NOME</span><p>ALECE é uma homenagem a Alice Hercília, referência pessoal na origem do projeto. É uma iniciativa independente de software livre, sem vínculo institucional com a Assembleia Legislativa do Ceará.</p></div></article>
-<div class="values-grid"><article class="value-card"><span class="value-icon">01</span><h3>Liberdade do código</h3><p>O repositório adota GNU GPL versão 3 <strong>(GPL-3.0-only)</strong>. É possível estudar, modificar e distribuir o software conforme os termos da licença.</p></article>
-<article class="value-card"><span class="value-icon">02</span><h3>Dados pertencem a você</h3><p>O objetivo é armazenamento no seu servidor, exportação em formatos abertos e controle sobre backup, retenção, acesso e exclusão.</p></article>
-<article class="value-card"><span class="value-icon">03</span><h3>Sem vigilância financeira</h3><p>Sem conta SaaS obrigatória, monetização de dados ou telemetria compulsória por concepção. Essas garantias exigem validação a cada release.</p></article>
-<article class="value-card"><span class="value-icon">04</span><h3>Correto antes de automático</h3><p>Registros rastreáveis, prevenção de duplicação, cálculos em Decimal e nenhuma operação bancária disparada por suposição.</p></article></div>
-</div>
-<div class="license-line"><span class="license-stamp">GPL<br/>v3</span><p><strong>Software livre não significa software sem regras.</strong> Quem redistribuir versões modificadas deve cumprir a GNU GPL v3. O texto da licença está no <a href="https://github.com/caiotomaza/alece/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">repositório oficial ↗</a>. A GPLv3 não impõe exatamente as obrigações de uso em rede da AGPLv3.</p></div>
-</div></section>
-<section aria-labelledby="capabilities-title" class="section capabilities-section" id="funcionalidades"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> ÁREAS DO SISTEMA / MÓDULOS</span><h2 id="capabilities-title">Do planejamento à auditoria.<br/><span class="light-weight">Um fluxo financeiro consistente.</span></h2></div><p class="section-top-caption">Módulos presentes na arquitetura do ALECE. A visualização pública reproduz a experiência com dados de demonstração; os fluxos reais dependem do backend.</p></div>
-<div class="capability-grid">
-<article class="capability-card"><span class="capability-index">01 / VISÃO GERAL</span><h3>Saldos, renda e compromissos</h3><p>Indicadores por perfil, separação entre renda e saldo bancário, despesas do mês, resumo gráfico e investimentos acumulados. Valores desconhecidos não são confundidos com zero.</p></article>
-<article class="capability-card"><span class="capability-index">02 / DESPESAS</span><h3>Previsíveis e imprevisíveis</h3><p>Compromissos com vencimento mensal, categorias e situações; despesas pontuais vinculadas ao mês. Um cadastro planejado não debita automaticamente a conta.</p></article>
-<article class="capability-card"><span class="capability-index">03 / INVESTIMENTOS</span><h3>Metas e Reserva</h3><p>Quatro categorias: Desenvolvimento pessoal e profissional, Aquisição patrimonial, Consumo planejado e Reserva. A Reserva tem meta por meses de despesas essenciais.</p></article>
-<article class="capability-card"><span class="capability-index">04 / MOVIMENTAÇÕES</span><h3>Histórico auditável</h3><p>Entradas, saídas, transferências e aplicações. Operações confirmadas têm registros contábeis; correções geram estornos em vez de apagar silenciosamente a origem.</p></article>
-<article class="capability-card"><span class="capability-index">05 / IMPORTAÇÃO</span><h3>Extratos com revisão</h3><p>Arquivos CSV, OFX e PDF compatíveis passam por prévia e revisão antes de confirmar lançamentos. Compatibilidade depende do formato e do extrator utilizado.</p></article>
-<article class="capability-card"><span class="capability-index">06 / CONFIGURAÇÕES</span><h3>Contas, perfis e acesso</h3><p>Usuários com login por nome ou e-mail opcional, códigos de recuperação, perfis financeiros, permissões por módulo e controle administrativo.</p></article>
-<article class="capability-card"><span class="capability-index">07 / INTEGRAÇÃO OPCIONAL</span><h3>Análises por IA</h3><p>Presets de provedores e endpoint personalizado, uma integração ativa por vez, chave no volume privado e consentimento por envio. IA não autoriza movimentações.</p></article>
-<article class="capability-card"><span class="capability-index">08 / OPERAÇÃO</span><h3>Logs, relatórios e backups</h3><p>Auditoria de eventos, páginas de erro, indicadores técnicos e exportação financeira portátil com JSON, manifesto SHA-256 e planilha XLSX para leitura.</p></article>
-</div><div class="capability-footer"><a class="button button-primary" href="documentacao/manual.html">Ler documentação de cada módulo <svg class="icon"><use href="#i-arrow"></use></svg></a><span>Funcionalidade implementada ≠ homologação completa. Consulte resultados dos testes e limitações.</span></div>
-</div></section>
-<section aria-labelledby="logica-title" class="section section-soft" id="logica"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> 02 / MODELO DE GESTÃO</span><h2 id="logica-title">Toda decisão tem um destino.<br/><span class="light-weight">Todo lançamento tem uma origem.</span></h2></div><p class="section-top-caption">O ALECE distingue fluxo mensal, patrimônio, previsão e realização. O dinheiro não deve aparecer duas vezes só porque mudou de finalidade ou de conta.</p></div>
-<div class="logic-note"><div class="logic-note-heading"><span class="logic-note-dot"></span> DISTINÇÃO ESSENCIAL</div><p><strong>Renda é fluxo.</strong> <strong>Saldo é posição financeira.</strong> Somá-los indiscriminadamente cria falsa disponibilidade; transferir entre contas e aplicar dinheiro também não cria renda ou despesa de consumo.</p></div>
-<div class="flowmap-head"><div><h3>Mapa conceitual da gestão financeira</h3><p>Imagem original fornecida para o projeto, mantida integralmente.</p></div><a class="diagram-link" href="assets/mapa-financeiro-original.jpg" rel="noopener noreferrer" target="_blank">Abrir imagem em tamanho real ↗</a></div>
-<a aria-label="Abrir mapa mental completo em nova aba" class="map-visual" href="assets/mapa-financeiro-original.jpg" rel="noopener noreferrer" target="_blank"><img alt="Mapa mental: renda e saldo como contexto; investimentos divididos em reserva e objetivos de desenvolvimento, patrimônio e consumo; despesas previsíveis em essenciais, estratégicas e discricionárias, além de despesas imprevisíveis" height="728" loading="lazy" src="assets/mapa-financeiro-original.jpg" width="1372"/></a>
-<p class="map-clarification">O mapa representa <strong>destinações conceituais</strong>, não uma soma aritmética de renda com saldo. A modelagem contábil preserva a distinção entre fluxo, posição patrimonial e planejamento.</p>
-<div class="logic-columns"><article class="logic-panel invest"><div class="logic-heading"><span class="logic-symbol">↑</span><span>INVESTIMENTOS</span></div><h3>Proteção e construção</h3><p><strong>Reserva:</strong> protege emergências verdadeiras. Sua meta usa despesas essenciais mensais × meses de proteção (padrão do sistema: <strong>9 meses</strong>, configurável de 6 a 12).</p><p><strong>Objetivos:</strong> desenvolvimento pessoal/profissional, aquisição patrimonial e consumo planejado. Aplicar e resgatar são movimentações entre ativos, não despesas ou rendas habituais.</p><span class="logic-panel-foot">SEGURANÇA → OBJETIVOS → PATRIMÔNIO</span></article>
-<article class="logic-panel expend"><div class="logic-heading"><span class="logic-symbol">↓</span><span>DESPESAS</span></div><h3>Necessidade e previsibilidade</h3><p><strong>Previsíveis:</strong> essenciais (manutenção), estratégicas (capacitação/produtividade) e discricionárias (conforto/lazer). O compromisso cadastrado continua pendente até o pagamento confirmado.</p><p><strong>Imprevisíveis:</strong> não planejadas, classificadas também pela finalidade. Uma despesa imprevista não justifica automaticamente usar a reserva.</p><span class="logic-panel-foot">PLANEJADO ≠ EFETIVAMENTE PAGO</span></article></div>
-<div class="finance-principles"><div class="finance-rule"><b>01</b><span><strong>Não duplicar patrimônio</strong> Transferências, aplicações e resgates mudam a composição dos ativos sem contar novamente como renda ou consumo.</span></div><div class="finance-rule"><b>02</b><span><strong>Não confirmar por semelhança</strong> Extratos importados exigem prévia, associação plausível, revisão e confirmação; suspeita de duplicidade bloqueia o lote.</span></div><div class="finance-rule"><b>03</b><span><strong>Planejar com prioridade</strong> Essenciais → proteção → desenvolvimento/objetivos → consumo, com flexibilidade conforme renda, dívidas e urgências.</span></div></div>
-<a class="inline-link" href="https://github.com/caiotomaza/alece/blob/main/docs/DOMAIN.md" rel="noopener noreferrer" target="_blank">Consultar as invariantes financeiras no código <svg class="icon"><use href="#i-arrow"></use></svg></a>
-</div></section>
-<section aria-labelledby="tech-title" class="section" id="tecnologias"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> 03 / ENGENHARIA E STACK</span><h2 id="tech-title">Uma stack para durar.<br/><span class="light-weight">Aberta para evoluir.</span></h2></div><p class="section-top-caption">Monólito modular, contratos claros entre camadas e menor custo de operação que uma arquitetura fragmentada prematuramente.</p></div>
-<div class="tech-grid"><article class="tech-card major"><div class="tech-card-top"><span>CORE / BACKEND</span><span>01</span></div><div class="tech-monogram">Py</div><h3>Python 3.12 + Django 5.2 LTS</h3><p>A imagem Docker atual executa Python 3.12 e Django 5.2 LTS. O domínio financeiro utiliza Decimal, serviços transacionais, ORM Django, autenticação e autorização por perfil.</p><div class="tech-tags"><span>Python</span><span>Django</span><span>Decimal</span><span>ORM</span></div></article>
-<article class="tech-card"><div class="tech-card-top"><span>PERSISTÊNCIA</span><span>02</span></div><h3>PostgreSQL 16</h3><p>Persistência relacional com transações atômicas, constraints, locks de linha, migrações e registro auditável de movimentações. A imagem utilizada no Compose atual é postgres:16-bookworm.</p><div class="tech-tags"><span>PostgreSQL</span><span>ACID</span><span>NUMERIC</span></div></article>
-<article class="tech-card"><div class="tech-card-top"><span>INTERFACE PREVISTA</span><span>03</span></div><h3>Django Templates + JavaScript</h3><p>Interface SSR construída com templates Django e JavaScript/CSS próprios, com modais, tema por usuário e responsividade. O live teste usa dados fictícios e não acessa o backend.</p><div class="tech-tags"><span>HTML renderizado</span><span>JavaScript</span><span>CSS</span></div></article>
-<article class="tech-card"><div class="tech-card-top"><span>EMPACOTAMENTO</span><span>04</span></div><h3>Docker + Compose</h3><p>Serviços e volumes isolados, configuração explícita, imagens versionadas, healthchecks e portabilidade para servidores compatíveis.</p><div class="tech-tags"><span>Docker Engine</span><span>Compose v2</span></div></article>
-<article class="tech-card"><div class="tech-card-top"><span>QUALIDADE E ENTREGA</span><span>05</span></div><h3>GitHub Actions + testes</h3><p>CI, regras de domínio testáveis, scripts de implantação, logs, backups verificados e publicação de imagens por versões.</p><div class="tech-tags"><span>CI</span><span>Pytest</span><span>GitHub</span></div></article>
-</div>
-<p class="section-fineprint">Informações técnicas verificadas no snapshot do projeto de 25/10/2026. A execução real e as versões de dependências devem ser conferidas no repositório, no Compose e na instalação de destino.</p>
-</div></section>
-<section aria-labelledby="deploy-title" class="section architecture-section" id="implantacao"><div class="container">
-<div class="section-top"><div><span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> 04 / SELF-HOSTING</span><h2 id="deploy-title">Pensado para o ZimaOS.<br/><span class="light-weight">Não limitado a ele.</span></h2></div><p class="section-top-caption">O ambiente prioritário é o ZimaOS, mas a base é Docker Compose e foi projetada para Linux compatível. A instalação é sua: armazenamento, acesso, rede e backups sob seu controle.</p></div>
-<div class="hosting-grid"><article class="hosting-highlight"><span class="host-pill">PRIMEIRA REFERÊNCIA</span><h3>ZimaOS</h3><p>Um servidor doméstico como ponto de partida: facilidade de gerenciamento por interface e suporte a apps Docker. O pacote de App Store é uma evolução; a UI do ZimaOS pode exigir uma imagem previamente publicada, não um <code>build: .</code> local.</p><span class="host-base">HOST + DOCKER COMPOSE + VOLUMES PERSISTENTES</span></article><div class="hosting-other"><article><span>02 / SERVIDOR LINUX</span><h3>Mini PC, NAS ou VPS</h3><p>Desde que o host tenha Docker Engine/Compose, arquitetura de CPU suportada, recursos adequados e volumes persistentes.</p></article><article><span>03 / PRIVACIDADE DE REDE</span><h3>LAN primeiro; VPN quando necessário</h3><p>PostgreSQL isolado da rede pública. Acesso externo exige proteção adequada; não exponha interfaces administrativas sem controles de perímetro.</p></article><article><span>04 / LIBERDADE OPERACIONAL</span><h3>Sem fornecedor obrigatório</h3><p>A proposta não exige hospedagem na nuvem do autor. Você decide sobre infraestrutura, atualizações, exportações e restauração.</p></article></div></div>
-<div class="install-box"><div class="install-title"><div><span>GUIA RÁPIDO — BASE DE DESENVOLVIMENTO</span><h3>Como iniciar uma instância de desenvolvimento</h3></div><span class="install-state">NÃO É RELEASE FINANCEIRO DE PRODUÇÃO</span></div><div class="install-steps"><div><b>01</b><p>Revise <code>compose.yaml</code> e <code>.env</code>; valide Docker Compose v2, portas, rede loopback e volumes persistentes. Não exponha uma instalação sem administrador.</p></div><div><b>02</b><p>Execute <code>docker compose up --build -d</code> no diretório do projeto. O inicializador prepara os segredos, o PostgreSQL sobe e o Django verifica as dependências antes do Gunicorn.</p></div><div><b>03</b><p>Acesse <code>http://127.0.0.1:8088/configuracao-inicial/</code>, crie seu usuário administrador e salve os seis códigos de recuperação. Teste <code>/saude/pronto/</code> e consulte <code>src/logs/</code>.</p></div></div><div class="code-wrap"><div class="code-top"><span>TERMINAL • NO DIRETÓRIO DO REPOSITÓRIO</span><button aria-label="Copiar comandos de inicialização" class="copy-code" id="copy-commands" type="button">Copiar comandos</button></div><pre><code>docker compose up --build -d
-docker compose ps
-docker compose logs --tail=100 web</code></pre></div><p class="install-caution">Ambiente de desenvolvimento: backup validado antes de upgrades; nunca execute <code>docker compose down -v</code>. O Compose usa os containers <code>alece_web</code>, <code>alece_db</code> e <code>alece_secrets_init</code> (este último termina normalmente). <a href="documentacao/manual.html">Leia o manual técnico</a> antes da implantação.</p></div>
-</div></section>
-<section aria-labelledby="architecture-title" class="section" id="arquitetura"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> 05 / LÓGICA DE PROGRAMAÇÃO</span><h2 id="architecture-title">Fluxos explicáveis.<br/><span class="light-weight">Arquitetura verificável.</span></h2></div><p class="section-top-caption">A arquitetura separa views, autorização, serviços de casos de uso e cálculos de domínio. A persistência é responsabilidade do PostgreSQL; o navegador não é fonte de verdade.</p></div>
-<div class="diagram-section-grid"><div class="diagram-container"><div class="diagram-topline"><span>DIAGRAMA 01 / ARQUITETURA</span><a href="assets/diagramas/arquitetura.svg" rel="noopener noreferrer" target="_blank">Ampliar ↗</a></div><a href="assets/diagramas/arquitetura.svg" rel="noopener noreferrer" target="_blank"><img alt="Arquitetura em monólito modular: navegador, views e permissões Django, serviços, regras Decimal, PostgreSQL e infraestrutura Docker com backup" loading="lazy" src="assets/diagramas/arquitetura.svg"/></a></div><div class="architecture-side"><h3>Onde cada regra mora?</h3><div class="architecture-rule"><span>01</span><p><strong>Views + permissões</strong> verificam sessão, workspace e acesso antes de permitir ações.</p></div><div class="architecture-rule"><span>02</span><p><strong>Services</strong> executam casos de uso financeiros como uma transação indivisível.</p></div><div class="architecture-rule"><span>03</span><p><strong>Domínio puro</strong> calcula usando Decimal e valida invariantes sem depender da interface.</p></div><div class="architecture-rule"><span>04</span><p><strong>Banco relacional</strong> armazena entidades com constraints, locks, histórico e idempotência.</p></div><div class="architecture-doclinks"><a download="" href="docs/arquitetura.dot">Fonte editável (.dot) ↓</a><a href="https://github.com/caiotomaza/alece/blob/main/docs/ARCHITECTURE.md" rel="noopener noreferrer" target="_blank">ADR e arquitetura ↗</a></div></div></div>
-<div class="sequence-wrap"><div><span class="eyebrow"><span class="eyebrow-line"></span> CASO DE USO / BAIXA CONFIRMADA</span><h3>Uma operação, uma confirmação.</h3><p>Fluxo resumido do serviço inicial de saída: validar permissão e idempotência, bloquear contas, verificar saldos, gravar <code>TransactionBatch</code> e <code>LedgerLeg</code> na mesma transação. Falhas implicam rollback.</p><div class="download-row"><a download="" href="docs/fluxo-confirmacao.puml">Sequência UML (.puml) ↓</a><a download="" href="docs/fluxo-confirmacao.dot">Fonte do SVG (.dot) ↓</a></div></div><a class="diagram-container sequence" href="assets/diagramas/fluxo-confirmacao.svg" rel="noopener noreferrer" target="_blank"><span class="diagram-topline">DIAGRAMA 02 / FLUXO DO SERVIÇO <span>Ampliar ↗</span></span><picture><source media="(max-width:700px)" srcset="assets/diagramas/fluxo-confirmacao-mobile.svg"/><img alt="Sequência lógica do serviço de saída de caixa: autorização, validação, transação atômica, lançamento e commit ou rollback" loading="lazy" src="assets/diagramas/fluxo-confirmacao.svg"/></picture></a></div>
-</div></section>
-<section aria-labelledby="quality-title" class="section governance-section" id="qualidade"><div class="container"><div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> ENGENHARIA RESPONSÁVEL</span><h2 id="quality-title">Verificável em código.<br/><span class="light-weight">Transparente sobre limites.</span></h2></div><p class="section-top-caption">O ALECE favorece transações atômicas, recuperação, permissão explícita e documentação. A validação real deve ser repetida em instâncias isoladas a cada versão.</p></div>
-<div class="governance-grid"><div class="governance-point"><strong>Arquitetura MVT / MVC adaptada</strong><p>Templates de interface, views e autorização, serviços financeiros, domínio com Decimal, ORM e PostgreSQL. <code>src/web.py</code> agrega o roteamento HTTP.</p></div><div class="governance-point"><strong>Controles de acesso</strong><p>Administração por núcleo financeiro, permissões de leitura e edição por perfil e módulo, hashes de códigos de recuperação e proteção CSRF nos formulários reais.</p></div><div class="governance-point"><strong>Privacidade por projeto</strong><p>Instalação self-hosted, sem telemetria compulsória; provedores externos de IA somente mediante configuração e consentimento. Não há promessa de auditoria independente concluída.</p></div><div class="governance-point"><strong>Qualidade e prontidão</strong><p>Startup verifica rotas, templates, banco, schema e volumes; healthcheck consulta <code>/saude/pronto/</code>. Testes CRUD, permissão, importação e restauração continuam sendo critério de release.</p></div></div>
-<div class="governance-links"><a href="documentacao/">Documentação técnica integral ↗</a><a href="documentacao/manual.html#08_QUALIDADE-01_ESTRATEGIA_TESTES">Estratégia de testes ↗</a><a href="documentacao/manual.html#09_DECISOES-02_RISCOS_LIMITACOES_ROADMAP">Riscos e roadmap ↗</a></div></div></section>
-<section aria-labelledby="data-title" class="section section-soft" id="modelo"><div class="container">
-<div class="section-top"><div><span class="eyebrow"><span class="eyebrow-line"></span> 06 / MODELAGEM DE DADOS E UML</span><h2 id="data-title">O modelo que sustenta<br/><span class="light-weight">a integridade financeira.</span></h2></div><p class="section-top-caption">Diagrama de classes baseado nas entidades atualmente presentes no starter Django. O detalhamento da próxima fase não é apresentado como se já estivesse implementado.</p></div>
-<div class="model-legend"><span><i class="legend-dot g"></i> Núcleo financeiro</span><span><i class="legend-dot p"></i> Permissões</span><span><i class="legend-dot y"></i> Finanças</span><span><i class="legend-dot b"></i> Movimentações</span></div>
-<div class="diagram-container model-diagram"><div class="diagram-topline"><span>DIAGRAMA 03 / MODELO DE CLASSES UML · STARTER V0.2.0</span><a href="assets/diagramas/modelo-classes.svg" rel="noopener noreferrer" target="_blank">Abrir em tamanho real ↗</a></div><a href="assets/diagramas/modelo-classes.svg" rel="noopener noreferrer" target="_blank"><img alt="Modelo UML simplificado das entidades Workspace, Membership, FinancialProfile, ProfileGrant, BankAccount, RecurringExpense, UnexpectedExpense, InvestmentPosition, ReservePolicy, TransactionBatch e LedgerLeg, com relacionamentos" loading="lazy" src="assets/diagramas/modelo-classes.svg"/></a></div>
-<div class="model-foot"><div><h3>Modelo aberto para estudo e evolução.</h3><p>O conjunto relaciona núcleos, usuários, perfis, contas e movimentos. Futuras entidades de importação, objetivos e auditoria detalhada continuam no roadmap. O diagrama é documentação orientativa, não o DDL oficial das migrations.</p></div><div class="download-cluster"><a class="download-link primary" download="" href="docs/modelo-classes.puml">Baixar UML (.puml) ↓</a><a class="download-link" download="" href="docs/modelo-classes.dot">Fonte Graphviz (.dot) ↓</a><a class="download-link" download="" href="docs/MODELO_E_ARQUITETURA.md">Documentação (.md) ↓</a><a class="download-link" href="https://github.com/caiotomaza/alece/blob/main/apps/finance/models.py" rel="noopener noreferrer" target="_blank">Models do Django ↗</a></div></div>
-</div></section>
-<section aria-labelledby="status-title" class="section status-section" id="demonstracao"><div class="container status-layout"><div><span class="eyebrow"><span class="eyebrow-line"></span> 07 / EXPERIMENTE E CONTRIBUA</span><h2 id="status-title">Veja a experiência.<br/><span class="light-weight">Acompanhe a engenharia.</span></h2><p>A aplicação real possui telas de Visão geral, Despesas, Investimentos, Movimentações e Configurações, além de gestão de usuários/perfis, integrações de IA, logs e relatórios. O live teste é um protótipo HTML com dados fictícios: demonstra navegação e componentes, mas não tem autenticação, banco PostgreSQL nem autorização real.</p><div class="hero-actions"><a class="button button-dark" href="teste/">Abrir live teste <svg class="icon"><use href="#i-arrow"></use></svg></a><a class="button button-alt" href="https://github.com/caiotomaza/alece" rel="noopener noreferrer" target="_blank">Conferir desenvolvimento ↗</a></div></div><aside class="status-panel"><div class="status-panel-header">ESTADO VERIFICADO NO CÓDIGO</div><div class="status-row"><svg class="icon"><use href="#i-check"></use></svg><span>Interface Django funcional com autenticação, núcleo e perfis financeiros</span></div><div class="status-row"><svg class="icon"><use href="#i-check"></use></svg><span>CRUD financeiro, lançamentos confirmados, importação com prévia e histórico</span></div><div class="status-row"><svg class="icon"><use href="#i-check"></use></svg><span>Docker Compose, logs por inicialização e endpoint de prontidão</span></div><div class="status-divider"></div><div class="status-panel-header pending">AINDA EM DESENVOLVIMENTO</div><div class="status-row"><span class="status-minus">Live teste do GitHub Pages sem backend e sem transações reais</span><span>Paridade visual e funcional da demo estática com a aplicação real</span></div><div class="status-row"><span class="status-minus">Testes completos Django/PostgreSQL e restauração isolada ainda requerem execução</span><span>Homologação integral, testes de restauração e regressão de permissões em ambiente isolado</span></div><div class="status-row"><span class="status-minus">Homologação de segurança e release de produção não confirmados</span><span>Release homologado para usar com dados financeiros reais</span></div><p class="status-note">Nunca cadastre dados reais no live teste. Tudo que você digitar nessa página é apenas demonstração, sem persistência de produção.</p></aside></div></section>
-<section aria-labelledby="public-docs-title" class="section public-docs" id="documentacao"><div class="container public-docs-layout"><div><span class="eyebrow"><span class="eyebrow-line"></span> DOCUMENTAÇÃO / MATERIAL ABERTO</span><h2 id="public-docs-title">Documentação para quem usa,<br/><span class="light-weight">estuda e desenvolve.</span></h2><p>São 30 capítulos consolidados, 12 diagramas SVG com fontes Mermaid/DOT, modelo relacional, catálogo de rotas, arquitetura de execução, instalação, segurança, fluxo de importação, testes, qualidade e contribuição. Há ainda documentação de referência do código mais recente.</p><div class="hero-actions"><a class="button button-primary" href="documentacao/">Explorar documentação</a><a class="button button-alt" href="documentacao/manual.html">Manual técnico completo</a></div></div><div class="doc-metrics"><div><strong>30</strong><span>capítulos técnicos</span></div><div><strong>12</strong><span>diagramas editáveis</span></div><div><strong>GPLv3</strong><span>licença do software</span></div><div><strong>PT-BR</strong><span>documentação principal</span></div></div></div></section>
-<section aria-labelledby="cta-title" class="last-cta"><div class="container cta-content"><div class="cta-label"><span class="green-glint"></span> SEU CONTROLE. SUA LIBERDADE.</div><h2 id="cta-title">Software que você pode<br/>entender e transformar.</h2><p>Analise o código, estude o modelo e experimente a demonstração. A proposta ALECE é que a autonomia sobre as próprias finanças também seja autonomia sobre a tecnologia usada para administrá-las.</p><div class="cta-links"><a class="button button-white" href="https://github.com/caiotomaza/alece" rel="noopener noreferrer" target="_blank">Explorar repositório ↗</a><a class="cta-back" href="../../">Voltar ao portfólio de Caio <svg class="icon"><use href="#i-arrow"></use></svg></a></div><div aria-hidden="true" class="cta-decor">A.</div></div></section>
-</main>
-<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><a class="brand" href="./"><span class="brand-icon">A<span class="brand-tick"></span></span><span class="brand-text"><strong>ALECE<span class="brand-period">.</span></strong><small>OPEN SOURCE / SELF-HOSTED</small></span></a><p>Um projeto de gestão financeira com liberdade de código, privacidade por design e arquitetura aberta. Licença GNU GPL v3.</p></div><div class="footer-group"><strong>Explore</strong><a href="#sobre">O projeto</a><a href="#logica">Lógica financeira</a><a href="#tecnologias">Tecnologias</a><a href="#implantacao">Como rodar</a><a href="#modelo">UML e dados</a><a href="teste/">Live teste</a><a href="#funcionalidades">Módulos e recursos</a><a href="#qualidade">Qualidade e privacidade</a><a href="documentacao/">Documentação técnica</a></div><div class="footer-group"><strong>Código e contato</strong><a href="https://github.com/caiotomaza/alece" rel="noopener noreferrer" target="_blank">Repositório ALECE ↗</a><a href="https://github.com/caiotomaza/alece/blob/main/LICENSE" rel="noopener noreferrer" target="_blank">Licença GPL v3 ↗</a><a href="../../">Portfólio de Caio Tomaz</a><a href="https://www.linkedin.com/in/caiotomaza" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="mailto:caiotomaza@gmail.com">E-mail</a></div></div><div aria-label="Origem do projeto" class="footer-provenance"><div class="footer-flags"><span class="identity-tile"><img alt="Bandeira do Brasil" loading="lazy" src="assets/identidade/bandeira-brasil.png"/><small>BRASIL</small></span><span class="identity-tile"><img alt="Bandeira do Ceará" loading="lazy" src="assets/identidade/bandeira-ceara.png"/><small>CEARÁ</small></span><span class="identity-tile ntec-identity"><img alt="Logotipo NTEC fornecido no protótipo" loading="lazy" src="assets/identidade/ntec-original.png"/><small>NTEC</small></span></div><p><strong>Raízes brasileiras. Origem cearense.</strong> O ALECE foi desenvolvido inicialmente por profissionais da NTEC, como contribuição à comunidade brasileira e internacional de software livre. Projeto aberto e independente: a participação de profissionais não implica propriedade ou endosso institucional da NTEC.</p></div><div class="footer-bottom"><span>© <span id="year">2026</span> · ALECE — projeto open source em evolução.</span><span>Desenvolvimento inicial no Ceará · colaboração aberta à comunidade mundial.</span><span>Não vinculado à Assembleia Legislativa do Ceará. Sem transações bancárias reais.</span><a href="#topo">Voltar ao topo ↑</a></div></div></footer>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar" id="topo">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="ALECE — início">
+        <img src="./assets/alece.svg" alt="" width="34" height="34" class="brand-mark" />
+        <span class="brand-name">ALECE</span>
+      </a>
+
+      <nav class="nav" id="alece-nav" aria-label="Navegação do ALECE" data-nav>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#cenarios">Para quem é</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#telas">Interface</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm nav-hide-sm" href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">
+          <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="btn btn-primary btn-sm" href="./documentacao/">
+          <span>Documentação</span>
+          <svg class="ic-xs ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="alece-nav" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero inspirado em alece.mp4 -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow-pill hero-anim" style="--d:0ms">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Software livre · GNU GPL-3.0-only · Go + SQLite + Vue 3</span>
+        </div>
+
+        <h1 class="hero-anim" style="--d:70ms">
+          Controle financeiro.<br />
+          Com <mark class="hl">seus dados</mark> na sua máquina.
+        </h1>
+
+        <p class="hero-lead hero-anim" style="--d:140ms">
+          Quanto sobra depois de pagar tudo o que vence este mês? O ALECE reúne contas, despesas previsíveis e imprevisíveis, faturas, reserva de emergência e investimentos em um núcleo local, auditável e sem telemetria.
+        </p>
+
+        <div class="hero-cta hero-anim" style="--d:210ms">
+          <a class="btn btn-primary" href="./documentacao/">
+            <span>Ver documentação</span>
+            <svg class="ic ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#simulador">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
+            <span>Testar simulador</span>
+          </a>
+        </div>
+
+        <div class="hero-trust hero-anim" style="--d:280ms">
+          <span class="trust-badge">✓ Sem mensalidade</span>
+          <span class="trust-badge">✓ Sem nuvem obrigatória</span>
+          <span class="trust-badge">✓ Backup rotativo automático</span>
+        </div>
+      </div>
+
+      <div class="hero-stage hero-anim" style="--d:160ms" aria-label="Prévia da interface real do ALECE">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <figure class="stage-desktop">
+          <img src="./assets/real-visao-geral-escura.webp" alt="Painel principal do ALECE com saldo em destaque verde, metas, planejamento e contas" loading="eager" />
+        </figure>
+        <figure class="stage-mobile float-slow">
+          <img src="./assets/painel-390.png" alt="Versão móvel responsiva do ALECE em tela de 390 px" loading="eager" />
+        </figure>
+        <div class="stage-chip float-alt">
+          <span class="chip-icon" aria-hidden="true">
+            <svg class="ic-xs" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div>
+            <strong>100% Local</strong>
+            <span>SQLite + Go nativo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa de plataformas e stack -->
+    <section class="strip" aria-label="Plataformas e tecnologias">
+      <div class="wrap strip-inner">
+        <span>Windows EXE</span>
+        <span>Linux DEB · RPM · AppImage</span>
+        <span>Docker &amp; ZimaOS</span>
+        <span>Go + SQLite</span>
+        <span>Vue 3 + TypeScript</span>
+        <span>Leitor Python sob demanda</span>
+      </div>
+    </section>
+
+    <!-- Como o ALECE funciona — 3 cards empilhados estilo alece.mp4 -->
+    <section class="section wrap" id="como-funciona">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">• EXPLICADO</span>
+        <h2>Como o ALECE <span class="serif-accent">funciona</span></h2>
+        <p>Entenda a base do sistema em três passos diretos — sem contar o mesmo dinheiro duas vezes.</p>
+      </div>
+
+      <div class="steps-stack">
+        <article class="step-card" data-reveal>
+          <div class="step-copy">
+            <span class="step-num">01</span>
+            <h3>Separe o que você <mark class="hl">tem hoje</mark> do que entrou no mês</h3>
+            <p>A renda explica de onde veio o recurso na competência; o saldo informa quanto está disponível agora. Se o salário já caiu na conta, ele não é somado uma segunda vez.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-frame">
+              <img src="./assets/real-visao-geral-clara.webp" alt="Visão geral clara do saldo e competência no ALECE" loading="lazy" />
+            </div>
+            <div class="floating-badge fb-emerald float-alt">
+              <strong>Posição ≠ Fluxo</strong>
+              <span>Diferencia R$ 0,00 de conta não informada</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card" data-reveal>
+          <div class="step-copy">
+            <span class="step-num">02</span>
+            <h3>Organize gastos por <mark class="hl">previsibilidade</mark> e finalidade</h3>
+            <p>Classifique cada saída entre Essencial, Estratégica ou Discricionária — previsível ou imprevisível. Compras no cartão e pagamento da fatura não duplicam o consumo.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-frame">
+              <img src="./assets/real-despesas-escura.webp" alt="Despesas mensais por competência no ALECE" loading="lazy" />
+            </div>
+            <div class="floating-badge fb-light float-slow">
+              <strong>Fatura sem duplicação</strong>
+              <span>Consumo e quitação tratados separadamente</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card" data-reveal>
+          <div class="step-copy">
+            <span class="step-num">03</span>
+            <h3>Projete o livre e construa sua <mark class="hl">reserva</mark> com clareza</h3>
+            <p>Acompanhe a evolução acumulada dos investimentos, priorize objetivos e calcule sua reserva de emergência automaticamente a partir das despesas essenciais.</p>
+          </div>
+          <div class="step-visual">
+            <div class="step-frame">
+              <img src="./assets/real-investimentos-escura.webp" alt="Tela de investimentos e objetivos do ALECE" loading="lazy" />
+            </div>
+            <div class="floating-badge fb-dark float-alt">
+              <strong>Meta padrão: 9 meses</strong>
+              <span>Calculada direto dos gastos essenciais</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Vantagens por perfil — Abas segmentadas estilo alece.mp4 -->
+    <section class="section wrap" id="cenarios">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">• PARA QUEM É</span>
+        <h2>Vantagens sob medida para</h2>
+        <div class="seg-tabs" role="tablist" aria-label="Perfis de uso do ALECE">
+          <button class="seg-tab is-active" role="tab" aria-selected="true" data-persona="individual" type="button">Uso individual</button>
+          <button class="seg-tab" role="tab" aria-selected="false" data-persona="familia" type="button">Família</button>
+          <button class="seg-tab" role="tab" aria-selected="false" data-persona="nas" type="button">NAS &amp; Docker</button>
+        </div>
+      </div>
+
+      <div class="persona-grid" data-reveal>
+        <div class="persona-media">
+          <div class="persona-phone">
+            <img id="persona-img" src="./assets/painel-390.png" alt="Prévia do ALECE para uso individual" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="persona-body">
+          <ol class="persona-list" id="persona-list">
+            <li>
+              <span class="p-idx">01</span>
+              <div>
+                <strong>Clareza mensal em segundos</strong>
+                <p>Abra o painel e veja imediatamente o saldo disponível, as pendências da competência e o valor livre projetado.</p>
+              </div>
+            </li>
+            <li>
+              <span class="p-idx">02</span>
+              <div>
+                <strong>Simulação sem sujar o histórico</strong>
+                <p>Teste compras parceladas ou imprevistos no simulador antes de assumir o compromisso no mundo real.</p>
+              </div>
+            </li>
+            <li>
+              <span class="p-idx">03</span>
+              <div>
+                <strong>Privacidade absoluta no desktop</strong>
+                <p>Sem conta em nuvem, sem login forçado e sem enviar extratos bancários para servidores de terceiros.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="persona-kpi">
+            <p id="persona-kpi-desc">Meta inicial sugerida para autonomia financeira, editável por perfil a qualquer momento.</p>
+            <strong id="persona-kpi-val">9 meses</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Grid de Recursos — estilo alece.mp4 -->
+    <section class="section wrap" id="recursos">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">• RECURSOS</span>
+        <h2>Finanças locais. <span class="serif-accent">Simplificadas.</span></h2>
+        <p>Tudo o que você precisa para acompanhar patrimônio, gastos e metas sem planilhas frágeis.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-sm" data-reveal>
+          <h3>Cadastro direto e acessível</h3>
+          <p>Rótulos permanentes, campos obrigatórios claros e confirmação antes de descartar alterações não salvas.</p>
+          <div class="bento-img-wrap">
+            <img src="./assets/despesa.png" alt="Formulário de cadastro de despesa do ALECE" loading="lazy" />
+          </div>
+        </article>
+
+        <article class="bento-card bento-lg" data-reveal>
+          <h3>Instale onde você já trabalha</h3>
+          <p>O mesmo núcleo em Go + SQLite roda como app desktop no Windows e Linux ou como servidor contínuo na sua rede doméstica via Docker.</p>
+          <div class="os-pills">
+            <div class="os-pill">
+              <span class="os-tag">Desktop</span>
+              <strong>Windows</strong>
+              <span>EXE · ProgramData\ALECE</span>
+            </div>
+            <div class="os-pill">
+              <span class="os-tag">Desktop / CLI</span>
+              <strong>Linux</strong>
+              <span>DEB · RPM · AppImage</span>
+            </div>
+            <div class="os-pill">
+              <span class="os-tag">Servidor local</span>
+              <strong>NAS / ZimaOS</strong>
+              <span>Docker Compose</span>
+            </div>
+          </div>
+          <div class="bento-code-strip">
+            <code>docker compose up -d</code>
+            <span>Sem nuvem obrigatória · SQLite local</span>
+          </div>
+        </article>
+
+        <article class="bento-card bento-sm" data-reveal>
+          <h3>Backup rotativo e auditoria</h3>
+          <p>Cópias diárias automáticas mantidas em rotação de 3 dias, backup preventivo antes de restaurar e logs append-only.</p>
+          <div class="shield-box">
+            <div class="shield-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <ul class="shield-list">
+              <li><span>Retenção diária</span><strong>3 dias</strong></li>
+              <li><span>Antes de restaurar</span><strong>Backup prévio</strong></li>
+              <li><span>Padrão de log</span><code>AAAA-MM-DD-HH-MM.log</code></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="bento-card bento-lg" data-reveal>
+          <h3>Seus dados nunca saem da rede</h3>
+          <p>Zero telemetria, zero anúncios, zero dependências externas para abrir o painel. A documentação explica cada regra de cálculo, rota e rotina de recuperação.</p>
+          <div class="bento-img-wrap bento-img-top">
+            <img src="./assets/real-visao-geral-clara.webp" alt="Visão geral local do ALECE sem dependências externas" loading="lazy" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Simulador interativo -->
+    <section class="section wrap" id="simulador">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">• TESTE AGORA</span>
+        <h2>Simulador de <mark class="hl">projeção mensal</mark> e reserva</h2>
+        <p>Experimente exatamente a regra de cálculo usada pelo núcleo do ALECE diretamente no navegador.</p>
+      </div>
+
+      <div class="sim-shell" data-reveal>
+        <div class="sim-inputs">
+          <div class="field">
+            <label for="sim-saldo">Saldo disponível hoje (R$)</label>
+            <input id="sim-saldo" type="number" step="50" value="4800" />
+          </div>
+          <div class="field">
+            <label for="sim-pendencias">Pendências do mês (R$)</label>
+            <input id="sim-pendencias" type="number" step="50" value="1950" />
+          </div>
+          <div class="field">
+            <label for="sim-compra">Compra ou gasto simulado (R$)</label>
+            <input id="sim-compra" type="number" step="50" value="600" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="sim-essenciais">Essenciais/mês (R$)</label>
+              <input id="sim-essenciais" type="number" step="50" value="2400" />
+            </div>
+            <div class="field">
+              <label for="sim-meses">Meta (meses)</label>
+              <input id="sim-meses" type="number" min="1" max="36" value="9" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="sim-reserva-atual">Reserva acumulada (R$)</label>
+            <input id="sim-reserva-atual" type="number" step="100" value="8500" />
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="sim-hero-card">
+            <span>Projeção livre (Saldo − Pendências)</span>
+            <strong class="num" id="out-projecao">R$ 2.850,00</strong>
+            <small>Valor disponível antes de simular novos gastos.</small>
+          </div>
+          <div class="sim-mini-grid">
+            <div class="sim-mini">
+              <span>Com simulação</span>
+              <strong class="num" id="out-simulado">R$ 2.250,00</strong>
+              <small>Após o gasto hipotético</small>
+            </div>
+            <div class="sim-mini">
+              <span>Meta da reserva</span>
+              <strong class="num" id="out-meta">R$ 21.600,00</strong>
+              <small id="out-cobertura">Cobertura atual: 3,5 meses</small>
+            </div>
+          </div>
+          <div class="sim-prog">
+            <div class="sim-prog-head">
+              <span>Progresso da reserva</span>
+              <strong class="num" id="out-pct">39,4%</strong>
+            </div>
+            <div class="prog-track" id="out-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39">
+              <div class="prog-fill" id="out-bar" style="width: 39.4%"></div>
+            </div>
+            <p id="out-faltante">Faltam R$ 13.100,00 para atingir a meta configurada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrossel de capturas reais — estilo alece.mp4 -->
+    <section class="section wrap" id="telas">
+      <div class="carousel-head" data-reveal>
+        <div>
+          <span class="kicker">• INTERFACE REAL</span>
+          <h2>Um jeito mais calmo de olhar suas finanças</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="circle-btn" id="car-prev" type="button" aria-label="Tela anterior">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <button class="circle-btn" id="car-next" type="button" aria-label="Próxima tela">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel-stage" data-reveal>
+        <figure class="carousel-figure">
+          <div class="carousel-img-box">
+            <img id="car-img" src="./assets/real-visao-geral-clara.webp" alt="Visão geral clara do ALECE" loading="lazy" />
+          </div>
+          <figcaption class="carousel-cap">
+            <div>
+              <strong id="car-title">Visão geral (modo claro)</strong>
+              <p id="car-desc">Saldo disponível em destaque sólido verde, renda, despesas previsíveis, metas, planejamento e contas cadastradas.</p>
+            </div>
+            <span class="car-counter num" id="car-counter">01 / 05</span>
+          </figcaption>
+        </figure>
+        <div class="car-progress"><div id="car-progress-fill" style="width: 20%"></div></div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="closing wrap" data-reveal>
+      <div class="closing-card">
+        <div class="closing-copy">
+          <h2>Pronto para rodar o <mark class="hl">ALECE</mark> no seu ambiente?</h2>
+          <p>Leia o guia completo de arquitetura, regras de cálculo, instalação no Windows/Linux/Docker e rotinas de backup e restauração.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="./documentacao/">
+              <span>Abrir documentação</span>
+              <svg class="ic ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-outline" href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
+          </div>
+        </div>
+        <div class="closing-visual">
+          <img src="./assets/real-backup-clara.webp" alt="Tela de backup e restauração do ALECE" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">
+          <img src="./assets/alece.svg" alt="" width="28" height="28" />
+          <strong>ALECE</strong>
+        </div>
+        <p class="footer-sub">Gestão financeira pessoal e familiar, livre e auto-hospedada.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Produto</h4>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#cenarios">Para quem é</a>
+          <a href="#simulador">Simulador</a>
+        </div>
+        <div>
+          <h4>Documentação</h4>
+          <a href="./documentacao/#visao-geral">Visão geral</a>
+          <a href="./documentacao/#instalacao">Instalação</a>
+          <a href="./documentacao/#backup">Backup e restore</a>
+        </div>
+        <div>
+          <h4>Código</h4>
+          <a href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="./documentacao/#licenca">GPL-3.0-only</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">ALECE</div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Caio Tomaz Araújo Silva</span>
+      <span>Software livre sob licença GNU GPL-3.0-only</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>

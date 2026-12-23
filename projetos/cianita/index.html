@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cianita_site_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+  <title>Cianita — Seu conhecimento em cofres privados, sob controle total</title>
+  <meta name="description" content="Cianita é uma plataforma livre (AGPL-3.0-only) e auto-hospedada para gestão de notas em Markdown, cofres organizados, criptografia em repouso e controle granular de acesso." />
+  <meta name="author" content="Caio Tomaz Araújo Silva" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href="./assets/cianita-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Navbar pill centralizada inspirada em cianita.mp4 -->
+  <header class="header-wrap" id="topo">
+    <div class="pill-bar">
+      <a class="brand" href="./" aria-label="Cianita — início">
+        <img src="./assets/cianita-logo.svg" alt="" width="28" height="28" />
+        <span>Cianita</span>
+      </a>
+
+      <nav class="nav" id="cianita-nav" aria-label="Navegação do Cianita" data-nav>
+        <a href="#por-que">Conceito</a>
+        <a href="#editor">Editor</a>
+        <a href="#modulos">Telas</a>
+        <a href="#seguranca">Segurança</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="pill-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="pill-cta" href="./documentacao/">
+          <span>Documentação</span>
+          <span class="arrow-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="cianita-nav" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero centralizado editorial inspirado em cianita.mp4 -->
+    <section class="hero wrap">
+      <div class="hero-badge hero-anim" style="--d:0ms">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <span>AGPL-3.0-only · Auto-hospedado · Docker Ready</span>
+      </div>
+
+      <h1 class="hero-anim" style="--d:70ms">
+        Conhecimento organizado em <span class="accent-word">cofres privados</span>, sob seu controle.
+      </h1>
+
+      <p class="hero-lead hero-anim" style="--d:140ms">
+        O Cianita reúne editor Markdown em três modos, controle granular de acesso por cofre ou subárvore, criptografia em repouso e histórico transacional em uma aplicação self-hosted feita para durar.
+      </p>
+
+      <div class="hero-actions hero-anim" style="--d:210ms">
+        <a class="pill-cta pill-cta-lg" href="./documentacao/">
+          <span>Ler documentação</span>
+          <span class="arrow-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </span>
+        </a>
+        <a class="btn-ghost" href="https://github.com/caiotomaza/cianita" target="_blank" rel="noopener noreferrer">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>Código no GitHub</span>
+        </a>
+      </div>
+
+      <!-- Strip de stack centralizado -->
+      <div class="stack-strip hero-anim" style="--d:280ms" aria-label="Tecnologias principais">
+        <span>Laravel 13</span>
+        <span>PHP 8.4</span>
+        <span>Vue 3 + TS</span>
+        <span>PostgreSQL 17</span>
+        <span>Redis 7</span>
+        <span>Docker</span>
+      </div>
+
+      <!-- Showcase central grande com paginação < 01 / 05 > -->
+      <div class="showcase hero-anim" style="--d:320ms">
+        <div class="showcase-frame">
+          <img id="hero-shot" src="./assets/r42-1360-light-home.png" alt="Interface principal do Cianita no modo claro" loading="eager" />
+        </div>
+        <div class="showcase-meta">
+          <div class="showcase-caption">
+            <strong id="hero-shot-title">Cofres e navegação limpa</strong>
+            <span id="hero-shot-desc">Tela inicial do Cianita em modo claro, focada em leitura, acesso rápido e zero ruído visual.</span>
+          </div>
+          <div class="pager">
+            <button class="pager-btn" id="shot-prev" type="button" aria-label="Captura anterior">
+              <svg class="ic" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="pager-count num" id="shot-counter">01 / 05</span>
+            <button class="pager-btn" id="shot-next" type="button" aria-label="Próxima captura">
+              <svg class="ic" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial split + 3 cards -->
+    <section class="section wrap" id="por-que">
+      <div class="editorial-split" data-reveal>
+        <div>
+          <span class="kicker">POR QUE CIANITA</span>
+          <h2>Um espaço sério para suas notas, sem depender de nuvem fechada.</h2>
+        </div>
+        <p>
+          Construído desde o início para quem precisa de velocidade de escrita, estrutura hierárquica confiável e soberania real sobre os arquivos. Você hospeda no seu servidor, define quem acessa cada pasta e mantém tudo criptografado no banco.
+        </p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value-card" data-reveal>
+          <span class="v-icon" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          </span>
+          <h3>Markdown como cidadão de primeira classe</h3>
+          <p>Editor construído sobre CodeMirror 6 com realce limpo, atalhos rápidos, visualização lado a lado e alternância imediata entre código e leitura.</p>
+        </article>
+
+        <article class="value-card" data-reveal>
+          <span class="v-icon" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          </span>
+          <h3>Cofres e ACL aditiva</h3>
+          <p>Separe projetos pessoais, documentação técnica e equipes em cofres distintos com permissões herdadas e controláveis por pasta ou subárvore.</p>
+        </article>
+
+        <article class="value-card" data-reveal>
+          <span class="v-icon" aria-hidden="true">
+            <svg class="ic" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <h3>Journal transacional e conflito seguro</h3>
+          <p>Alterações simultâneas são protegidas por controle de versão com resposta HTTP 409, evitando sobrescrever o trabalho de outra sessão.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Editor interativo em 3 modos -->
+    <section class="section wrap" id="editor">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">EXPERIÊNCIA DE ESCRITA</span>
+        <h2>Três modos de trabalho no mesmo documento</h2>
+        <p>Alterne entre edição pura em Markdown, visualização dividida e modo de leitura confortável sem perder o foco.</p>
+      </div>
+
+      <div class="editor-window" data-reveal>
+        <div class="ed-toolbar">
+          <div class="ed-file">
+            <span class="ed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <code>arquitetura/cofres-seguranca.md</code>
+          </div>
+          <div class="ed-modes" role="tablist" aria-label="Modos do editor">
+            <button class="ed-tab is-active" role="tab" aria-selected="true" data-mode="split" type="button">Dividido</button>
+            <button class="ed-tab" role="tab" aria-selected="false" data-mode="edit" type="button">Editar</button>
+            <button class="ed-tab" role="tab" aria-selected="false" data-mode="preview" type="button">Leitura</button>
+          </div>
+        </div>
+
+        <div class="ed-body is-split" id="ed-body">
+          <div class="ed-pane ed-code">
+            <textarea id="md-input" aria-label="Editor Markdown interativo" spellcheck="false"># Protocolo de Cofres
+
+O **Cianita** cifra o conteúdo das notas em repouso com **AES-256-GCM** usando chaves derivadas via `HKDF-SHA256` a partir da `APP_KEY`.
+
+## Princípios ativos
+- Isolamento lógico por cofre e subárvore
+- Controle de concorrência com HTTP `409 Conflict`
+- Zero telemetria e deploy em container único
+
+> Cada gravação registra metadados de auditoria no journal transacional.</textarea>
+          </div>
+          <div class="ed-pane ed-preview" id="md-preview" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid 3 colunas de telas -->
+    <section class="section wrap" id="modulos">
+      <div class="section-head center" data-reveal>
+        <span class="kicker">INTERFACE EM DETALHES</span>
+        <h2>Construído para desktop e celular</h2>
+        <p>Mesma consistência visual em telas amplas e dispositivos móveis, com suporte nativo a modo claro e escuro.</p>
+      </div>
+
+      <div class="shots-grid">
+        <article class="shot-card" data-reveal>
+          <div class="shot-thumb">
+            <img src="./assets/r42-1360-dark-home.png" alt="Modo escuro do Cianita" loading="lazy" />
+          </div>
+          <h3>Modo escuro calibrado</h3>
+          <p>Contraste equilibrado para longas sessões de leitura e escrita sem cansar a visão.</p>
+        </article>
+
+        <article class="shot-card" data-reveal>
+          <div class="shot-thumb">
+            <img src="./assets/r42-1360-light-accounts.png" alt="Visão de contas e organização no Cianita" loading="lazy" />
+          </div>
+          <h3>Organização clara por contexto</h3>
+          <p>Estruturas, listas e configurações agrupadas de forma previsível, reduzindo cliques desnecessários.</p>
+        </article>
+
+        <article class="shot-card" data-reveal>
+          <div class="shot-thumb">
+            <img src="./assets/r42-1360-light-transfers.png" alt="Fluxo operacional e histórico no Cianita" loading="lazy" />
+          </div>
+          <h3>Operações e rastreabilidade</h3>
+          <p>Registro detalhado de ações para acompanhar mudanças e manter o histórico íntegro ao longo do tempo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Spotlight escuro de Segurança e Soberania — inspirado em cianita.mp4 -->
+    <section class="section wrap" id="seguranca">
+      <div class="dark-spotlight" data-reveal>
+        <div class="spot-top">
+          <div>
+            <span class="spot-kicker">SEGURANÇA &amp; SOBERANIA</span>
+            <h2>Seus dados são cifrados antes de tocar o disco.</h2>
+          </div>
+          <a class="spot-btn" href="./documentacao/#seguranca">Ver arquitetura →</a>
+        </div>
+
+        <div class="spot-grid">
+          <div class="spot-item">
+            <span class="spot-num">01</span>
+            <h3>AES-256-GCM em repouso</h3>
+            <p>Conteúdo sensível cifrado com autenticação integrada e derivação de chaves por <code>HKDF-SHA256</code> a partir da <code>APP_KEY</code>.</p>
+          </div>
+          <div class="spot-item">
+            <span class="spot-num">02</span>
+            <h3>ACL aditiva por subárvore</h3>
+            <p>Conceda acesso apenas ao cofre ou pasta necessária, com herança previsível e revogação imediata.</p>
+          </div>
+          <div class="spot-item">
+            <span class="spot-num">03</span>
+            <h3>Journal + HTTP 409</h3>
+            <p>Gravações protegidas por versão impedem perda silenciosa de texto em edições concorrentes.</p>
+          </div>
+          <div class="spot-item">
+            <span class="spot-num">04</span>
+            <h3>Zero telemetria</h3>
+            <p>Nenhum rastreador, nenhum envio de uso e nenhuma conta externa. O servidor roda sob FrankenPHP + Caddy em Docker.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section wrap" id="faq">
+      <div class="faq-layout">
+        <div class="faq-intro" data-reveal>
+          <span class="kicker">PERGUNTAS FREQUENTES</span>
+          <h2>Dúvidas diretas sobre instalação e uso</h2>
+          <p>Precisa de comandos de deploy, variáveis de ambiente ou detalhes da API? Consulte a documentação completa.</p>
+          <a class="pill-cta" href="./documentacao/">
+            <span>Abrir docs</span>
+            <span class="arrow-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Como eu subo o Cianita no meu servidor?</summary>
+            <p>Via Docker Compose ou ZimaOS usando a imagem oficial <code>caiotomaz/cianita:latest</code> junto com PostgreSQL 17 e Redis 7. O guia de instalação traz o YAML completo pronto para copiar.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O Cianita exige internet para funcionar?</summary>
+            <p>Não. Depois que a imagem Docker está no servidor, toda a aplicação roda localmente na sua rede interna ou atrás do seu proxy reverso.</p>
+          </details>
+          <details class="faq-item">
+            <summary>O que acontece se duas abas salvarem a mesma nota?</summary>
+            <p>O servidor compara a versão enviada com a versão gravada. Em caso de divergência, responde com <code>HTTP 409 Conflict</code> e preserva ambas as versões para resolução segura.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual é a licença do projeto?</summary>
+            <p>O Cianita é software livre sob licença <strong>AGPL-3.0-only</strong>, garantindo transparência do código e liberdade para auditar e auto-hospedar.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/cianita-logo.svg" alt="" width="26" height="26" />
+        <strong>Cianita</strong>
+        <span class="muted">· Gestão privada de conhecimento</span>
+      </div>
+      <div class="footer-links">
+        <a href="./documentacao/">Documentação</a>
+        <a href="./documentacao/#instalacao">Docker Compose</a>
+        <a href="./documentacao/#seguranca">Segurança</a>
+        <a href="https://github.com/caiotomaza/cianita" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Caio Tomaz Araújo Silva</span>
+      <span>Licença AGPL-3.0-only</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

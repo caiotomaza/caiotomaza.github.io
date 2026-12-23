@@ -1,203 +1,187 @@
-const root = document.documentElement;
-const body = document.body;
-const header = document.querySelector(".site-header");
-const nav = document.querySelector("[data-nav]");
-const menuToggle = document.querySelector("[data-menu-toggle]");
-const navLinks = [...document.querySelectorAll(".nav-link")];
-const backToTop = document.querySelector("[data-back-to-top]");
-const profileImage = document.querySelector("[data-profile-image]");
-const animatedElements = document.querySelectorAll("[data-animate], [data-stagger]");
-const counters = [...document.querySelectorAll("[data-count]")];
-const sections = navLinks
-  .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+(function () {
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+  var themeLabel = document.querySelector("[data-theme-label]");
+  var menuBtn = document.querySelector("[data-menu-toggle]");
+  var nav = document.querySelector("[data-nav]");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-item"));
+  var masthead = document.getElementById("topo");
+  var progressBar = document.getElementById("scroll-progress");
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Reveal the page (fade-in) and cancel the no-JS fallback timer.
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => root.classList.add("is-ready"));
-});
-window.clearTimeout(window.__revealFallbackTimer);
-
-function showProfileFallback() {
-  profileImage?.classList.add("is-missing");
-  profileImage?.setAttribute("aria-hidden", "true");
-}
-
-function setMenuState(isOpen) {
-  nav?.classList.toggle("is-open", isOpen);
-  menuToggle?.setAttribute("aria-expanded", String(isOpen));
-  menuToggle?.setAttribute("aria-label", isOpen ? "Fechar menu de navegação" : "Abrir menu de navegação");
-  body.classList.toggle("menu-open", isOpen);
-}
-
-function closeMenu() {
-  setMenuState(false);
-}
-
-menuToggle?.addEventListener("click", () => {
-  const isOpen = !nav?.classList.contains("is-open");
-  setMenuState(Boolean(isOpen));
-});
-
-navLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const target = document.querySelector(link.getAttribute("href"));
-
-    if (!target) {
-      return;
+  function syncThemeUI(theme) {
+    if (themeLabel) {
+      themeLabel.textContent = theme === "dark" ? "Claro" : "Escuro";
     }
-
-    event.preventDefault();
-    closeMenu();
-
-    target.scrollIntoView({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMenu();
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#111110" : "#F5F3EE");
+    }
   }
-});
 
-profileImage?.addEventListener("error", showProfileFallback);
+  syncThemeUI(root.getAttribute("data-theme") || "light");
 
-if (profileImage?.complete && profileImage.naturalWidth === 0) {
-  showProfileFallback();
-}
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      var next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("ct_portfolio_theme", next);
+      } catch (e) {}
+      syncThemeUI(next);
+    });
+  }
 
-function updateBackToTop() {
-  const scrolled = window.scrollY;
-  backToTop?.classList.toggle("is-visible", scrolled > 520);
-  header?.classList.toggle("is-scrolled", scrolled > 8);
-}
+  function closeMenu() {
+    if (!nav || !menuBtn) return;
+    nav.classList.remove("is-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("menu-open");
+  }
 
-backToTop?.addEventListener("click", (event) => {
-  event.preventDefault();
-  window.scrollTo({
-    top: 0,
-    behavior: prefersReducedMotion ? "auto" : "smooth",
-  });
-});
-
-if ("IntersectionObserver" in window) {
-  const navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        const activeLink = navLinks.find((link) => link.getAttribute("href") === `#${entry.target.id}`);
-        navLinks.forEach((link) => link.classList.toggle("is-active", link === activeLink));
-      });
-    },
-    {
-      rootMargin: "-35% 0px -55% 0px",
-      threshold: 0.01,
-    }
-  );
-
-  sections.forEach((section) => navObserver.observe(section));
-}
-
-if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-  animatedElements.forEach((element) => element.classList.add("is-visible"));
-} else {
-  body.classList.add("motion-ready");
-
-  const animationObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) {
-          return;
-        }
-
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    {
-      rootMargin: "0px 0px -12% 0px",
-      threshold: 0.15,
-    }
-  );
-
-  animatedElements.forEach((element) => {
-    const isInitiallyVisible = element.getBoundingClientRect().top < window.innerHeight * 0.9;
-
-    if (isInitiallyVisible) {
-      element.classList.add("is-visible");
-      return;
-    }
-
-    animationObserver.observe(element);
-  });
-}
-
-// Animated count-up for the stats band. The final frame restores the exact
-// authored text ("1.346", "94,43%") so formatting is always pixel-correct.
-if (counters.length && !prefersReducedMotion && "IntersectionObserver" in window) {
-  const states = new Map();
-
-  counters.forEach((counter) => {
-    const target = Number.parseFloat(counter.getAttribute("data-count"));
-
-    if (!Number.isFinite(target)) {
-      return;
-    }
-
-    const decimals = Number.parseInt(counter.getAttribute("data-count-decimals") || "0", 10);
-    const suffix = counter.getAttribute("data-count-suffix") || "";
-    const format = new Intl.NumberFormat("pt-BR", {
-      minimumFractionDigits: decimals,
-      maximumFractionDigits: decimals,
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.classList.toggle("menu-open", open);
     });
 
-    states.set(counter, { target, suffix, format, finalText: counter.textContent, done: false });
-    counter.textContent = format.format(0) + suffix;
-  });
+    navLinks.forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+    });
 
-  const counterObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        const state = states.get(entry.target);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+  }
 
-        if (!entry.isIntersecting || !state || state.done) {
-          return;
-        }
+  // Scroll progress bar + masthead shadow
+  function onScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    if (masthead) {
+      masthead.classList.toggle("is-scrolled", scrollTop > 12);
+    }
+    if (progressBar) {
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-        state.done = true;
-        observer.unobserve(entry.target);
+  // Active nav highlight on scroll
+  var sections = navLinks
+    .map(function (link) {
+      var id = link.getAttribute("href");
+      return id && id.charAt(0) === "#" ? document.querySelector(id) : null;
+    })
+    .filter(Boolean);
 
-        const duration = 1300;
-        const start = performance.now();
+  if ("IntersectionObserver" in window && sections.length) {
+    var navObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var targetHref = "#" + entry.target.id;
+          navLinks.forEach(function (link) {
+            link.classList.toggle("is-active", link.getAttribute("href") === targetHref);
+          });
+        });
+      },
+      { rootMargin: "-28% 0px -60% 0px" }
+    );
+    sections.forEach(function (sec) {
+      navObserver.observe(sec);
+    });
+  }
 
-        function step(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
+  // Scroll reveal animations
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var revealObserver = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+    );
+    revealEls.forEach(function (el) {
+      revealObserver.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
 
-          if (progress < 1) {
-            entry.target.textContent = state.format.format(state.target * eased) + state.suffix;
-            requestAnimationFrame(step);
-          } else {
-            entry.target.textContent = state.finalText;
-          }
-        }
+  // Animated metric counters
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        requestAnimationFrame(step);
+  function animateCounter(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var format = el.getAttribute("data-format");
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (isNaN(target) || reducedMotion) return;
+
+    var duration = 900;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var val = target * eased;
+
+      if (format === "int") {
+        el.textContent = Math.round(val).toLocaleString("pt-BR") + suffix;
+      } else if (format === "pct") {
+        el.textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+      } else {
+        el.textContent = Math.round(val) + suffix;
+      }
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  if ("IntersectionObserver" in window && counters.length && !reducedMotion) {
+    var countObserver = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    counters.forEach(function (c) {
+      countObserver.observe(c);
+    });
+  }
+
+  // Copy buttons in Contact with visual feedback
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      if (!text || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(function () {
+        var label = btn.querySelector("span");
+        var original = label ? label.textContent : btn.textContent;
+        btn.classList.add("is-copied");
+        if (label) label.textContent = "Copiado!";
+        window.setTimeout(function () {
+          btn.classList.remove("is-copied");
+          if (label) label.textContent = original;
+        }, 1800);
       });
-    },
-    { threshold: 0.5 }
-  );
-
-  states.forEach((_state, counter) => counterObserver.observe(counter));
-}
-
-updateBackToTop();
-window.addEventListener("scroll", updateBackToTop, { passive: true });
+    });
+  });
+})();

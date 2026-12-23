@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IPH – Hemoce">
+  <rect width="64" height="64" rx="14" fill="#991B1B"/>
+  <path d="M32 13C32 13 18 29.5 18 39.5C18 47.2 24.3 53 32 53C39.7 53 46 47.2 46 39.5C46 29.5 32 13 32 13Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <path d="M32 31V45M25 38H39" stroke="#991B1B" stroke-width="4" stroke-linecap="round"/>
+</svg>

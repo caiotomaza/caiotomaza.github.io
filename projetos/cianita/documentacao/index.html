@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cianita — Documentação Oficial</title>
+  <meta name="description" content="Documentação técnica completa do Cianita: conceitos, instalação, uso, arquitetura Laravel 13 / PHP 8.4 / FrankenPHP / Vue 3 / CodeMirror 6, criptografia AES-256-GCM, PostgreSQL 17, Redis 7, backup e deploy em NAS." />
+  <link rel="icon" type="image/svg+xml" href="../assets/cianita-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("cianita_site_theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="docs.css" />
+</head>
+<body>
+  <header class="docs-topbar">
+    <div class="tb-left">
+      <button type="button" class="icon-btn mobile-nav-btn" id="mobile-nav-btn" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <svg class="ic" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      </button>
+      <a href="../index.html" class="docs-brand" title="Página inicial do Cianita">
+        <img src="../assets/cianita-logo.svg" alt="Cianita" width="26" height="26" />
+        <span>Cianita</span>
+        <span class="brand-sub">Docs</span>
+      </a>
+    </div>
+
+    <div class="tb-center">
+      <button type="button" class="search-trigger" id="search-open" aria-label="Buscar na documentação">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <span>Buscar na documentação...</span>
+        <kbd>⌘ K</kbd>
+      </button>
+    </div>
+
+    <div class="tb-right">
+      <a href="cianita-docs-vault.zip" download="cianita-docs-vault.zip" class="icon-btn" aria-label="Download para Vault Cianita" title="Download para Vault Cianita">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="ic ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="ic ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <a href="https://github.com/caiotomaza/cianita" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Repositório no GitHub" title="GitHub">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="sb-backdrop" id="sb-backdrop"></div>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" id="docs-sidebar" aria-label="Navegação da documentação">
+      <details class="sb-group" open>
+        <summary>Começando</summary>
+        <div class="sb-links">
+          <a href="#conceitos" data-page="conceitos" class="is-active">Conceitos</a>
+          <a href="#sobre" data-page="sobre">Sobre o projeto</a>
+          <a href="#instalacao" data-page="instalacao">Instalação</a>
+          <a href="#como-usar" data-page="como-usar">Como usar</a>
+        </div>
+      </details>
+
+      <details class="sb-group" open>
+        <summary>Código &amp; Engenharia</summary>
+        <div class="sb-links">
+          <a href="#codigo" data-page="codigo">Organização do código</a>
+          <a href="#fluxo" data-page="fluxo">Como funciona por dentro</a>
+          <a href="#banco" data-page="banco">PostgreSQL, Redis &amp; Backup</a>
+        </div>
+      </details>
+
+      <details class="sb-group" open>
+        <summary>Build &amp; Distribuição</summary>
+        <div class="sb-links">
+          <a href="#deploy-nas" data-page="deploy-nas">NAS &amp; YAML plug and play</a>
+          <a href="#build-docker" data-page="build-docker">Build Docker &amp; Docker Hub</a>
+          <a href="#build-local" data-page="build-local">Testar no Windows ou Linux</a>
+        </div>
+      </details>
+    </aside>
+
+    <main class="docs-main">
+      <div class="article-meta-bar">
+        <div class="breadcrumb" aria-label="Localização">
+          <span id="bc-section">Começando</span>
+          <span>/</span>
+          <span id="bc-page">Conceitos</span>
+        </div>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copiar Markdown
+        </button>
+      </div>
+
+      <!-- 1. CONCEITOS -->
+      <article class="doc-page is-active" data-page="conceitos" data-section="Começando" data-title="Conceitos">
+        <h1>Conceitos</h1>
+        <p class="docs-lead">Como o Cianita organiza conhecimento privado em cofres, pastas lógicas, notas Markdown versionadas, vínculos entre notas e compartilhamento granular por ACL.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — o que é um cofre?</strong>
+          Pense em cada <strong>cofre</strong> como um fichário separado com chave própria. Dentro dele você cria pastas, escreve notas em texto puro (Markdown), conecta ideias entre si e guarda anexos. Se quiser dividir uma pasta com alguém, você libera <em>só aquela pasta</em> — o resto do fichário continua invisível.
+        </div>
+
+        <h2 id="modelo-conhecimento">Cofres, pastas lógicas e notas</h2>
+        <ul>
+          <li><strong>Espaço pessoal (<code>PersonalSpace</code>):</strong> raiz lógica de cada conta, responsável por agrupar cofres próprios e calcular a cota de armazenamento.</li>
+          <li><strong>Cofre (<code>Vault</code>):</strong> unidade máxima de isolamento. Pode ser privado ou ter pastas específicas delegadas via ACL.</li>
+          <li><strong>Pasta lógica (<code>Folder</code>):</strong> árvore hierárquica normalizada por <code>FolderNames</code>, desacoplada do caminho físico no disco (mover uma pasta ou nota não reescreve arquivos criptografados nem quebra IDs).</li>
+          <li><strong>Nota e revisões (<code>Note</code> / <code>NoteRevision</code>):</strong> cada gravação gera uma revisão imutável com hash SHA-256 e versão otimista, permitindo histórico completo e proteção contra sobrescrita simultânea.</li>
+        </ul>
+
+        <h2 id="compartilhamento-acl">Compartilhamento por grupo e ACL</h2>
+        <p>Diferente de permissões “tudo ou nada”, o Cianita separa <strong>grupos coletivos</strong> (<code>KnowledgeGroup</code>) de <strong>concessões explícitas</strong> (<em>grants</em> em <code>acl_grants</code>). Um grant pode atingir um cofre inteiro ou apenas uma pasta específica — validado sempre em tempo real pelo <code>AccessResolver</code>.</p>
+
+        <h2 id="links-e-grafo">Conexões e grafo de conhecimento</h2>
+        <p>As notas podem referenciar outras notas dentro do mesmo cofre. O controlador <code>KnowledgeController</code> extrai referências de saída, backlinks e monta os dados do grafo visual (<code>NoteGraph.vue</code>), além de pré-visualização segura de documentos e exportação em Markdown.</p>
+
+        <h2 id="arquivos-criptografados">Originais e criptografia em repouso</h2>
+        <p>Documentos enviados e corpos de nota são persistidos com integridade verificada e criptografia autenticada <strong>AES-256-GCM</strong> (<code>StorageCipher</code>), mantendo os arquivos legíveis apenas pela instância que detém o <code>APP_KEY</code> correto.</p>
+      </article>
+
+      <!-- 2. SOBRE O PROJETO -->
+      <article class="doc-page" data-page="sobre" data-section="Começando" data-title="Sobre o projeto">
+        <h1>Sobre o projeto</h1>
+        <p class="docs-lead">O Cianita é uma plataforma livre e auto-hospedada para gestão de notas Markdown, pastas e arquivos privados, construída com Laravel 13, PHP 8.4, Vue 3, PostgreSQL 17 e Redis 7.</p>
+
+        <h2 id="estagio-e-licenca">Estágio atual e licença</h2>
+        <div class="callout callout-info">
+          <strong>Status: Alpha para laboratório local</strong>
+          Conforme o <code>README.md</code> oficial, a versão atual é uma <em>alpha para laboratório local</em>. A operação contínua em NAS já possui manifesto hardened (<code>compose.nas.yaml</code>), mas ainda passa por testes finais de recuperação, HTTPS e atualização.
+        </div>
+        <ul>
+          <li><strong>Licença:</strong> <code>AGPL-3.0-only</code> (arquivo <code>LICENSE</code> na raiz).</li>
+          <li><strong>Foco em soberania de dados:</strong> roda na sua máquina ou no seu servidor doméstico com banco, cache e arquivos criptografados sob controle total.</li>
+          <li><strong>Aplicativo móvel:</strong> existe o repositório complementar <code>cianita-mobile</code> (atualmente em estrutura inicial, contendo README e licença).</li>
+        </ul>
+
+        <h2 id="stack-tecnica">Stack técnica verificada</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Camada</th>
+                <th>Tecnologia / Versão real</th>
+                <th>Papel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Backend / Framework</td>
+                <td><strong>PHP 8.4</strong> (<code>^8.4.1</code>) + <strong>Laravel 13</strong> (<code>^13.46</code>)</td>
+                <td>API, políticas de acesso, filas, scheduler, CLI Artisan e ciclo de revisões.</td>
+              </tr>
+              <tr>
+                <td>Servidor HTTP</td>
+                <td><strong>FrankenPHP</strong> (<code>dunglas/frankenphp:1-php8.4-bookworm</code>)</td>
+                <td>Execução PHP moderna com Caddy embutido (<code>docker/Caddyfile</code>).</td>
+              </tr>
+              <tr>
+                <td>Banco de dados</td>
+                <td><strong>PostgreSQL 17</strong> (<code>postgres:17-alpine</code>)</td>
+                <td>Metadados, identidade, grupos, ACLs, revisões, histórico de transferências e sessões criptografadas.</td>
+              </tr>
+              <tr>
+                <td>Cache e filas</td>
+                <td><strong>Redis 7</strong> (<code>redis:7-alpine</code> com AOF)</td>
+                <td>Cache de acesso rápido e fila de tarefas assíncronas consumidas pelo <code>worker</code>.</td>
+              </tr>
+              <tr>
+                <td>Frontend / Editor</td>
+                <td><strong>Vue 3.5</strong> + <strong>TypeScript 5.9</strong> + <strong>CodeMirror 6</strong> + <strong>Vite 7</strong></td>
+                <td>Editor Markdown contínuo, visualização renderizada, grafo de notas e painel administrativo.</td>
+              </tr>
+              <tr>
+                <td>Testes e qualidade</td>
+                <td><strong>PHPUnit 12</strong>, <strong>Laravel Pint</strong>, <code>vue-tsc</code> e testes Node</td>
+                <td>Testes PHP, formatação, checagem estática de tipos e scripts de smoke/drill em Python.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 3. INSTALAÇÃO -->
+      <article class="doc-page" data-page="instalacao" data-section="Começando" data-title="Instalação">
+        <h1>Instalação</h1>
+        <p class="docs-lead">O Cianita foi projetado para rodar continuamente em um <strong>NAS ou servidor doméstico</strong> e ser acessado pelo navegador, usando a imagem pública <code>caiotomaz/cianita:latest</code> no Docker Hub.</p>
+
+        <div class="callout callout-tip">
+          <strong>Aplicação web feita para NAS (não é app desktop)</strong>
+          Diferente de programas instalados no computador pessoal, o Cianita sobe via Docker Compose no seu NAS e fica acessível pela rede. Se quiser apenas testar no Windows ou Linux, veja as opções de teste abaixo (via Docker Desktop + WSL 2 ou Docker Engine).
+        </div>
+
+        <h2 id="opcoes-instalacao">Como subir</h2>
+        <div class="code-tabs" data-code-tabs>
+          <div class="ct-bar">
+            <div class="ct-tabs" role="tablist">
+              <button type="button" class="ct-tab is-active" data-tab="nas" role="tab" aria-selected="true">NAS / Docker Hub (Recomendado)</button>
+              <button type="button" class="ct-tab" data-tab="win" role="tab" aria-selected="false">Teste no Windows</button>
+              <button type="button" class="ct-tab" data-tab="linux" role="tab" aria-selected="false">Teste no Linux</button>
+            </div>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <div class="ct-panel is-active" data-panel="nas">
+            <pre><code># Salve o YAML plug and play da página "NAS & YAML plug and play" como compose.yaml
+# e suba com um único comando:
+docker compose up -d
+
+# Verificar se todos os serviços ficaram saudáveis:
+docker compose ps</code></pre>
+          </div>
+          <div class="ct-panel" data-panel="win">
+            <pre><code># Requisito: Docker Desktop + WSL 2 habilitado (modo Linux)
+# Na raiz do repositório, apenas para testes locais:
+.\scripts\windows\INICIAR.cmd
+
+# Acesse no navegador: http://127.0.0.1:8080</code></pre>
+          </div>
+          <div class="ct-panel" data-panel="linux">
+            <pre><code># Requisito: Docker Engine + plugin Docker Compose
+docker compose -f compose.local.yaml up -d
+
+# Acesse no navegador: http://127.0.0.1:8080</code></pre>
+          </div>
+        </div>
+
+        <h2 id="primeiro-acesso">Primeiro acesso e persistência</h2>
+        <ol class="step-list">
+          <li>Ao abrir <code>http://127.0.0.1:8080</code> pela primeira vez, o middleware <code>EnsureInitialized</code> redireciona para o assistente de configuração inicial (<code>FirstSetupController</code>).</li>
+          <li>Cadastre a conta administradora e faça login.</li>
+          <li>Guarde o arquivo <code>.env</code> (ou o volume <code>cianita_secrets</code> no modo NAS) — ele guarda o <code>APP_KEY</code> usado para descriptografar o storage.</li>
+        </ol>
+
+        <div class="callout callout-warn">
+          <strong>Onde ficam os arquivos gerados</strong>
+          Os arquivos gerados ficam fora do repositório: no Windows em <code>%LOCALAPPDATA%\Cianita</code> e no Linux em <code>~/.local/state/cianita</code>. Sempre preserve o <code>.env</code> e os volumes ao atualizar.
+        </div>
+      </article>
+
+      <!-- 4. COMO USAR -->
+      <article class="doc-page" data-page="como-usar" data-section="Começando" data-title="Como usar">
+        <h1>Como usar</h1>
+        <p class="docs-lead">Fluxo diário no Cianita: criar cofres, escrever em Markdown, navegar pelo grafo, importar pastas locais, gerenciar lixeira e proteger sua conta.</p>
+
+        <h2 id="rotina-diaria">Fluxo recomendado</h2>
+        <ol class="step-list">
+          <li><strong>Crie seu primeiro cofre:</strong> organize um cofre por contexto (ex.: trabalho, estudos, projetos) na navegação lateral (<code>VaultNavigation.vue</code>).</li>
+          <li><strong>Estruture em pastas lógicas:</strong> crie pastas e subpastas e mova notas usando o diálogo <code>MoveItemDialog.vue</code> sem perder histórico ou links.</li>
+          <li><strong>Escreva com salvamento seguro:</strong> use o modo contínuo/bruto (<code>RawEditor.vue</code> com CodeMirror 6) ou renderizado (<code>RenderedNote.vue</code>) com autosave controlado por versão otimista.</li>
+          <li><strong>Conecte e pesquise:</strong> use referências entre notas para alimentar o grafo (<code>NoteGraph.vue</code>) e a busca global do cofre (<code>KnowledgeController::search</code>).</li>
+          <li><strong>Compartilhe apenas o necessário:</strong> crie um grupo coletivo e emita uma concessão (<em>grant</em>) restrita à pasta desejada em <code>SharingController</code>.</li>
+        </ol>
+
+        <h2 id="importacao-exportacao">Importação, exportação e lixeira</h2>
+        <ul>
+          <li><strong>Importar acervo local:</strong> o assistente (<code>ImportPanel.vue</code> + <code>LocalVaultImportController</code>) importa notas Markdown e anexos respeitando cota de armazenamento (<code>StorageQuotaService</code>) e progresso cancelável (<code>TransferProgress</code>).</li>
+          <li><strong>Exportar em Markdown:</strong> <code>MarkdownExportController</code> empacota o cofre ou pasta em formato aberto para leitura fora do Cianita.</li>
+          <li><strong>Lixeira com retenção:</strong> itens excluídos vão para a lixeira local (<code>TrashRetention</code>) podendo ser restaurados ou esvaziados pelo dono do espaço.</li>
+        </ul>
+
+        <h2 id="seguranca-conta">Segurança da conta e backups</h2>
+        <p>Nas configurações (<code>AccountSecurity.vue</code>, <code>BackupSettings.vue</code> e <code>LogsSettings.vue</code>), você gera códigos de recuperação offline, altera senha, acompanha uso de cota, consulta logs de auditoria e dispara ou restaura backups ZIP.</p>
+      </article>
+
+      <!-- 5. ORGANIZAÇÃO DO CÓDIGO -->
+      <article class="doc-page" data-page="codigo" data-section="Código & Engenharia" data-title="Organização do código">
+        <h1>Organização do código</h1>
+        <p class="docs-lead">Inventário completo de cada camada real do Cianita: Controllers, Middlewares, Policies, Models, Services, comandos Artisan, frontend Vue 3/CodeMirror 6 e scripts Docker/Python.</p>
+
+        <h2 id="arvore-repositorio">Estrutura de diretórios</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>cianita/</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>cianita/
+├── app/
+│   ├── Console/Commands/     # 11 comandos Artisan (bootstrap, nas-init, ready, backup-mirror, encrypt...)
+│   ├── Http/
+│   │   ├── Controllers/      # 22 controllers (Auth, Vault, Note, Folder, Knowledge, Sharing, Ops...)
+│   │   ├── Middleware/       # 4 middlewares (EnsureInitialized, LocalSecurityHeaders, Cache, ActiveAccount)
+│   │   └── Requests/         # FormRequests de validação estrita por operação
+│   ├── Models/               # 7 modelos Eloquent (User, PersonalSpace, Vault, Folder, Note, NoteRevision, KnowledgeGroup)
+│   ├── Policies/             # 3 policies (VaultPolicy, KnowledgeGroupPolicy, UserPolicy)
+│   ├── Providers/            # AppServiceProvider
+│   └── Services/
+│       ├── Backup/           # Manifesto, contratos de recuperação (ACL/Group/Tree) e BackupRestoreService
+│       ├── Documents/        # PrivateDocumentGate (cota, admissão e conversão isolada)
+│       ├── Identity/         # AccessResolver, AccountService, GrantService, GroupService, RecoveryCodes...
+│       ├── Notes/            # NoteWriteService, DurableMarkdown, StorageCipher, FolderService, TrashRetention...
+│       └── Ops/              # AuditLogService
+├── database/migrations/      # 18 migrações PostgreSQL versionadas
+├── docker/                   # Caddyfile, 2 php.ini e 5 scripts de guarda/inicialização
+├── resources/js/             # Vue 3.5 + TypeScript + CodeMirror 6 (App.vue, 22 componentes, 2 composables, 21 módulos)
+├── scripts/                  # Automação Python/PHP de backup, restore drill, rollback e smoke tests
+├── scripts/windows/          # INICIAR.cmd, INICIAR.ps1, AGENDAR_BACKUP.ps1, DESAGENDAR_BACKUP.ps1
+├── Dockerfile                # Build multi-stage 4 estágios (Node 22 + FrankenPHP/PHP 8.4)
+└── compose.nas.yaml          # Pilha autônoma hardened com 7 serviços</code></pre>
+        </div>
+
+        <h2 id="controllers-middlewares">Controllers e Middlewares (<code>app/Http/</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Classe</th>
+                <th>Métodos públicos</th>
+                <th>Papel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>FirstSetupController</code> · <code>AuthenticatedSessionController</code></td><td><code>create</code>, <code>store</code>, <code>destroy</code></td><td>Bootstrap do primeiro administrador e login/logout de sessão.</td></tr>
+              <tr><td><code>VaultController</code> · <code>VaultTransferController</code></td><td><code>index</code>, <code>store</code>, <code>destroy</code>, <code>restore</code> · <code>create</code>, <code>store</code></td><td>CRUD de cofres, envio/restauração da lixeira e transferência de propriedade.</td></tr>
+              <tr><td><code>FolderController</code></td><td><code>index</code>, <code>renameVault</code>, <code>store</code>, <code>action</code>, <code>moveNote</code></td><td>Árvore de pastas lógicas, renomeação e movimentação de notas.</td></tr>
+              <tr><td><code>NoteController</code> · <code>NoteHistoryController</code> · <code>NoteArchiveController</code> · <code>NoteProtectionController</code></td><td><code>index</code>, <code>show</code>, <code>store</code>, <code>update</code>, <code>destroy</code>, <code>restore</code>, <code>__invoke</code></td><td>Escrita com versão otimista, histórico de revisões, arquivo e proteção contra exclusão.</td></tr>
+              <tr><td><code>KnowledgeController</code> <small>(323 linhas)</small></td><td><code>preview</code>, <code>search</code>, <code>references</code>, <code>graph</code>, <code>image</code>, <code>download</code></td><td>Busca, backlinks, grafo de notas, pré-visualização segura e download de anexos.</td></tr>
+              <tr><td><code>LocalVaultImportController</code> · <code>MarkdownExportController</code> · <code>TransferHistoryController</code></td><td><code>__invoke</code>, <code>entry</code>, <code>progress</code>, <code>cancel</code>, <code>index</code>, <code>store</code></td><td>Importação em lote/por entrada, exportação Markdown e progresso cancelável.</td></tr>
+              <tr><td><code>GroupController</code> · <code>SharingController</code></td><td><code>index</code>, <code>show</code>, <code>inspect</code>, <code>store</code>, <code>action</code>, <code>revoke</code></td><td>Grupos coletivos e emissão/revogação de grants ACL por cofre ou pasta.</td></tr>
+              <tr><td><code>AccountAdminController</code> · <code>AccountSecurityController</code> · <code>ProfileAvatarController</code></td><td><code>index</code>, <code>store</code>, <code>update</code>, <code>deactivate</code>, <code>reactivate</code>, <code>state</code>, <code>codes</code>, <code>password</code>, <code>recover</code></td><td>Administração de contas, códigos de recuperação, senha e avatar.</td></tr>
+              <tr><td><code>SettingsController</code> · <code>SettingsOpsController</code> · <code>SpaceController</code></td><td><code>directory</code>, <code>save</code>, <code>mail</code>, <code>logs</code>, <code>backups</code>, <code>runBackup</code>, <code>restoreBackup</code>, <code>trash</code>, <code>emptyTrash</code>, <code>usage</code></td><td>Diretório admin, SMTP, logs, backup/restauração, lixeira e uso de cota.</td></tr>
+              <tr><td><code>EnsureInitialized</code> · <code>LocalSecurityHeaders</code> · <code>PreventPrivateResponseCaching</code> · <code>RequireActiveAccount</code></td><td><code>handle($request, $next)</code></td><td>Middlewares de bootstrap, CSP com nonce dinâmico/HTTPS/origens, no-cache e bloqueio de contas inativas.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="servicos-dominio">Serviços de domínio (<code>app/Services/</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domínio / Classe</th>
+                <th>Métodos principais</th>
+                <th>Responsabilidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>Notes/NoteWriteService</code> <small>(296 linhas)</small></td><td><code>write</code>, <code>finalize</code>, <code>abortPrepared</code>, <code>read</code>, <code>readRevision</code>, <code>archive</code></td><td>Fluxo em duas fases (prepare → finalize/abort) mantendo banco e disco sincronizados.</td></tr>
+              <tr><td><code>Notes/DurableMarkdown</code> <small>(374 linhas)</small></td><td><code>publish</code>, <code>publishOriginal</code>, <code>verifyOriginal</code>, <code>materializeOriginal</code>, <code>writeAndSync</code></td><td>Gravação durável com <code>fsync</code> e verificação de tamanho e hash SHA-256.</td></tr>
+              <tr><td><code>Notes/StorageCipher</code> <small>(384 linhas)</small></td><td><code>isEncrypted</code>, <code>key</code>, <code>encryptString</code>, <code>decryptString</code>, <code>encryptFile</code></td><td>Criptografia autenticada <strong>AES-256-GCM</strong> em chunks de 1 MiB com chave HKDF-SHA256.</td></tr>
+              <tr><td><code>Notes/FolderService</code> · <code>FolderNames</code> · <code>StorageQuotaService</code> · <code>TrashRetention</code> · <code>DocumentPreview</code></td><td><code>overview</code>, <code>create</code>, <code>moveNote</code>, <code>ensureCapacity</code>, <code>purge</code>, <code>describe</code>, <code>inlineMime</code></td><td>Árvore lógica, normalização de nomes, cota por usuário, retenção de lixeira e mime seguro.</td></tr>
+              <tr><td><code>Notes/JournalAuthorization</code> · <code>JournalInspection</code> · <code>LegacyMigrationPlanner</code> · <code>LegacyMigrationService</code></td><td><code>lock</code>, <code>inspect</code>, <code>summarizeVerified</code>, <code>apply</code></td><td>Auditoria de integridade do journal de notas e migração verificada de formatos antigos.</td></tr>
+              <tr><td><code>Identity/AccessResolver</code> <small>(228 linhas)</small></td><td><code>serialize</code>, <code>snapshot</code>, <code>current</code>, <code>allows</code>, <code>scopeAllows</code>, <code>any</code></td><td>Avalia permissões efetivas (dono + grupo + grant de pasta) em tempo real.</td></tr>
+              <tr><td><code>Identity/AccountService</code> · <code>GroupService</code> · <code>GrantService</code> · <code>RecoveryCodes</code> · <code>ProfileAvatar</code> · <code>InstanceMail</code></td><td><code>create</code>, <code>transfer</code>, <code>issue</code>, <code>revoke</code>, <code>validDelegation</code>, <code>consume</code>, <code>validate</code></td><td>Ciclo de vida de contas, grupos, delegações ACL, recuperação offline, avatares e SMTP.</td></tr>
+              <tr><td><code>Backup/BackupRestoreService</code> <small>(405 linhas)</small></td><td><code>overview</code>, <code>runManualBackup</code>, <code>buildDownloadZip</code>, <code>restoreFromUpload</code>, <code>restoreFromDailyDate</code></td><td>Backup manual/diário em ZIP e restauração com validação de contrato.</td></tr>
+              <tr><td><code>Backup/BackupManifest</code> · <code>BackupRecoveryCandidate</code> · <code>AclRecoveryContract</code> · <code>GroupRecoveryContract</code> · <code>TreeRecoveryContract</code></td><td><code>create</code>, <code>verify</code>, <code>retentionEligible</code>, <code>derivedAction</code>, <code>validate</code></td><td>Contratos formais que verificam integridade de commit, versão do Postgres, ACLs, grupos e árvore antes de restaurar.</td></tr>
+              <tr><td><code>Documents/PrivateDocumentGate</code> · <code>Ops/AuditLogService</code></td><td><code>enforceQuota</code>, <code>admit</code>, <code>isolatedConverterEnv</code> · <code>collect</code>, <code>formatPlainText</code></td><td>Gate de admissão de documentos com ambiente isolado e coleta/exportação de logs.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="comandos-artisan">Comandos Artisan (<code>app/Console/Commands/</code>)</h2>
+        <ul>
+          <li><code>BootstrapCommand</code>, <code>NasInitCommand</code>, <code>ReadinessCommand</code> (<code>cianita:ready</code>) e <code>OperationalHealthCommand</code> — inicialização e checagens de saúde.</li>
+          <li><code>EncryptStorageCommand</code> (252 linhas) — migra objetos em disco para o formato criptografado AES-256-GCM.</li>
+          <li><code>BackupMirrorCommand</code> (257 linhas) e <code>ReconcileNotesCommand</code> — espelhamento de backup e reconciliação entre banco e disco.</li>
+          <li><code>CreateUserCommand</code>, <code>LocalAccountCommand</code>, <code>ManageIdentityCommand</code> e <code>AdminRecoveryCommand</code> — gestão de contas e recuperação via CLI.</li>
+        </ul>
+
+        <h2 id="frontend-vue">Frontend Vue 3 + CodeMirror 6 (<code>resources/js/</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Grupo</th>
+                <th>Arquivos principais</th>
+                <th>Papel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Shell &amp; Composables</strong></td><td><code>app.ts</code>, <code>App.vue</code> (2.522 linhas), <code>composables/useMoveDialog.ts</code> (398 linhas), <code>useTheme.ts</code></td><td>Orquestração da SPA, movimentação de pastas/notas e alternância de tema.</td></tr>
+              <tr><td><strong>Editor &amp; Visualização</strong></td><td><code>RawEditor.vue</code> (CodeMirror 6), <code>RenderedNote.vue</code>, <code>DocumentReader.vue</code>, <code>NoteGraph.vue</code>, <code>NoteProperties.vue</code>, <code>LogicalPathBar.vue</code></td><td>Edição Markdown bruta/renderizada, leitura de anexos, grafo de conexões e breadcrumb lógico.</td></tr>
+              <tr><td><strong>Admin &amp; Segurança</strong></td><td><code>AdminDirectory.vue</code> (590 linhas), <code>AccountSecurity.vue</code>, <code>BackupSettings.vue</code>, <code>LogsSettings.vue</code>, <code>MailSettings.vue</code>, <code>TransferList.vue</code>, <code>ImportPanel.vue</code></td><td>Gestão de contas/cotas, recuperação, backup/restauração, auditoria, SMTP e fila de importação.</td></tr>
+              <tr><td><strong>Módulos de domínio (<code>features/</code>)</strong></td><td><code>workspace/</code> (12 módulos: <code>autosave.ts</code>, <code>continuous-editor.ts</code>, <code>library-tree.ts</code>, <code>note-graph.ts</code>, <code>rendered-edit.ts</code>...) · <code>vaults/</code> (7 módulos) · <code>preferences/</code> (2 módulos)</td><td>Regras de estado, fila de importação, transporte, retenção de lixeira e preferências locais.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 6. COMO FUNCIONA POR DENTRO -->
+      <article class="doc-page" data-page="fluxo" data-section="Código & Engenharia" data-title="Como funciona por dentro">
+        <h1>Como funciona por dentro</h1>
+        <p class="docs-lead">Os mecanismos de engenharia que protegem notas, arquivos, sessões e permissões — acompanhados de explicações simples e de uma avaliação honesta dos trade-offs.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — por que gravar em duas etapas?</strong>
+          Se a energia acabar exatamente no meio do salvamento de uma nota, um sistema comum pode deixar o arquivo pela metade ou corrompido. O Cianita primeiro grava e tranca a cópia nova com um “carimbo digital” (SHA-256) e só depois diz ao banco de dados que aquela passou a ser a versão oficial.
+        </div>
+
+        <h2 id="escrita-duravel">Escrita em duas fases e journal de notas</h2>
+        <ol class="step-list">
+          <li><strong>Autorização e lock:</strong> <code>JournalAuthorization::lock()</code> trava o escopo da nota/cofre antes de aceitar a alteração e verifica a versão esperada (controle otimista de concorrência).</li>
+          <li><strong>Preparação no disco:</strong> <code>NoteWriteService::write()</code> chama <code>DurableMarkdown::publish()</code> / <code>writeAndSync()</code> para gravar com <code>fsync</code> e validar o hash SHA-256.</li>
+          <li><strong>Criptografia em streaming:</strong> antes de tocar o storage definitivo, <code>StorageCipher</code> cifra os bytes com <strong>AES-256-GCM</strong>.</li>
+          <li><strong>Finalização ou aborto seguro:</strong> se tudo conferir, <code>finalize(NoteRevision)</code> promove a revisão; em falha, <code>abortPrepared()</code> limpa o rascunho sem corromper a versão anterior.</li>
+        </ol>
+
+        <h2 id="criptografia-storage">Criptografia autenticada em repouso (<code>StorageCipher.php</code>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parâmetro</th>
+                <th>Valor real verificado</th>
+                <th>Finalidade</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Algoritmo</td><td><code>aes-256-gcm</code></td><td>Confidencialidade + autenticidade (detecta qualquer byte adulterado).</td></tr>
+              <tr><td>Derivação de chave</td><td><code>hash_hkdf('sha256', $raw, 32, 'cianita:storage:aes-256-gcm:v1')</code></td><td>Separador de domínio que evita reutilizar o <code>APP_KEY</code> bruto diretamente.</td></tr>
+              <tr><td>Cabeçalho mágico</td><td><code>"\0CIAENC1"</code> (<code>HEADER_BYTES = 17</code>)</td><td>Identifica instantaneamente se um objeto já está cifrado (<code>isEncrypted</code>).</td></tr>
+              <tr><td>Tamanho do chunk</td><td><code>1.048.576 bytes</code> (<code>1 MiB</code>)</td><td>Permite cifrar/decifrar arquivos grandes sem estourar memória RAM.</td></tr>
+              <tr><td>Nonce / Tag</td><td><code>12 bytes</code> / <code>16 bytes</code></td><td>Padrão recomendado do GCM contra reutilização e falsificação.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="seguranca-http">Cabeçalhos HTTP, CSP com nonce e sessões</h2>
+        <p>O middleware <code>LocalSecurityHeaders</code> protege toda requisição:</p>
+        <ul>
+          <li><strong>CSP dinâmico sem <code>unsafe-inline</code>:</strong> em cada acesso a <code>/</code>, gera um <strong>nonce aleatório de 24 bytes</strong> (<code>base64_encode(random_bytes(24))</code>) e injeta <code>style-src 'self' 'nonce-...'</code>.</li>
+          <li><strong>Modo NAS estrito:</strong> <code>LocalHttpPolicy::permitsRequest()</code> rejeita origens não habilitadas e exige HTTPS com HTTP <code>403</code> (<em>"HTTPS obrigatório no modo NAS."</em>) e flag <code>Secure</code> nos cookies.</li>
+          <li><strong>Expiração deslizante de sessão:</strong> recalcula o cookie com <code>LoginSession::cookieExpiry()</code> com base em <code>session.idle_lifetime</code>; no NAS, <code>SESSION_DRIVER=database</code> e <code>SESSION_ENCRYPT=true</code>.</li>
+        </ul>
+
+        <h2 id="avaliacao-arquitetural">Avaliação arquitetural &amp; trade-offs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Decisão</th>
+                <th>O que ganha</th>
+                <th>Trade-off / Limite assumido</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Laravel 13 + PostgreSQL 17 + Redis 7</strong></td>
+                <td>Base madura para multiusuário, ACL granular, filas assíncronas, scheduler e sessões criptografadas.</td>
+                <td>Mais pesado em RAM/CPU e mais peças operacionais (7 serviços no NAS) do que um binário único em SQLite.</td>
+              </tr>
+              <tr>
+                <td><strong>Criptografia por chunks de 1 MiB com <code>APP_KEY</code></strong></td>
+                <td>Proteção real contra leitura acidental do disco e streaming eficiente de anexos grandes.</td>
+                <td>Perder o <code>APP_KEY</code> torna o acervo irrecuperável; rotação exige re-criptografia controlada.</td>
+              </tr>
+              <tr>
+                <td><strong>FrankenPHP sem capacidades herdadas (<code>setcap -r</code>)</strong></td>
+                <td>Permite rodar com <code>cap_drop: [ALL]</code> e <code>no-new-privileges:true</code> sem erro <code>EPERM</code>.</td>
+                <td>Exige escutar em porta alta (<code>:8080</code>) atrás de proxy reverso HTTPS para uso externo.</td>
+              </tr>
+              <tr>
+                <td><strong>Estágio ainda em Alpha local</strong></td>
+                <td>Arquitetura de segurança e backup já validada por contratos formais e drills automatizados.</td>
+                <td>Faltam testes finais de recuperação, HTTPS em campo e atualização para uso de produção crítico em NAS.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 7. BANCO POSTGRESQL, REDIS & BACKUP -->
+      <article class="doc-page" data-page="banco" data-section="Código & Engenharia" data-title="PostgreSQL, Redis & Backup">
+        <h1>PostgreSQL, Redis &amp; Backup</h1>
+        <p class="docs-lead">As 18 migrações PostgreSQL 17, o papel do Redis 7 com AOF e o sistema de contratos formais de backup e recuperação do Cianita.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — por que o Cianita usa dois “motores” de dados?</strong>
+          O <strong>PostgreSQL</strong> é o cartório oficial: guarda contas, permissões, pastas e histórico de versões com máxima segurança. O <strong>Redis</strong> é o balcão de atendimento rápido: segura a fila de tarefas em segundo plano e respostas temporárias para a interface ficar ágil.
+        </div>
+
+        <h2 id="migracoes-postgres">Migrações PostgreSQL (18 arquivos)</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>database/migrations/</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>0001_01_01_000000_create_users_table.php          # Usuários e sessões base
+0001_01_01_000001_create_cache_table.php          # Tabela de cache fallback
+0001_01_01_000002_create_jobs_table.php           # Tabela de jobs fallback
+2026_11_15_000001_create_vaults_and_notes_tables  # Espaços, cofres e notas
+2026_11_15_000002_create_note_revisions.php       # Revisões imutáveis de notas
+2026_12_11_000001_harden_note_journal.php         # Endurecimento do journal de escrita
+2026_12_11_000002_allow_legacy_baseline.php       # Suporte a baseline legada
+2026_12_11_000003_add_account_identity.php        # Identidade e status da conta
+2026_12_11_000004_create_collective_groups.php    # Grupos coletivos
+2026_12_11_000005_create_logical_folders.php      # Pastas lógicas hierárquicas
+2026_12_11_000006_create_acl_grants.php           # Grants ACL por cofre ou pasta
+2026_12_13_000001_add_local_trash.php             # Lixeira local e retenção
+2026_12_13_000002_add_document_originals.php      # Metadados de anexos originais
+2026_12_14_000001_add_note_protection.php         # Trava de proteção de notas
+2026_12_16_000007_add_username_to_users_table.php # Nome de usuário único
+2026_12_16_000008_account_security.php            # Segurança e códigos de recuperação
+2026_12_16_000009_add_storage_quota_to_users.php  # Cota de armazenamento por usuário
+2026_12_17_000010_transfer_history.php            # Histórico de transferências</code></pre>
+        </div>
+
+        <h2 id="redis-e-filas">Redis 7, worker e scheduler</h2>
+        <ul>
+          <li><strong>Persistência AOF:</strong> iniciado com <code>redis-server --save 60 1 --appendonly yes</code>.</li>
+          <li><strong>Uso no Laravel:</strong> <code>REDIS_CLIENT=phpredis</code>, <code>CACHE_STORE=redis</code> e <code>QUEUE_CONNECTION=redis</code>.</li>
+          <li><strong>Worker assíncrono:</strong> <code>php artisan queue:work redis --sleep=3 --tries=3 --timeout=60</code>.</li>
+          <li><strong>Scheduler:</strong> <code>php artisan schedule:work</code> para tarefas recorrentes (retenção, checagens e manutenção).</li>
+        </ul>
+
+        <h2 id="contratos-backup">Contratos de backup e recuperação</h2>
+        <p>O diferencial de engenharia do Cianita em backup é validar <em>semanticamente</em> a cópia antes de aceitar uma restauração:</p>
+        <ul>
+          <li><code>BackupManifest</code> — amarra o backup ao <code>sourceCommit</code> e à versão principal do PostgreSQL (<code>postgresMajor</code>).</li>
+          <li><code>BackupRecoveryCandidate</code> — valida elegibilidade de retenção (<code>retentionEligible</code>) e hash lógico do acervo (<code>verify</code>).</li>
+          <li><code>AclRecoveryContract</code>, <code>GroupRecoveryContract</code> e <code>TreeRecoveryContract</code> — impedem restaurar cópias com ACLs órfãs, grupos quebrados ou árvore de pastas inconsistente.</li>
+          <li><strong>Scripts de verificação real (<code>scripts/</code>):</strong> <code>backup.py</code>, <code>backup_local.py</code>, <code>backup_contract.php</code>, <code>restore_drill_t07.py</code>, <code>upgrade_rollback_drill.py</code> e <code>compatibility_matrix_t09.py</code>.</li>
+        </ul>
+      </article>
+
+      <!-- 8. NAS & YAML PLUG AND PLAY -->
+      <article class="doc-page" data-page="deploy-nas" data-section="Build & Distribuição" data-title="NAS & YAML plug and play">
+        <h1>NAS &amp; YAML plug and play</h1>
+        <p class="docs-lead">O Cianita foi feito para rodar em um <strong>NAS / servidor doméstico</strong> e ser acessado pelo navegador. A imagem pública <code>caiotomaz/cianita:latest</code> está no Docker Hub — basta copiar e colar o YAML abaixo para subir tudo pronto.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — copiar, colar e usar</strong>
+          No ZimaOS, CasaOS, Portainer, Dockge ou terminal SSH do seu NAS, crie uma stack nova com o código abaixo, troque <code>CIANITA_URL</code> pelo endereço do seu NAS e clique em <strong>Deploy</strong>. As senhas do banco e a chave de criptografia são geradas automaticamente na primeira subida.
+        </div>
+
+        <h2 id="yaml-plug-and-play">YAML plug and play (<code>compose.yaml</code>)</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>compose.yaml — pronto para NAS (imagem pública caiotomaz/cianita:latest)</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>name: cianita
+
+services:
+  secrets-init:
+    image: caiotomaz/cianita:latest
+    restart: "no"
+    entrypoint: ["/usr/local/bin/cianita-secrets-init"]
+    environment:
+      CIANITA_SECRETS_DIR: /run/cianita-secrets
+      CIANITA_STORAGE_DIR: /app/storage
+      CIANITA_PGDATA_DIR: /var/lib/postgresql/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - cianita_secrets:/run/cianita-secrets
+      - cianita_storage:/app/storage:ro
+      - cianita_pgdata:/var/lib/postgresql/data:ro
+    networks: [backend]
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: cianita
+      POSTGRES_USER: cianita
+      POSTGRES_PASSWORD_FILE: /run/cianita-secrets/db_password
+    volumes:
+      - cianita_pgdata:/var/lib/postgresql/data
+      - cianita_secrets:/run/cianita-secrets:ro
+    networks: [backend]
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cianita -d cianita"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "yes"]
+    volumes:
+      - cianita_redisdata:/data
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  migrate:
+    image: caiotomaz/cianita:latest
+    restart: "no"
+    entrypoint: ["/usr/local/bin/cianita-nas-init"]
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: "https://cianita.seu-nas.local"
+      CIANITA_DEPLOY_MODE: nas
+      CIANITA_INIT_TIMEOUT: "60"
+      APP_KEY_FILE: /run/cianita-secrets/app_key
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: cianita
+      DB_USERNAME: cianita
+      DB_PASSWORD_FILE: /run/cianita-secrets/db_password
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      SESSION_SECURE_COOKIE: "true"
+      FILESYSTEM_DISK: local
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - cianita_storage:/app/storage
+      - cianita_secrets:/run/cianita-secrets:ro
+    networks: [backend]
+    depends_on:
+      secrets-init:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  app:
+    image: caiotomaz/cianita:latest
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: "https://cianita.seu-nas.local"
+      CIANITA_DEPLOY_MODE: nas
+      APP_KEY_FILE: /run/cianita-secrets/app_key
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: cianita
+      DB_USERNAME: cianita
+      DB_PASSWORD_FILE: /run/cianita-secrets/db_password
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      SESSION_SECURE_COOKIE: "true"
+      FILESYSTEM_DISK: local
+      CIANITA_PHP_MEMORY_LIMIT: 512M
+      CIANITA_PHP_POST_MAX_SIZE: 128M
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [frontend, backend]
+    ports:
+      - "8080:8080"
+    volumes:
+      - cianita_storage:/app/storage
+      - cianita_secrets:/run/cianita-secrets:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "php -r \"exit(@file_get_contents('http://127.0.0.1:8080/up') !== false ? 0 : 1);\" && php artisan cianita:ready --quiet"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+
+  worker:
+    image: caiotomaz/cianita:latest
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "redis", "--sleep=3", "--tries=3", "--timeout=60"]
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: "https://cianita.seu-nas.local"
+      CIANITA_DEPLOY_MODE: nas
+      APP_KEY_FILE: /run/cianita-secrets/app_key
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: cianita
+      DB_USERNAME: cianita
+      DB_PASSWORD_FILE: /run/cianita-secrets/db_password
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      FILESYSTEM_DISK: local
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - cianita_storage:/app/storage
+      - cianita_secrets:/run/cianita-secrets:ro
+    networks: [backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "grep -aq 'queue:work' /proc/1/cmdline && php artisan cianita:ready --quiet"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  scheduler:
+    image: caiotomaz/cianita:latest
+    restart: unless-stopped
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: "https://cianita.seu-nas.local"
+      CIANITA_DEPLOY_MODE: nas
+      APP_KEY_FILE: /run/cianita-secrets/app_key
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_DATABASE: cianita
+      DB_USERNAME: cianita
+      DB_PASSWORD_FILE: /run/cianita-secrets/db_password
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      FILESYSTEM_DISK: local
+      CIANITA_TRASH_AUTO_PURGE: "false"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - cianita_storage:/app/storage
+      - cianita_secrets:/run/cianita-secrets:ro
+    networks: [backend]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "grep -aq 'schedule:work' /proc/1/cmdline && php artisan cianita:ready --quiet"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+volumes:
+  cianita_secrets:
+  cianita_storage:
+  cianita_pgdata:
+  cianita_redisdata:</code></pre>
+        </div>
+
+        <h2 id="atualizar-no-nas">Subir, acessar e atualizar</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Terminal do NAS</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># Primeira subida
+docker compose up -d
+
+# Atualizar quando sair nova versão em caiotomaz/cianita:latest
+docker compose pull && docker compose up -d</code></pre>
+        </div>
+        <p><strong>Dica de HTTPS:</strong> no modo <code>nas</code>, o Cianita exige HTTPS (<code>SESSION_SECURE_COOKIE=true</code>). Se você estiver apenas testando na rede local sem proxy reverso/SSL, use o arquivo <code>compose.local.yaml</code> do repositório. Em produção no NAS, coloque um proxy reverso (Caddy, Nginx Proxy Manager, Traefik ou Cloudflare Tunnel) apontando para a porta <code>8080</code>.</p>
+
+        <h2 id="drills-recuperacao">Drills de recuperação e rollback</h2>
+        <p>Para validar atualizações com segurança antes de colocar dados importantes no NAS, o repositório inclui <code>scripts/restore_drill_t07.py</code> (ensaio de restauração), <code>scripts/upgrade_rollback_drill.py</code> (ensaio de upgrade/rollback) e <code>scripts/release_pipeline_check.py</code>.</p>
+      </article>
+
+      <!-- 9. BUILD DOCKER & DOCKER HUB -->
+      <article class="doc-page" data-page="build-docker" data-section="Build & Distribuição" data-title="Build Docker & Docker Hub">
+        <h1>Build Docker &amp; Docker Hub</h1>
+        <p class="docs-lead">Como o <code>Dockerfile</code> multi-stage de 4 estágios gera a imagem pública <code>caiotomaz/cianita:latest</code> compatível com <code>cap_drop: [ALL]</code>.</p>
+
+        <div class="callout callout-simple">
+          <strong>Em português simples — por que o build tem 4 etapas?</strong>
+          A primeira etapa monta a parte visual do site (Node), a segunda baixa as peças de PHP (Composer) e a última pega <em>só o resultado pronto</em>, deixando ferramentas de compilação de fora. Isso deixa a imagem final menor e mais segura.
+        </div>
+
+        <h2 id="estagios-dockerfile">Estágios do <code>Dockerfile</code></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estágio</th>
+                <th>Imagem base (pinned por SHA-256)</th>
+                <th>O que faz</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>frontend</code></td><td><code>node:22-bookworm-slim</code></td><td>Roda <code>npm ci --engine-strict</code> e <code>npm run build</code> (<code>vue-tsc --noEmit &amp;&amp; vite build</code>).</td></tr>
+              <tr><td><code>php-base</code></td><td><code>dunglas/frankenphp:1-php8.4-bookworm</code></td><td>Instala e valida <code>pdo_pgsql</code>, <code>pdo_sqlite</code>, <code>intl</code>, <code>zip</code>, <code>opcache</code>, <code>pcntl</code>, <code>redis</code>, <code>mbstring</code>, <code>xml</code>.</td></tr>
+              <tr><td><code>dependencies</code> / <code>checks</code></td><td><code>php-base</code> + <code>composer:2</code></td><td>Instala dependências sem dev com autoload otimizado; o alvo <code>checks</code> adiciona Node/npm só para CI sem volumes ou credenciais.</td></tr>
+              <tr><td><code>runtime</code></td><td><code>php-base</code></td><td>Copia build pronto, <code>Caddyfile</code>, <code>php.ini</code> (<code>512M</code> RAM / <code>128M</code> POST), 5 scripts de guarda, remove fontes JS/CSS, executa <code>setcap -r frankenphp</code> e roda como <code>USER www-data</code> na porta <code>8080</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="publicar-docker-hub">Build local e push para o Docker Hub</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>PowerShell / Bash — Build &amp; Push</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># 1. Login no Docker Hub
+docker login
+
+# 2. Build marcando a tag pública :latest
+docker build --platform linux/amd64 `
+  --build-arg CIANITA_SOURCE_SHA=$(git rev-parse --short HEAD) `
+  -t caiotomaz/cianita:latest .
+
+# 3. Enviar para o Docker Hub
+docker push caiotomaz/cianita:latest
+
+# Healthcheck executado a cada 30s dentro do container:
+# GET http://127.0.0.1:8080/up  +  php artisan cianita:ready --quiet</code></pre>
+        </div>
+      </article>
+
+      <!-- 10. TESTAR NO WINDOWS OU LINUX (OPCIONAL) -->
+      <article class="doc-page" data-page="build-local" data-section="Build & Distribuição" data-title="Testar no Windows ou Linux">
+        <h1>Testar no Windows ou Linux</h1>
+        <p class="docs-lead">O Cianita <strong>não</strong> é um aplicativo desktop — ele foi feito para rodar em um NAS via web. Use esta página apenas se quiser subir uma instância local de <strong>teste ou desenvolvimento</strong> no seu computador.</p>
+
+        <h2 id="requisitos-teste-win">Testar no Windows (Docker Desktop + WSL 2)</h2>
+        <p><strong>Pré-requisitos obrigatórios:</strong></p>
+        <ul>
+          <li>Windows 10/11 (64-bit) com virtualização ativada na BIOS.</li>
+          <li><strong>WSL 2</strong> instalado e atualizado (<code>wsl --install</code>).</li>
+          <li><strong>Docker Desktop</strong> em execução no modo de <em>containers Linux</em>.</li>
+          <li>Git para clonar o repositório (caso queira usar o script de conveniência).</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head">
+            <span>PowerShell — Teste no Windows</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># Na raiz do repositório Cianita:
+.\scripts\windows\INICIAR.cmd
+
+# Acesse no navegador: http://127.0.0.1:8080
+
+# Opcional: agendar ou remover backup local no Agendador de Tarefas
+.\scripts\windows\AGENDAR_BACKUP.ps1
+.\scripts\windows\DESAGENDAR_BACKUP.ps1</code></pre>
+        </div>
+
+        <h2 id="requisitos-teste-linux">Testar no Linux (Docker Engine + Compose)</h2>
+        <p><strong>Pré-requisitos obrigatórios:</strong></p>
+        <ul>
+          <li><strong>Docker Engine</strong> e o plugin <strong>Docker Compose</strong> (<code>docker compose version</code>).</li>
+          <li>Usuário atual no grupo <code>docker</code> (ou uso com <code>sudo</code>).</li>
+          <li>Porta <code>8080</code> livre no host local.</li>
+        </ul>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Bash — Teste no Linux</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code>docker compose -f compose.local.yaml up -d
+
+# Acesse no navegador: http://127.0.0.1:8080
+
+# Para encerrar preservando os dados:
+docker compose -f compose.local.yaml down</code></pre>
+        </div>
+
+        <h2 id="testes-e-qualidade">Suite de testes para desenvolvimento</h2>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Terminal — Qualidade &amp; Smoke</span>
+            <button type="button" class="code-copy-btn">Copiar</button>
+          </div>
+          <pre><code># Backend PHP / Laravel
+composer test
+vendor/bin/pint --test
+
+# Frontend TypeScript / Vue 3
+npm run typecheck
+npm run test
+npm run build
+
+# Verificações Python de estrutura, HTTP e navegador
+python3 scripts/check_repository_structure.py
+python3 scripts/smoke_http.py
+python3 scripts/smoke_browser.py</code></pre>
+        </div>
+      </article>
+
+      <nav class="pager-nav" aria-label="Navegação entre páginas">
+        <a href="#conceitos" class="pager-card" id="pager-prev" style="display:none">
+          <span>Anterior</span>
+          <strong>← Conceitos</strong>
+        </a>
+        <a href="#sobre" class="pager-card is-next" id="pager-next">
+          <span>Próximo</span>
+          <strong>Sobre o projeto →</strong>
+        </a>
+      </nav>
+
+      <footer class="docs-footer">
+        <span>Cianita · Software livre sob licença AGPL-3.0-only</span>
+        <a href="../index.html">Ir para a apresentação do Cianita</a>
+      </footer>
+    </main>
+
+    <aside class="docs-toc" aria-label="Nesta página">
+      <p class="toc-title">Nesta página</p>
+      <nav class="toc-nav" id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <!-- Modal de busca global ⌘ K -->
+  <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Buscar na documentação">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input type="search" id="search-input" placeholder="Buscar conceitos, ACL, AES-256-GCM, FrankenPHP, PostgreSQL..." autocomplete="off" />
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="docs.js"></script>
+</body>
+</html>

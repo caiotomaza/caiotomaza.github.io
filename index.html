@@ -1,474 +1,762 @@
 <!DOCTYPE html>
-
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<script>
-      /* Marca que o JS está ativo (evita flash) e arma um fallback: se o
-         script.js não rodar, o conteúdo é revelado mesmo assim. */
-      (function () {
-        var d = document.documentElement;
-        d.classList.add("js");
-        window.__revealFallbackTimer = window.setTimeout(function () {
-          d.classList.add("reveal-fallback");
-        }, 1500);
-      })();
-    </script>
-<title>Caio Tomaz | Service Desk, Suporte Técnico &amp; Infraestrutura de TI</title>
-<meta content="Caio Tomaz Araújo Silva: analista de suporte PL, Service Desk N1/N2 e infraestrutura. Experiência em operações de campo, saúde e saneamento. Projetos e formação em TI." name="description"/>
-<meta content="Caio Tomaz | Service Desk, Suporte Técnico &amp; Infraestrutura de TI" property="og:title"/>
-<meta content="Caio Tomaz Araújo Silva: analista de suporte PL, Service Desk N1/N2 e infraestrutura. Experiência em operações de campo, saúde e saneamento. Projetos e formação em TI." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="./assets/perfil.jpg" property="og:image"/>
-<meta content="Caio Tomaz Araújo Silva" name="author"/>
-<link href="https://github.com/caiotomaza" rel="me"/>
-<link href="https://linkedin.com/in/caiotomaza" rel="me"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="./styles.css" rel="stylesheet"/>
-<meta content="https://caiotomaza.github.io/" property="og:url"/><meta content="#0E1411" name="theme-color"/><meta content="pt_BR" property="og:locale"/><link href="https://caiotomaza.github.io/" rel="canonical"/><link href="./favicon.svg" rel="icon" type="image/svg+xml"/></head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ct_portfolio_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <title>Caio Tomaz — Suporte Técnico, Sistemas, Automação &amp; Software Self-Hosted</title>
+  <meta name="description" content="Caio Tomaz Araújo Silva: Analista de Suporte PL, Service Desk N1/N2, suporte a sistemas, automação e criador dos projetos livres ALECE e Cianita." />
+  <meta property="og:title" content="Caio Tomaz — Suporte Técnico, Sistemas, Automação &amp; Software Self-Hosted" />
+  <meta property="og:description" content="Mais de 3 anos em TI com Service Desk N1/N2, infraestrutura Linux/Windows, automação Microsoft 365/Power BI, Python e desenvolvimento de software livre self-hosted." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://caiotomaza.github.io/" />
+  <meta property="og:image" content="./assets/perfil.jpg" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="author" content="Caio Tomaz Araújo Silva" />
+  <meta name="theme-color" content="#F5F3EE" />
+  <link rel="canonical" href="https://caiotomaza.github.io/" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="me" href="https://github.com/caiotomaza" />
+  <link rel="me" href="https://linkedin.com/in/caiotomaza" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
 <body>
-<header class="site-header">
-<div class="header-inner">
-<a aria-label="Caio Tomaz — início" class="brand" href="#inicio"><span aria-hidden="true" class="brand-monogram">CT</span><span class="brand-text">Caio Tomaz</span><span aria-hidden="true" class="mark-dot"></span></a>
-<button aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu de navegação" class="menu-toggle" data-menu-toggle="" type="button">
-<span aria-hidden="true" class="menu-lines"></span>
-</button>
-<nav aria-label="Navegação principal" class="nav" data-nav="" id="site-nav">
-<a class="nav-link is-active" href="#sobre">Sobre</a>
-<a class="nav-link" href="#experiencia">Experiência</a>
-<a class="nav-link" href="#projetos">Projetos</a>
-<a class="nav-link" href="#competencias">Competências</a>
-<a class="nav-link" href="#formacao">Formação</a>
-<a class="nav-link" href="#certificacoes">Certificações</a>
-<a class="nav-link" href="#contato">Contato</a>
-</nav>
-</div>
-</header>
-<main id="inicio">
-<section aria-label="Apresentação" class="container hero">
-<div class="hero-content" data-stagger="">
-<p class="eyebrow">Barbalha, Ceará · Suporte técnico e infraestrutura</p>
-<h1>Suporte técnico e <span class="accent">infraestrutura</span> para operações que não podem parar.</h1>
-<p class="hero-subtitle">Analista de Suporte PL · Stefanini Brasil</p>
-<p class="hero-description">Profissional de TI com mais de 3 anos de experiência prática em suporte presencial e remoto, Service Desk e infraestrutura. Atualmente na Stefanini, em atendimento técnico de campo na região do Cariri e interior da Paraíba. Experiência anterior nos setores de saneamento e saúde, com automação e dados aplicados à operação.</p>
-<div aria-label="Ações principais" class="hero-actions">
-<a class="button button-primary" href="#experiencia">Ver experiências</a>
-<a class="button button-secondary" download="" href="./assets/curriculo-caio-tomaz.pdf">Baixar currículo</a>
-</div>
-<ul aria-label="Competências em destaque" class="tag-list">
-<li class="tag">Service Desk</li>
-<li class="tag">Suporte N1/N2</li>
-<li class="tag">ITIL</li>
-<li class="tag">SLA</li>
-<li class="tag">ITAM</li>
-<li class="tag">MDM/UEM</li>
-<li class="tag">Windows</li>
-<li class="tag">Linux</li>
-<li class="tag">Python</li>
-</ul>
-</div>
-<div class="hero-media" data-animate="">
-<div class="photo-frame">
-<img alt="Foto de perfil de Caio Tomaz Araújo Silva" class="profile-image" data-profile-image="" height="1025" onerror="this.classList.add('is-missing'); this.setAttribute('aria-hidden', 'true')" src="./assets/perfil.jpg" width="820"/>
-<div aria-hidden="true" class="photo-fallback">
-<div>
-<span class="photo-initials">CT</span>
-<p>Caio Tomaz Araújo Silva</p>
-</div>
-</div>
-</div>
-<div aria-label="Área de atuação" class="media-badge">
-<span class="stat-label">Foco atual</span>
-<span class="stat-value">Suporte de campo · Infraestrutura</span>
-</div>
-</div>
-</section>
-<section aria-label="Indicadores de desempenho em Service Desk" class="container stats-band">
-<p class="stats-kicker" data-animate="">Resultados na Aegea Saneamento · jul/2024 a jul/2026</p>
-<ul class="stats-grid" data-stagger="">
-<li class="stat-block">
-<span class="stat-figure">2º<span class="stat-unit">lugar</span></span>
-<span class="stat-caption">em volume de atendimento de toda a equipe de Service Desk do Ceará</span>
-</li>
-<li class="stat-block">
-<span class="stat-figure" data-count="1346">1.346</span>
-<span class="stat-caption">chamados atendidos em 2 anos</span>
-</li>
-<li class="stat-block">
-<span class="stat-figure" data-count="94.43" data-count-decimals="2" data-count-suffix="%">94,43%</span>
-<span class="stat-caption">dos chamados dentro do SLA — acima da meta de 90% da companhia</span>
-</li>
-<li class="stat-block">
-<span class="stat-figure">Zero</span>
-<span class="stat-caption">backlog no período</span>
-</li>
-</ul>
-</section>
-<section class="container section" id="sobre">
-<div class="section-header" data-animate="">
-<span class="section-kicker">01 / Sobre</span>
-<div>
-<h2 class="section-title">Perfil profissional</h2>
-<p class="section-lead">Atuo entre a resolução de incidentes e a continuidade operacional: diagnóstico de hardware e software, atendimento N1/N2, ativos e dispositivos corporativos, redes e ambientes Windows/Linux. A experiência em unidades de saúde, saneamento e atendimento de campo consolidou uma atuação prática, com foco em documentação, SLA e análise de causas. Também utilizo Python, Pandas e ferramentas de relatório para organizar e automatizar rotinas de TI.</p>
-</div>
-</div>
-<div class="about-grid" data-stagger="">
-<article class="card about-card">
-<span class="card-number">01</span>
-<h3>Service Desk &amp; Suporte</h3>
-<p>Atendimento N1 e N2 presencial, remoto e híbrido, com gestão completa de chamados em ITIL e cumprimento de SLA.</p>
-</article>
-<article class="card about-card">
-<span class="card-number">02</span>
-<h3>Infraestrutura &amp; Governança</h3>
-<p>Windows, Linux, redes, gestão de ativos (ITAM), MDM/UEM, segurança da informação e conformidade com a LGPD.</p>
-</article>
-<article class="card about-card">
-<span class="card-number">03</span>
-<h3>Automação &amp; Dados</h3>
-<p>Diferencial em Python e Pandas para reduzir trabalho manual e garantir a integridade do inventário e dos dados de suporte.</p>
-</article>
-</div>
-</section>
-<section class="container section" id="experiencia">
-<div class="section-header" data-animate="">
-<span class="section-kicker">02 / Experiência</span>
-<div>
-<h2 class="section-title">Experiência profissional</h2>
-<p class="section-lead">Trajetória em suporte técnico e operações corporativas, da infraestrutura hospitalar ao atendimento de campo e à gestão de Service Desk.</p>
-</div>
-</div>
-<div class="timeline" data-stagger="">
-<article class="timeline-item"><span aria-hidden="true" class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><span class="meta">Juazeiro do Norte/CE · Cariri e interior da Paraíba</span><h3>Analista de Suporte PL</h3><p class="company">Stefanini Brasil</p><span class="meta">Atendimento aos clientes Bradesco, Vibra e PagBank</span></div><span class="meta period">Out 2026 — atual</span></div>
-<ul class="bullet-list"><li>Atendimento técnico presencial de campo em instalações dos clientes, incluindo deslocamentos na região do Cariri cearense e no interior da Paraíba.</li><li>Manutenção preventiva e corretiva de computadores, impressoras e scanners, com diagnóstico de falhas e restabelecimento operacional.</li></ul>
-<ul aria-label="Competências na Stefanini" class="tag-list"><li class="tag">Suporte de campo</li><li class="tag">Hardware</li><li class="tag">Manutenção</li><li class="tag">Impressoras e scanners</li></ul></div></article>
-<article class="timeline-item"><span aria-hidden="true" class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><span class="meta">Crato, Ceará · Hemoce</span><h3>Suporte Operacional de Hardware e Software</h3><p class="company">Ello Serviços</p><span class="meta">Hemocentro Regional de Crato</span></div><span class="meta period">Jul 2026 — Set 2026</span></div>
-<ul class="bullet-list"><li>Suporte aos usuários, hardware, software e infraestrutura operacional do hemocentro, incluindo manutenção de equipamentos legados e servidores.</li><li>Configuração e administração de servidor Linux, compartilhamento de arquivos via Samba (SMB) e rotinas automatizadas de backup.</li><li>Preparação de infraestrutura temporária de TI para coletas externas.</li></ul>
-<ul aria-label="Competências na Ello Serviços" class="tag-list"><li class="tag">Linux</li><li class="tag">Samba/SMB</li><li class="tag">Backup</li><li class="tag">Servidores</li><li class="tag">Suporte operacional</li></ul></div></article>
-<article class="timeline-item"><span aria-hidden="true" class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><span class="meta">Crato, Ceará</span><h3>Estagiário de TI — Service Desk</h3><p class="company">Aegea Saneamento</p><span class="meta">Ambiental Ceará, Ambiental Crato e Regenera Cariri</span></div><span class="meta period">Jul 2024 — Jul 2026</span></div>
-<ul class="bullet-list"><li>Atendimento N1/N2 presencial, remoto e híbrido; abertura, classificação, acompanhamento e encerramento de chamados no ServiceNow, seguindo práticas ITIL e indicadores de SLA.</li><li class="is-highlight">1.346 chamados tratados em dois anos, 94,43% dentro do SLA (meta corporativa de 90%), backlog zerado e 2º maior volume de atendimentos da equipe de Service Desk do Ceará.</li><li>Suporte remoto com ManageEngine e apoio à gestão de usuários, permissões e acessos no Microsoft 365 e Azure AD.</li><li>Administração de aproximadamente 1.456 dispositivos corporativos com Urmobo UEM e Cloud4Mobile; gestão de ativos no nxt4insight e apoio a auditorias.</li><li>Tratamento de relatórios de inventário e chamados com Python/Pandas, Looker Studio e planilhas, reduzindo tarefas manuais.</li></ul>
-<ul aria-label="Competências na Aegea" class="tag-list"><li class="tag">ServiceNow</li><li class="tag">ManageEngine</li><li class="tag">ITIL / SLA</li><li class="tag">Azure AD</li><li class="tag">UEM / ITAM</li><li class="tag">Python / Pandas</li></ul></div></article>
-<article class="timeline-item"><span aria-hidden="true" class="timeline-dot"></span><div class="timeline-card"><div class="timeline-top"><div><span class="meta">Barbalha, Ceará</span><h3>Jovem Aprendiz de TI / Estagiário de Redes</h3><p class="company">Fundação Otília Correia Saraiva</p><span class="meta">Hospital Santo Antônio, Hospital do Coração do Cariri e Hospital Gran Cariri</span></div><span class="meta period">Ago 2022 — Mai 2024</span></div>
-<ul class="bullet-list"><li>Help Desk presencial e remoto via AnyDesk para equipes clínicas e administrativas, apoiando a continuidade do atendimento hospitalar.</li><li>Manutenção preventiva/corretiva de computadores, impressoras e redes locais; suporte a sistemas corporativos, incluindo Wareline (HIS/ERP hospitalar).</li><li>Apoio à infraestrutura de TI em setores críticos.</li></ul>
-<ul aria-label="Competências na Fundação" class="tag-list"><li class="tag">Help Desk</li><li class="tag">AnyDesk</li><li class="tag">Redes</li><li class="tag">Wareline</li><li class="tag">Ambiente hospitalar</li></ul></div></article>
-</div>
-</section>
-<section class="container section" id="projetos">
-<div class="section-header" data-animate="">
-<span class="section-kicker">03 / Projetos</span>
-<div>
-<h2 class="section-title">Projetos públicos</h2>
-<p class="section-lead">Projetos de desenvolvimento e pesquisa aplicada. O ALECE terá sua própria página de apresentação e um teste ao vivo, que serão disponibilizados futuramente.</p>
-</div>
-</div>
-<div class="project-grid" data-stagger=""><article class="card project-card is-featured alece-feature"><div><span class="project-flag">ESTUDO DE CASO · INTERFACE E ARQUITETURA</span><div class="alece-mini-label"><span class="alece-symbol">A</span><span>GESTÃO FINANCEIRA SELF-HOSTED</span></div><h3>ALECE</h3><p>Plataforma de gestão financeira pessoal e familiar concebida para execução local: múltiplos perfis financeiros, contas, despesas, planejamento, reserva, investimentos e revisão assistida de extratos. O protótipo de interface está em HTML; a aplicação Django/PostgreSQL ainda é uma proposta de implementação.</p><ul class="tag-list"><li class="tag">Python / Django (planejado)</li><li class="tag">PostgreSQL (planejado)</li><li class="tag">Docker (planejado)</li><li class="tag">Protótipo HTML</li><li class="tag">UX/UI</li></ul></div><div class="project-links alece-actions">
-<a aria-label="Portfólio do ALECE — página em preparação" class="project-link is-primary" href="./projetos/alece/" title="A apresentação será publicada neste endereço futuramente">Portfólio do ALECE ↗</a>
-<span aria-disabled="true" aria-label="Live teste do ALECE — disponível futuramente" class="project-link is-disabled" title="O endereço do teste ao vivo será adicionado depois">Live teste · em breve</span>
-</div>
-<p class="project-note">Apresentação ainda não publicada · endereço reservado: /projetos/alece/</p></article>
-<article class="card project-card">
-<div>
-<span aria-label="Projeto em destaque" class="project-flag">DESENVOLVIMENTO WEB · PROJETO</span>
-<h3>Clean Flow</h3>
-<p>
-                Sistema web e mobile de gestão de resíduos sólidos para empresas de saneamento: controle completo da
-                entrada à saída das estações de tratamento, com registros, dashboards, relatórios e gestão de acessos, além
-                de versão mobile para operadores de campo.
-              </p>
-<ul class="tag-list">
-<li class="tag">Laravel</li>
-<li class="tag">PHP</li>
-<li class="tag">MySQL</li>
-<li class="tag">Redis</li>
-<li class="tag">Nginx</li>
-<li class="tag">Docker</li>
-</ul>
-</div>
-<div class="project-links">
-<a class="project-link is-primary" href="https://github.com/caiotomaza/clean_flow" rel="noopener noreferrer" target="_blank">Repositório ↗</a>
-</div>
-</article>
-<article class="card project-card">
-<div>
-<h3>GovCert</h3>
-<p>
-                Sistema de auditoria e governança do uso de IA generativa em órgãos públicos: captura, registra e
-                classifica interações com IA, identifica risco de vazamento de dados sensíveis (CPF, credenciais) com
-                mascaramento obrigatório e exibe evidências em painel com KPIs e exportação CSV/PDF.
-              </p>
-<ul class="tag-list">
-<li class="tag">Laravel 12</li>
-<li class="tag">PHP 8.2</li>
-<li class="tag">MySQL</li>
-<li class="tag">Redis</li>
-<li class="tag">Chrome MV3</li>
-<li class="tag">Docker</li>
-<li class="tag">Sanctum</li>
-<li class="tag">IA Gemini/OpenAI</li>
-</ul>
-</div>
-<div class="project-links">
-<a class="project-link is-primary" href="https://github.com/caiotomaza/govcert" rel="noopener noreferrer" target="_blank">Repositório ↗</a>
-</div>
-</article>
-<article class="card project-card">
-<div>
-<h3>Flytics</h3>
-<p>
-                Projeto de análise de dados e machine learning em Python para prever atrasos e analisar a pontualidade de
-                voos: análise exploratória, modelos de classificação e regressão, dashboard e API de previsão.
-              </p>
-<ul class="tag-list">
-<li class="tag">Python</li>
-<li class="tag">Pandas</li>
-<li class="tag">NumPy</li>
-<li class="tag">scikit-learn</li>
-<li class="tag">XGBoost</li>
-<li class="tag">LightGBM</li>
-<li class="tag">CatBoost</li>
-<li class="tag">React</li>
-</ul>
-</div>
-<div class="project-links">
-<a class="project-link is-primary" href="https://github.com/caiotomaza/flytics" rel="noopener noreferrer" target="_blank">Repositório ↗</a>
-</div>
-</article>
-<article class="card project-card">
-<div>
-<h3>Analysis Retina</h3>
-<p>Estudo em Python com visão computacional e aprendizagem de máquina para análise exploratória de imagens de retina, sem finalidade clínica validada.</p>
-<ul class="tag-list">
-<li class="tag">Python</li>
-<li class="tag">Análise de Imagens</li>
-<li class="tag">Machine Learning</li>
-</ul>
-</div>
-<div class="project-links">
-<a class="project-link is-primary" href="https://github.com/caiotomaza/analysis_retina" rel="noopener noreferrer" target="_blank">Repositório ↗</a>
-</div>
-</article>
-</div>
-<p class="projects-more">Veja também <a href="https://github.com/caiotomaza" rel="noopener noreferrer" target="_blank">todos os meus repositórios no GitHub ↗</a>.</p>
-</section>
-<section class="container section" id="competencias">
-<div class="section-header" data-animate="">
-<span class="section-kicker">04 / Competências</span>
-<div>
-<h2 class="section-title">Habilidades técnicas</h2>
-<p class="section-lead">
-              Conjunto de práticas e ferramentas orientadas a suporte, Service Desk, governança, infraestrutura e análise
-              de dados.
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="masthead" id="topo">
+    <div class="masthead-inner">
+      <a class="wordmark" href="#topo" aria-label="Caio Tomaz — início">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="wordmark-icon" aria-hidden="true" />
+        <span class="wordmark-name">Caio Tomaz</span>
+      </a>
+
+      <nav class="primary-nav" id="site-nav" aria-label="Navegação principal" data-nav>
+        <a class="nav-item" href="#perfil">Perfil</a>
+        <a class="nav-item" href="#trajetoria">Trajetória</a>
+        <a class="nav-item" href="#projetos">Projetos</a>
+        <a class="nav-item" href="#competencias">Competências</a>
+        <a class="nav-item" href="#formacao">Formação</a>
+        <a class="nav-item" href="#contato">Contato</a>
+      </nav>
+
+      <div class="masthead-controls">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" data-theme-label>Escuro</span>
+        </button>
+        <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero-dossier" aria-label="Apresentação">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-meta-bar hero-anim" style="--delay: 0ms">
+          <span class="meta-pill">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Barbalha, Ceará · Brasil
+          </span>
+          <span class="meta-pill meta-pill-live">
+            <span class="live-dot" aria-hidden="true"></span>
+            Técnico em Suporte e Manutenção de Computadores · IPH – Instituto Pro-Hemo Saúde
+          </span>
+          <span class="meta-pill">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            Service Desk N1/N2 · Automação
+          </span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="display-title hero-anim" style="--delay: 80ms">
+              Infraestrutura que sustenta a operação.<br />
+              <em>Software livre</em> sob o seu controle.
+            </h1>
+            <p class="hero-lead hero-anim" style="--delay: 160ms">
+              Atuo em TI há mais de três anos com suporte técnico, atendimento a usuários e resolução de problemas em sistemas e infraestrutura, em operações corporativas de saúde e saneamento. Experiência consolidada em Service Desk, automação com SharePoint, Power Automate e Power BI, análise de dados em Python — além da criação de ferramentas self-hosted como <strong>ALECE</strong> e <strong>Cianita</strong>.
             </p>
-</div>
-</div>
-<div class="skill-grid" data-stagger="">
-<article class="card skill-card">
-<h3>Suporte e Service Desk</h3>
-<ul class="skill-list">
-<li>Service Desk</li>
-<li>Help Desk</li>
-<li>Suporte Técnico N1 e N2</li>
-<li>Atendimento presencial, remoto e híbrido</li>
-<li>Acesso remoto</li>
-<li>Gestão de chamados (tickets)</li>
-<li>Troubleshooting</li>
-</ul>
-</article>
-<article class="card skill-card">
-<h3>Ferramentas</h3>
-<ul class="skill-list"><li>ServiceNow (ITSM)</li><li>ManageEngine (suporte remoto e relatórios)</li><li>AnyDesk</li><li>Microsoft 365 / Outlook</li><li>Azure AD</li></ul>
-</article>
-<article class="card skill-card">
-<h3>Governança e Gestão de TI</h3>
-<ul class="skill-list">
-<li>ITIL</li>
-<li>ITSM</li>
-<li>ITAM</li>
-<li>SLA</li>
-<li>Gestão de ativos e inventário de TI</li>
-</ul>
-</article>
-<article class="card skill-card">
-<h3>Gerenciamento de Dispositivos</h3>
-<ul class="skill-list"><li>Urmobo UEM</li><li>Cloud4Mobile</li><li>nxt4insight</li><li>UEM / MDM e endpoints corporativos</li></ul>
-</article>
-<article class="card skill-card">
-<h3>Infraestrutura</h3>
-<ul class="skill-list"><li>Windows</li><li>Linux: Fedora Server e Ubuntu Server</li><li>Servidores, Samba/SMB e backup</li><li>Manutenção de hardware e impressoras</li><li>Redes locais e conectividade</li></ul>
-</article>
-<article class="card skill-card">
-<h3>Segurança e Dados</h3>
-<ul class="skill-list">
-<li>Segurança da Informação</li>
-<li>LGPD</li>
-<li>Rotinas de backup</li>
-<li>PostgreSQL</li>
-<li>MySQL</li>
-</ul>
-</article>
-<article class="card skill-card">
-<h3>Automação e Análise de Dados</h3>
-<ul class="skill-list"><li>Python / Pandas</li><li>Looker Studio</li><li>Google Sheets</li><li>Automação de tarefas</li><li>Tratamento de dados e relatórios</li></ul>
-</article>
-</div>
-</section>
-<section class="container section" id="formacao">
-<div class="section-header" data-animate="">
-<span class="section-kicker">05 / Formação</span>
-<div>
-<h2 class="section-title">Formação acadêmica</h2>
-<p class="section-lead">Base acadêmica em Sistemas de Informação e redes de computadores.</p>
-</div>
-</div>
-<div class="education-grid" data-stagger="">
-<div class="education-stack">
-<article class="card education-card">
-<h3>Bacharelado em Sistemas de Informação</h3>
-<div class="education-meta">
-<span class="meta">Centro Universitário Paraíso</span>
-<span class="meta">7º semestre — Noturno</span>
-<span class="meta">Previsão de conclusão: 2027</span>
-</div>
-</article>
-<article class="card education-card">
-<h3>Técnico em Redes de Computadores</h3>
-<div class="education-meta">
-<span class="meta">EEEP Otília Correia Saraiva</span>
-<span class="meta">Conclusão: 2022</span>
-</div>
-</article>
-</div>
-<article class="card language-card">
-<h3>Idiomas</h3>
-<ul class="language-list">
-<li>
-<strong>Português</strong>
-<span>Nativo</span>
-</li>
-<li>
-<strong>Inglês</strong>
-<span>Intermediário, leitura técnica e documentação</span>
-</li>
-<li>
-<strong>Espanhol</strong>
-<span>Básico</span>
-</li>
-</ul>
-</article>
-</div>
-</section>
-<section class="container section" id="certificacoes">
-<div class="section-header" data-animate="">
-<span class="section-kicker">06 / Certificações</span>
-<div>
-<h2 class="section-title">Cursos e certificações</h2>
-<p class="section-lead">Formações complementares em segurança, LGPD, fundamentos de TI, redes e dados.</p>
-</div>
-</div>
-<div class="cert-grid" data-stagger="">
-<article class="card cert-card">
-<h3>Segurança em Tecnologia da Informação</h3>
-<span class="meta">Fundação Bradesco, 2024</span>
-</article>
-<article class="card cert-card">
-<h3>Fundamentos de TI: Software e Hardware</h3>
-<span class="meta">Fundação Bradesco, 2024</span>
-</article>
-<article class="card cert-card">
-<h3>Introdução a Redes de Computadores</h3>
-<span class="meta">Fundação Bradesco, 2024</span>
-</article>
-<article class="card cert-card">
-<h3>Lei Geral de Proteção de Dados (LGPD)</h3>
-<span class="meta">Fundação Bradesco, 2023</span>
-</article>
-<article class="card cert-card">
-<h3>Lei Geral de Proteção de Dados (LGPD)</h3>
-<span class="meta">Academia Aegea, 2024</span>
-</article>
-<article class="card cert-card">
-<h3>Big Data e Internet das Coisas</h3>
-<span class="meta">Academia Aegea, 2025</span>
-</article>
-<article class="card cert-card">
-<h3>Programa de Segurança Digital</h3>
-<span class="meta">Academia Aegea, 2024</span>
-</article>
-<article class="card cert-card">
-<h3>Colaboração Ágil e Facilitação</h3>
-<span class="meta">Academia Aegea, 2024</span>
-</article>
-<article class="card cert-card"><h3>IA e produtividade pessoal no serviço público</h3><span class="meta">Escola Nacional de Administração Pública — Enap, 2026</span></article></div>
-</section>
-<section class="container section" id="contato">
-<div class="section-header" data-animate="">
-<span class="section-kicker">07 / Contato</span>
-<div>
-<h2 class="section-title">Contato</h2>
-<p class="section-lead">Para networking profissional, projetos e contato direto, utilize os canais abaixo. Acompanhe meu trabalho técnico no GitHub e minha trajetória profissional no LinkedIn.</p>
-<div class="contact-actions">
-<a class="button button-primary" href="mailto:caiotomaza@gmail.com">Enviar e-mail</a>
-<a class="button button-secondary" href="https://linkedin.com/in/caiotomaza" rel="noopener noreferrer" target="_blank">LinkedIn</a>
-<a class="button button-secondary" href="https://github.com/caiotomaza" rel="noopener noreferrer" target="_blank">GitHub</a>
-<a class="button button-secondary" download="" href="./assets/curriculo-caio-tomaz.pdf">Baixar currículo</a>
-</div>
-</div>
-</div>
-<div class="contact-grid" data-stagger="">
-<article class="card contact-panel">
-<h3>Canais profissionais</h3>
-<p>
-              Use os links oficiais abaixo para contato, networking profissional, acesso aos projetos no GitHub ou ao
-              currículo em PDF.
-            </p>
-</article>
-<aside aria-label="Links de contato" class="card contact-panel">
-<ul class="contact-list">
-<li>
-<a href="mailto:caiotomaza@gmail.com">
-<span class="contact-label">E-mail</span>
-<span class="contact-value">caiotomaza@gmail.com</span>
-</a>
-</li>
-<li>
-<a href="tel:+5588981675605">
-<span class="contact-label">Telefone</span>
-<span class="contact-value">(88) 98167-5605</span>
-</a>
-</li>
-<li>
-<a href="https://linkedin.com/in/caiotomaza" rel="noopener noreferrer" target="_blank">
-<span class="contact-label">LinkedIn</span>
-<span class="contact-value">linkedin.com/in/caiotomaza</span>
-</a>
-</li>
-<li>
-<a href="https://github.com/caiotomaza" rel="noopener noreferrer" target="_blank">
-<span class="contact-label">GitHub</span>
-<span class="contact-value">github.com/caiotomaza</span>
-</a>
-</li>
-<li>
-<a download="" href="./assets/curriculo-caio-tomaz.pdf">
-<span class="contact-label">Currículo</span>
-<span class="contact-value">curriculo-caio-tomaz.pdf</span>
-</a>
-</li>
-</ul>
-</aside>
-</div>
-</section>
-</main>
-<footer aria-label="Rodapé do portfólio" class="site-footer"><div class="footer-inner footer-layout">
-<div class="footer-about"><a class="footer-brand" href="#inicio"><span class="brand-monogram">CT</span><span>Caio Tomaz<span aria-hidden="true" class="mark-dot"></span></span></a><p>Suporte técnico, Service Desk N1/N2 e infraestrutura. Soluções práticas para a continuidade das operações.</p><p class="footer-location">Barbalha · Ceará · Brasil</p></div>
-<nav aria-label="Atalhos do site" class="footer-col"><h3>Navegação</h3><a href="#sobre">Sobre mim</a><a href="#experiencia">Experiência</a><a href="#projetos">Projetos</a><a href="#competencias">Competências</a><a href="#formacao">Formação</a></nav>
-<nav aria-label="Portfólio e projetos" class="footer-col"><h3>Projetos</h3><a href="#projetos">Ver projetos no site</a><a href="https://github.com/caiotomaza/clean_flow" rel="noopener noreferrer" target="_blank">Clean Flow ↗</a><a href="https://github.com/caiotomaza/govcert" rel="noopener noreferrer" target="_blank">GovCert ↗</a><a href="https://github.com/caiotomaza" rel="noopener noreferrer" target="_blank">GitHub · Código-fonte ↗</a></nav>
-<div class="footer-col footer-contact"><h3>Contato e perfis</h3><a href="mailto:caiotomaza@gmail.com">caiotomaza@gmail.com</a><a href="tel:+5588981675605">(88) 98167-5605</a><a href="https://www.linkedin.com/in/caiotomaza" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a download="" href="./assets/curriculo-caio-tomaz.pdf">Currículo em PDF ↓</a></div>
-</div><div class="footer-bottom"><span>© 2026 Caio Tomaz Araújo Silva</span><span>Portfólio estático · GitHub Pages</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
-<a aria-label="Voltar ao topo" class="back-to-top" data-back-to-top="" href="#inicio">↑</a>
-<script src="./script.js"></script>
+
+            <div class="hero-actions hero-anim" style="--delay: 240ms">
+              <a class="btn btn-solid" href="#projetos">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Explorar projetos</span>
+                <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn btn-line" href="#trajetoria">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Ver trajetória</span>
+              </a>
+              <a class="btn btn-ghost" href="./assets/curriculo-caio-tomaz.pdf" download>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Baixar currículo PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-portrait-col hero-anim" style="--delay: 180ms" aria-label="Retrato e foco atual">
+            <figure class="portrait-plate">
+              <div class="portrait-frame">
+                <img
+                  src="./assets/perfil.jpg"
+                  alt="Retrato de Caio Tomaz Araújo Silva"
+                  width="829"
+                  height="821"
+                  class="portrait-img"
+                  onerror="this.classList.add('is-missing')"
+                />
+              </div>
+              <figcaption class="portrait-caption">
+                <span class="mono-label">CAIO TOMAZ ARAÚJO SILVA</span>
+                <span class="mono-sub">Técnico em Suporte e Manutenção de Computadores · IPH – Instituto Pro-Hemo Saúde</span>
+              </figcaption>
+            </figure>
+
+            <div class="portrait-logos-strip" aria-label="Trajetória por instituições (da mais recente para a primeira)">
+              <a class="hero-logo-tile" href="https://prohemo.org.br/" target="_blank" rel="noopener noreferrer" title="IPH – Instituto Pro-Hemo Saúde (atual)">
+                <img src="./assets/logos/iph-hemoce.webp" alt="Logo IPH – Instituto Pro-Hemo Saúde" />
+              </a>
+              <a class="hero-logo-tile" href="https://stefanini.com/pt/" target="_blank" rel="noopener noreferrer" title="Stefanini Brasil">
+                <img src="./assets/logos/stefanini.webp" alt="Logo Stefanini Brasil" />
+              </a>
+              <a class="hero-logo-tile" href="https://cnpj.biz/06888220000180" target="_blank" rel="noopener noreferrer" title="Ello Serviços (informações da empresa)">
+                <img src="./assets/logos/ello.webp" alt="Logo Ello Serviços" />
+              </a>
+              <a class="hero-logo-tile" href="https://www.aegea.com.br/" target="_blank" rel="noopener noreferrer" title="Aegea Saneamento">
+                <img src="./assets/logos/aegea.webp" alt="Logo Aegea Saneamento" />
+              </a>
+              <a class="hero-logo-tile" href="https://hsa.focs.org.br/" target="_blank" rel="noopener noreferrer" title="Hospital Santo Antônio">
+                <img src="./assets/logos/hospital-santo-antonio.webp" alt="Logo Hospital Santo Antônio" />
+              </a>
+              <a class="hero-logo-tile" href="https://hcc.focs.org.br/" target="_blank" rel="noopener noreferrer" title="Hospital do Coração do Cariri">
+                <img src="./assets/logos/hospital-coracao-cariri.webp" alt="Logo Hospital do Coração do Cariri" />
+              </a>
+              <a class="hero-logo-tile" href="https://hsa.focs.org.br/cariri-e-representado-pelo-complexo-hospitalar-focs-na-hospitalar-2025/" target="_blank" rel="noopener noreferrer" title="Hospital Gran Cariri · Complexo Hospitalar FOCS">
+                <img src="./assets/logos/hospital-gran-cariri.webp" alt="Logo Hospital Gran Cariri" />
+              </a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="ledger-strip" data-reveal aria-label="Indicadores verificados em Service Desk na Aegea Saneamento">
+          <div class="ledger-header">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span class="mono-kicker">RESULTADOS OPERACIONAIS · AEGEA SANEAMENTO (JUL/2024 — JUL/2026)</span>
+          </div>
+          <dl class="ledger-grid">
+            <div class="ledger-cell" data-reveal style="--stagger: 0ms">
+              <dt>
+                <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                Posição estadual
+              </dt>
+              <dd><span class="ledger-num" data-count="2" data-suffix="º">2º</span><span class="ledger-note">em volume de atendimento no Service Desk do Ceará</span></dd>
+            </div>
+            <div class="ledger-cell" data-reveal style="--stagger: 80ms">
+              <dt>
+                <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Chamados concluídos
+              </dt>
+              <dd><span class="ledger-num" data-count="1346" data-format="int">1.346</span><span class="ledger-note">tickets tratados em 24 meses de operação</span></dd>
+            </div>
+            <div class="ledger-cell" data-reveal style="--stagger: 160ms">
+              <dt>
+                <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Cumprimento de SLA
+              </dt>
+              <dd><span class="ledger-num" data-count="94.43" data-format="pct">94,43%</span><span class="ledger-note">acima da meta corporativa de 90%</span></dd>
+            </div>
+            <div class="ledger-cell" data-reveal style="--stagger: 240ms">
+              <dt>
+                <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                Fila acumulada
+              </dt>
+              <dd><span class="ledger-num">Zero</span><span class="ledger-note">backlog ao longo do período analisado</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="perfil">
+      <div class="section-head" data-reveal>
+        <span class="section-num">01</span>
+        <div class="section-head-body">
+          <h2>Atuação prática</h2>
+          <p>Entre o diagnóstico de campo e a engenharia de sistemas locais: foco em continuidade, rastreabilidade, governança de ativos e automação que elimina retrabalho.</p>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar" data-reveal style="--stagger: 0ms">
+          <div class="pillar-top">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            </span>
+            <span class="pillar-index">A / OPERAÇÕES</span>
+          </div>
+          <h3>Service Desk &amp; Suporte a Sistemas</h3>
+          <p>Atendimento N1 e N2 presencial, remoto e híbrido com rigor de SLA, práticas ITIL, manutenção preventiva e corretiva de estações, servidores, impressoras e infraestrutura de campo.</p>
+        </article>
+        <article class="pillar" data-reveal style="--stagger: 90ms">
+          <div class="pillar-top">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </span>
+            <span class="pillar-index">B / AMBIENTES</span>
+          </div>
+          <h3>Infraestrutura, Ativos &amp; Governança</h3>
+          <p>Administração Windows e Linux (Fedora e Ubuntu Server), Samba/SMB, backups automatizados, gestão de ativos ITAM/UEM, controles de acesso no Azure AD e conformidade com LGPD e ISO 27001.</p>
+        </article>
+        <article class="pillar" data-reveal style="--stagger: 180ms">
+          <div class="pillar-top">
+            <span class="pillar-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <span class="pillar-index">C / ENGENHARIA</span>
+          </div>
+          <h3>Automação, Dados &amp; Software Self-Hosted</h3>
+          <p>Fluxos em SharePoint, Power Automate, Microsoft Lists e Power BI, análises em Python (Pandas) e Looker Studio, além de aplicações self-hosted construídas em Go, PHP/Laravel, Vue e Docker.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="trajetoria">
+      <div class="section-head" data-reveal>
+        <span class="section-num">02</span>
+        <div class="section-head-body">
+          <h2>Experiência profissional</h2>
+          <p>Da continuidade clínica em ambiente hospitalar à operação de saneamento em larga escala e ao suporte técnico em saúde pública e clientes corporativos.</p>
+        </div>
+      </div>
+
+      <div class="experience-table">
+        <article class="exp-row is-current" data-reveal>
+          <div class="exp-period">
+            <span class="mono-period">
+              <span class="live-dot" aria-hidden="true"></span>
+              Jan 2027 — Atual
+            </span>
+            <span class="exp-place">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Crato/CE · Hemoce
+            </span>
+            <a class="exp-logo-card" href="https://prohemo.org.br/" target="_blank" rel="noopener noreferrer" title="Abrir site do IPH – Instituto Pro-Hemo Saúde"><img src="./assets/logos/iph-hemoce.webp" alt="Logo IPH – Instituto Pro-Hemo Saúde" loading="lazy" /></a>
+          </div>
+          <div class="exp-detail">
+            <div class="exp-head">
+              <div class="exp-head-copy">
+                <div class="exp-title-line">
+                  <h3>Técnico em Suporte e Manutenção de Computadores</h3>
+                  <span class="exp-org">IPH – Instituto Pro-Hemo Saúde</span>
+                </div>
+                <p class="exp-context">Hemoce – Hemocentro Regional de Crato</p>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li>Suporte técnico aos usuários e às rotinas operacionais da unidade, diagnosticando e solucionando falhas de hardware, software e infraestrutura.</li>
+              <li>Manutenção preventiva e corretiva de estações de trabalho, equipamentos legados e servidores utilizados nas operações da instituição.</li>
+              <li>Configuração e administração de servidor Linux, compartilhamento de arquivos via Samba (SMB) e rotinas automatizadas de backup.</li>
+              <li>Montagem e suporte de infraestrutura temporária de TI para coletas externas, garantindo o funcionamento dos recursos em diferentes ambientes.</li>
+            </ul>
+            <div class="chip-row">
+              <span>Suporte operacional</span><span>Linux</span><span>Samba/SMB</span><span>Backup</span><span>Servidores</span><span>Coletas externas</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-row" data-reveal>
+          <div class="exp-period">
+            <span class="mono-period">Out 2026 — Dez 2026</span>
+            <span class="exp-place">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Juazeiro do Norte/CE · Cariri e PB
+            </span>
+            <a class="exp-logo-card" href="https://stefanini.com/pt/" target="_blank" rel="noopener noreferrer" title="Abrir site da Stefanini Brasil"><img src="./assets/logos/stefanini.webp" alt="Logo Stefanini Brasil" loading="lazy" /></a>
+          </div>
+          <div class="exp-detail">
+            <div class="exp-head">
+              <div class="exp-head-copy">
+                <div class="exp-title-line">
+                  <h3>Analista de Suporte PL</h3>
+                  <span class="exp-org">Stefanini Brasil</span>
+                </div>
+                <p class="exp-context">Clientes: Bradesco, Vivara e GEQ</p>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li>Manutenção preventiva e corretiva de computadores, impressoras e scanners nas unidades dos clientes atendidos pela Stefanini Group Brasil.</li>
+              <li>Atendimento técnico presencial em campo, com deslocamento pela região do Cariri cearense e pelo interior da Paraíba.</li>
+            </ul>
+            <div class="chip-row">
+              <span>Suporte de campo</span><span>Hardware</span><span>Manutenção</span><span>Impressoras e scanners</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-row" data-reveal>
+          <div class="exp-period">
+            <span class="mono-period">Jul 2026 — Set 2026</span>
+            <span class="exp-place">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Crato/CE · Hemoce
+            </span>
+            <a class="exp-logo-card" href="https://cnpj.biz/06888220000180" target="_blank" rel="noopener noreferrer" title="Ver informações da Ello Serviços"><img src="./assets/logos/ello.webp" alt="Logo Ello Serviços" loading="lazy" /></a>
+          </div>
+          <div class="exp-detail">
+            <div class="exp-head">
+              <div class="exp-head-copy">
+                <div class="exp-title-line">
+                  <h3>Suporte Operacional de Hardware e Software</h3>
+                  <span class="exp-org">Ello Serviços</span>
+                </div>
+                <p class="exp-context">Hemoce – Hemocentro Regional de Crato</p>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li>Atuação prévia na unidade do Hemoce Crato com suporte presencial aos usuários e resolução de incidentes de hardware, software e infraestrutura.</li>
+              <li>Manutenção preventiva e corretiva de computadores, equipamentos legados e servidores, além da administração de servidor Linux com Samba (SMB) e backups automatizados.</li>
+              <li>Preparação e acompanhamento de infraestrutura temporária de TI para ações de coleta externa.</li>
+            </ul>
+            <div class="chip-row">
+              <span>Linux</span><span>Samba/SMB</span><span>Backup</span><span>Servidores</span><span>Suporte operacional</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-row" data-reveal>
+          <div class="exp-period">
+            <span class="mono-period">Jul 2024 — Jul 2026</span>
+            <span class="exp-place">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Crato/CE
+            </span>
+            <a class="exp-logo-card" href="https://www.aegea.com.br/" target="_blank" rel="noopener noreferrer" title="Abrir site da Aegea Saneamento"><img src="./assets/logos/aegea.webp" alt="Logo Aegea Saneamento" loading="lazy" /></a>
+          </div>
+          <div class="exp-detail">
+            <div class="exp-head">
+              <div class="exp-head-copy">
+                <div class="exp-title-line">
+                  <h3>Estagiário de TI — Service Desk</h3>
+                  <span class="exp-org">Aegea Saneamento</span>
+                </div>
+                <p class="exp-context">Ambiental Ceará, Ambiental Crato e Regenera Cariri</p>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li>Atendimento N1/N2 presencial, remoto e híbrido pelo ServiceNow, cobrindo abertura, classificação, resolução, encerramento, escalonamentos, práticas ITIL e controle de SLA.</li>
+              <li class="exp-highlight"><strong>2º maior volume de atendimentos do Service Desk do Ceará:</strong> 1.346 chamados resolvidos em 2 anos, com 94,43% dentro do SLA (meta corporativa de 90%) e backlog zerado.</li>
+              <li>Suporte remoto via ManageEngine, tratamento de incidentes em endpoints e apoio à gestão de usuários e acessos no Microsoft 365 e Azure AD.</li>
+              <li>Administração de sites e informações setoriais no SharePoint e automação de fluxos no Power Automate integrando Microsoft Forms, Microsoft Lists e painéis gerenciais no Power BI.</li>
+              <li>Gestão de cerca de 1.456 dispositivos via Urmobo UEM e Cloud4Mobile, controle de ativos, inventário e licenças no nxt4insight e apoio a auditorias.</li>
+              <li>Análise e cruzamento de dados de inventário e chamados com Python (Pandas) no Google Colab, Excel, Google Sheets e Looker Studio, além de protótipo funcional no Google AppSheet para equipes de campo.</li>
+            </ul>
+            <div class="chip-row">
+              <span>ServiceNow</span><span>ManageEngine</span><span>SharePoint</span><span>Power Automate</span><span>Power BI</span><span>UEM / ITAM</span><span>Python / Pandas</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="exp-row" data-reveal>
+          <div class="exp-period">
+            <span class="mono-period">Ago 2022 — Mai 2024</span>
+            <span class="exp-place">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Barbalha/CE
+            </span>
+            <div class="exp-logo-card is-trio" aria-label="Hospitais da Fundação Otília Correia Saraiva"><a class="exp-logo-link" href="https://hsa.focs.org.br/" target="_blank" rel="noopener noreferrer" title="Abrir site do Hospital Santo Antônio"><img src="./assets/logos/hospital-santo-antonio.webp" alt="Hospital Santo Antônio" loading="lazy" /></a><a class="exp-logo-link" href="https://hcc.focs.org.br/" target="_blank" rel="noopener noreferrer" title="Abrir site do Hospital do Coração do Cariri"><img src="./assets/logos/hospital-coracao-cariri.webp" alt="Hospital do Coração do Cariri" loading="lazy" /></a><a class="exp-logo-link" href="https://hsa.focs.org.br/cariri-e-representado-pelo-complexo-hospitalar-focs-na-hospitalar-2025/" target="_blank" rel="noopener noreferrer" title="Hospital Gran Cariri · Complexo Hospitalar FOCS"><img src="./assets/logos/hospital-gran-cariri.webp" alt="Hospital Gran Cariri" loading="lazy" /></a></div>
+          </div>
+          <div class="exp-detail">
+            <div class="exp-head">
+              <div class="exp-head-copy">
+                <div class="exp-title-line">
+                  <h3>Jovem Aprendiz de TI / Estagiário de Redes</h3>
+                  <span class="exp-org">Fundação Otília Correia Saraiva</span>
+                </div>
+                <p class="exp-context">Hospital Santo Antônio, Hospital do Coração do Cariri e Hospital Gran Cariri</p>
+              </div>
+            </div>
+            <ul class="exp-list">
+              <li>Atendimento Help Desk presencial e remoto (AnyDesk) ao corpo clínico e administrativo, com foco em orientação clara, agilidade e continuidade operacional.</li>
+              <li>Suporte a computadores, impressoras, rede local e sistemas internos, incluindo apoio à disponibilidade do Wareline (HIS/ERP hospitalar).</li>
+              <li>Manutenção preventiva e corretiva e apoio à infraestrutura de TI em setores críticos, contribuindo para reduzir indisponibilidades na rotina hospitalar.</li>
+            </ul>
+            <div class="chip-row">
+              <span>Help Desk</span><span>AnyDesk</span><span>Redes locais</span><span>Wareline</span><span>Ambiente hospitalar</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projetos">
+      <div class="section-head" data-reveal>
+        <span class="section-num">03</span>
+        <div class="section-head-body">
+          <h2>Projetos &amp; software livre</h2>
+          <p>Dois produtos autorais self-hosted com identidade, documentação e arquitetura próprias — acompanhados de projetos públicos de engenharia web e análise de dados.</p>
+        </div>
+      </div>
+
+      <div class="featured-projects">
+        <article class="project-plate plate-alece" data-reveal style="--stagger: 0ms">
+          <div class="plate-top">
+            <div class="plate-brand">
+              <img src="./projetos/alece/assets/alece.svg" alt="Símbolo do ALECE" width="46" height="46" class="plate-logo" />
+              <div>
+                <span class="plate-kicker">FINANÇAS SELF-HOSTED · GPL-3.0-ONLY</span>
+                <h3>ALECE</h3>
+              </div>
+            </div>
+            <span class="plate-badge">Go · SQLite · Vue 3</span>
+          </div>
+
+          <p class="plate-desc">
+            Plataforma de gestão financeira pessoal e familiar feita para rodar localmente no seu computador ou servidor doméstico. Reúne contas, despesas previsíveis e imprevisíveis, faturas, reserva de emergência e objetivos com separação rigorosa entre posição, fluxo e simulação.
+          </p>
+
+          <dl class="plate-specs">
+            <div><dt>Execução</dt><dd>Windows, Linux, NAS/Docker</dd></div>
+            <div><dt>Núcleo</dt><dd>Go, SQLite, leitor Python sob demanda</dd></div>
+            <div><dt>Foco</dt><dd>Zero telemetria · Backup automático</dd></div>
+          </dl>
+
+          <div class="plate-actions">
+            <a class="plate-btn plate-btn-primary" href="./projetos/alece/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span>Site de apresentação</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a class="plate-btn" href="./projetos/alece/documentacao/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Ler documentação</span>
+            </a>
+            <a class="plate-btn plate-btn-subtle" href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span>Ver no GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="project-plate plate-cianita" data-reveal style="--stagger: 100ms">
+          <div class="plate-top">
+            <div class="plate-brand">
+              <img src="./projetos/cianita/assets/cianita-logo.svg" alt="Símbolo do Cianita" width="46" height="46" class="plate-logo" />
+              <div>
+                <span class="plate-kicker">COFRES &amp; CONHECIMENTO · AGPL-3.0-ONLY</span>
+                <h3>Cianita</h3>
+              </div>
+            </div>
+            <span class="plate-badge">Laravel 13 · Vue 3 · PostgreSQL</span>
+          </div>
+
+          <p class="plate-desc">
+            Plataforma livre e auto-hospedada para organizar notas Markdown, pastas e acervos privados em cofres individuais ou coletivos. Projetada para NAS e homelab com ACL por subárvore, histórico imutável de revisões, três modos de edição e cifra autenticada em repouso.
+          </p>
+
+          <dl class="plate-specs">
+            <div><dt>Execução</dt><dd>Docker Compose · ZimaOS · Lab local</dd></div>
+            <div><dt>Núcleo</dt><dd>PHP 8.4, PostgreSQL 17, Redis 7, CodeMirror 6</dd></div>
+            <div><dt>Segurança</dt><dd>AES-256-GCM · Journal transacional</dd></div>
+          </dl>
+
+          <div class="plate-actions">
+            <a class="plate-btn plate-btn-primary" href="./projetos/cianita/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span>Site de apresentação</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+            <a class="plate-btn" href="./projetos/cianita/documentacao/">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Ler documentação</span>
+            </a>
+            <a class="plate-btn plate-btn-subtle" href="https://github.com/caiotomaza/cianita" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span>Ver no GitHub</span>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="catalog-grid">
+        <article class="catalog-item" data-reveal style="--stagger: 0ms">
+          <div class="catalog-head">
+            <div class="catalog-title">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <h3>Clean Flow</h3>
+            </div>
+            <a href="https://github.com/caiotomaza/clean_flow" target="_blank" rel="noopener noreferrer" class="catalog-link">
+              <span>Ver repositório</span>
+              <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+          <p>Sistema web e mobile de gestão de resíduos sólidos para empresas de saneamento, com rastreamento completo em estações de tratamento, dashboards, relatórios e operação em campo.</p>
+          <div class="chip-row"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Redis</span><span>Nginx</span><span>Docker</span></div>
+        </article>
+
+        <article class="catalog-item" data-reveal style="--stagger: 80ms">
+          <div class="catalog-head">
+            <div class="catalog-title">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <h3>GovCert</h3>
+            </div>
+            <a href="https://github.com/caiotomaza/govcert" target="_blank" rel="noopener noreferrer" class="catalog-link">
+              <span>Ver repositório</span>
+              <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+          <p>Auditoria e governança do uso de IA generativa em órgãos públicos: captura e classifica interações, detecta risco de vazamento de dados sensíveis com mascaramento obrigatório e painel de evidências.</p>
+          <div class="chip-row"><span>Laravel 12</span><span>PHP 8.2</span><span>MySQL</span><span>Redis</span><span>Chrome MV3</span><span>Docker</span></div>
+        </article>
+
+        <article class="catalog-item" data-reveal style="--stagger: 0ms">
+          <div class="catalog-head">
+            <div class="catalog-title">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <h3>Flytics</h3>
+            </div>
+            <a href="https://github.com/caiotomaza/flytics" target="_blank" rel="noopener noreferrer" class="catalog-link">
+              <span>Ver repositório</span>
+              <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+          <p>Análise exploratória e machine learning em Python para previsão de atrasos e pontualidade de voos, combinando modelos de classificação/regressão, API de previsão e dashboard React.</p>
+          <div class="chip-row"><span>Python</span><span>Pandas</span><span>scikit-learn</span><span>XGBoost</span><span>LightGBM</span><span>React</span></div>
+        </article>
+
+        <article class="catalog-item" data-reveal style="--stagger: 80ms">
+          <div class="catalog-head">
+            <div class="catalog-title">
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <h3>Analysis Retina</h3>
+            </div>
+            <a href="https://github.com/caiotomaza/analysis_retina" target="_blank" rel="noopener noreferrer" class="catalog-link">
+              <span>Ver repositório</span>
+              <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+          <p>Estudo exploratório em Python aplicando visão computacional e aprendizado de máquina em imagens de retina, com finalidade estritamente acadêmica e experimental.</p>
+          <div class="chip-row"><span>Python</span><span>Visão Computacional</span><span>Machine Learning</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="competencias">
+      <div class="section-head" data-reveal>
+        <span class="section-num">04</span>
+        <div class="section-head-body">
+          <h2>Competências técnicas</h2>
+          <p>Base consolidada em operações de TI, governança de ativos, automação corporativa e construção de sistemas web e auto-hospedados.</p>
+        </div>
+      </div>
+
+      <div class="skills-index">
+        <div class="skill-group" data-reveal>
+          <h3>
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            Suporte, ITSM &amp; Gestão de Ativos
+          </h3>
+          <p>Service Desk N1/N2 · Atendimento presencial e remoto · Troubleshooting · ServiceNow · ManageEngine · AnyDesk · SLA · ITIL · ITSM · Escalonamentos · ITAM · nxt4insight · Urmobo UEM · Cloud4Mobile · Auditorias</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Microsoft 365, Automação &amp; Dados
+          </h3>
+          <p>SharePoint · Microsoft Lists · Microsoft Forms · Power Automate · Power BI · Azure AD · Outlook · Python (Pandas) · Google Colab · Excel · Google Sheets · Looker Studio · Google AppSheet</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            Sistemas, Infraestrutura &amp; Segurança
+          </h3>
+          <p>Windows · Linux (Fedora Server e Ubuntu Server) · Servidores · Samba/SMB · Rotinas de backup · Redes locais · Hardware, impressoras e scanners · Wareline (HIS/ERP) · LGPD · Controles de acesso · Compliance</p>
+        </div>
+        <div class="skill-group" data-reveal>
+          <h3>
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Desenvolvimento, Integrações &amp; Ágil
+          </h3>
+          <p>APIs REST · Go · PHP / Laravel · Python · Vue 3 · HTML · CSS · JavaScript · SQL (PostgreSQL, MySQL e SQLite) · Redis · Docker / Docker Compose · Scrum · Kanban</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="formacao">
+      <div class="section-head" data-reveal>
+        <span class="section-num">05</span>
+        <div class="section-head-body">
+          <h2>Formação &amp; certificações</h2>
+          <p>Base acadêmica em Sistemas de Informação e Redes de Computadores, reforçada por formação contínua em ITIL, segurança, qualidade, dados e governança.</p>
+        </div>
+      </div>
+
+      <div class="edu-cert-layout">
+        <div class="edu-col" data-reveal>
+          <div class="edu-block">
+            <span class="mono-kicker">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              GRADUAÇÃO
+            </span>
+            <h3>Bacharelado em Sistemas de Informação</h3>
+            <p class="edu-inst">Centro Universitário Paraíso</p>
+            <p class="edu-meta">7º semestre · Noturno · Previsão de conclusão: 2027</p>
+          </div>
+
+          <div class="edu-block">
+            <span class="mono-kicker">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              ENSINO TÉCNICO
+            </span>
+            <h3>Técnico em Redes de Computadores</h3>
+            <p class="edu-inst">EEEP Otília Correia Saraiva</p>
+            <p class="edu-meta">Concluído em 2022</p>
+          </div>
+
+          <div class="edu-block">
+            <span class="mono-kicker">
+              <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              IDIOMAS
+            </span>
+            <ul class="lang-list">
+              <li><strong>Português</strong><span>Nativo</span></li>
+              <li><strong>Inglês</strong><span>Intermediário · leitura técnica e documentação</span></li>
+              <li><strong>Espanhol</strong><span>Básico</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cert-col" data-reveal style="--stagger: 80ms">
+          <span class="mono-kicker">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            CURSOS E CERTIFICAÇÕES
+          </span>
+          <ul class="cert-list">
+            <li><span>ITIL – ITIL não é só para ITO, ITIL é para vida</span><em>Academia Stefanini · 2026</em></li>
+            <li><span>ISO 27001 – Segurança da Informação</span><em>Academia Stefanini · 2026</em></li>
+            <li><span>Sistema de Gestão da Qualidade ISO 9001</span><em>Academia Stefanini · 2026</em></li>
+            <li><span>Compliance</span><em>Academia Stefanini · 2026</em></li>
+            <li><span>IA e produtividade pessoal no serviço público</span><em>Enap · 2026</em></li>
+            <li><span>Big Data e Internet das Coisas</span><em>Academia Aegea · 2025</em></li>
+            <li><span>Segurança em Tecnologia da Informação</span><em>Fundação Bradesco · 2024</em></li>
+            <li><span>Fundamentos de TI: Software e Hardware</span><em>Fundação Bradesco · 2024</em></li>
+            <li><span>Introdução a Redes de Computadores</span><em>Fundação Bradesco · 2024</em></li>
+            <li><span>Programa de Segurança Digital</span><em>Academia Aegea · 2024</em></li>
+            <li><span>Colaboração Ágil e Facilitação</span><em>Academia Aegea · 2024</em></li>
+            <li><span>Lei Geral de Proteção de Dados (LGPD)</span><em>Bradesco (2023) · Aegea (2024) · Stefanini (2026)</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="contato">
+      <div class="section-head" data-reveal>
+        <span class="section-num">06</span>
+        <div class="section-head-body">
+          <h2>Contato direto</h2>
+          <p>Para oportunidades profissionais, troca técnica sobre infraestrutura ou contribuições nos projetos de software livre.</p>
+        </div>
+      </div>
+
+      <div class="contact-ledger" data-reveal>
+        <div class="contact-row">
+          <span class="contact-key">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            E-mail
+          </span>
+          <a class="contact-val" href="mailto:caiotomaza@gmail.com">caiotomaza@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy="caiotomaza@gmail.com">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar e-mail</span>
+          </button>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Telefone
+          </span>
+          <a class="contact-val" href="tel:+5588981675605">(88) 98167-5605</a>
+          <button class="copy-btn" type="button" data-copy="(88) 98167-5605">
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar número</span>
+          </button>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </span>
+          <a class="contact-val" href="https://linkedin.com/in/caiotomaza" target="_blank" rel="noopener noreferrer">linkedin.com/in/caiotomaza ↗</a>
+          <a class="copy-btn" href="https://linkedin.com/in/caiotomaza" target="_blank" rel="noopener noreferrer">
+            <span>Abrir perfil</span>
+            <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </span>
+          <a class="contact-val" href="https://github.com/caiotomaza" target="_blank" rel="noopener noreferrer">github.com/caiotomaza ↗</a>
+          <a class="copy-btn" href="https://github.com/caiotomaza" target="_blank" rel="noopener noreferrer">
+            <span>Ver repositórios</span>
+            <svg class="icon-xs icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-key">
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Currículo
+          </span>
+          <a class="contact-val" href="./assets/curriculo-caio-tomaz.pdf" download>curriculo-caio-tomaz.pdf</a>
+          <a class="copy-btn" href="./assets/curriculo-caio-tomaz.pdf" download>
+            <svg class="icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Baixar PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon wrap">
+    <div class="colophon-grid">
+      <div class="colophon-brand">
+        <img src="./favicon.svg" alt="" width="32" height="32" class="wordmark-icon" aria-hidden="true" />
+        <div>
+          <p class="colophon-name">Caio Tomaz Araújo Silva</p>
+          <p class="colophon-note">Barbalha, Ceará · Suporte Técnico, Sistemas, Automação e Software Livre</p>
+        </div>
+      </div>
+      <div class="colophon-links">
+        <a href="./projetos/alece/">ALECE</a>
+        <a href="./projetos/cianita/">Cianita</a>
+        <a href="https://github.com/caiotomaza" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/caiotomaza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+    <div class="colophon-bottom">
+      <span>© 2026 Caio Tomaz</span>
+      <span>Publicado estaticamente via GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
 </body>
 </html>
