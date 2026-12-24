@@ -24,25 +24,29 @@
 </head>
 <body>
   <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
   <header class="topbar" id="topo">
     <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="ALECE — início">
+      <a class="brand" href="./" aria-label="ALECE">
         <img src="./assets/alece.svg" alt="" width="34" height="34" class="brand-mark" />
         <span class="brand-name">ALECE</span>
       </a>
 
       <nav class="nav" id="alece-nav" aria-label="Navegação do ALECE" data-nav>
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#cenarios">Para quem é</a>
-        <a href="#recursos">Recursos</a>
-        <a href="#simulador">Simulador</a>
-        <a href="#telas">Interface</a>
+        <a href="#como-funciona" data-i18n="nav.how">Como funciona</a>
+        <a href="#cenarios" data-i18n="nav.who">Para quem é</a>
+        <a href="#recursos" data-i18n="nav.features">Recursos</a>
+        <a href="#simulador" data-i18n="nav.sim">Simulador</a>
+        <a href="#telas" data-i18n="nav.screens">Interface</a>
       </nav>
 
       <div class="topbar-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <button class="lang-btn" type="button" data-lang-toggle aria-label="Mudar idioma para Inglês (EN)" title="Mudar idioma para Inglês (EN)">
+          <svg class="ic-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-lang-code>PT</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" data-i18n-attr="aria-label:ui.theme_aria,title:ui.theme_aria" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
           <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
           <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
@@ -51,7 +55,7 @@
           <span>GitHub</span>
         </a>
         <a class="btn btn-primary btn-sm" href="./documentacao/">
-          <span>Documentação</span>
+          <span data-i18n="nav.docs">Documentação</span>
           <svg class="ic-xs ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
         <button class="menu-toggle" type="button" aria-controls="alece-nav" aria-expanded="false" aria-label="Abrir menu" data-menu-toggle>
@@ -62,95 +66,92 @@
   </header>
 
   <main id="conteudo">
-    <!-- Hero inspirado em alece.mp4 -->
     <section class="hero wrap">
       <div class="hero-copy">
         <div class="eyebrow-pill hero-anim" style="--d:0ms">
           <span class="dot" aria-hidden="true"></span>
-          <span>Software livre · GNU GPL-3.0-only · Go + SQLite + Vue 3</span>
+          <span data-i18n="hero.eyebrow">Software livre · GNU GPL-3.0-only · Go + SQLite + Vue 3</span>
         </div>
 
-        <h1 class="hero-anim" style="--d:70ms">
+        <h1 class="hero-anim" style="--d:70ms" data-i18n-html="hero.title">
           Controle financeiro.<br />
           Com <mark class="hl">seus dados</mark> na sua máquina.
         </h1>
 
-        <p class="hero-lead hero-anim" style="--d:140ms">
+        <p class="hero-lead hero-anim" style="--d:140ms" data-i18n="hero.lead">
           Quanto sobra depois de pagar tudo o que vence este mês? O ALECE reúne contas, despesas previsíveis e imprevisíveis, faturas, reserva de emergência e investimentos em um núcleo local, auditável e sem telemetria.
         </p>
 
         <div class="hero-cta hero-anim" style="--d:210ms">
           <a class="btn btn-primary" href="./documentacao/">
-            <span>Ver documentação</span>
+            <span data-i18n="hero.cta_docs">Ver documentação</span>
             <svg class="ic ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a class="btn btn-outline" href="#simulador">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8.01" y2="11"/><line x1="12" y1="11" x2="12.01" y2="11"/><line x1="16" y1="11" x2="16.01" y2="11"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
-            <span>Testar simulador</span>
+            <span data-i18n="hero.cta_sim">Testar simulador</span>
           </a>
         </div>
 
         <div class="hero-trust hero-anim" style="--d:280ms">
-          <span class="trust-badge">✓ Sem mensalidade</span>
-          <span class="trust-badge">✓ Sem nuvem obrigatória</span>
-          <span class="trust-badge">✓ Backup rotativo automático</span>
+          <span class="trust-badge" data-i18n="hero.trust1">✓ Sem mensalidade</span>
+          <span class="trust-badge" data-i18n="hero.trust2">✓ Sem nuvem obrigatória</span>
+          <span class="trust-badge" data-i18n="hero.trust3">✓ Backup rotativo automático</span>
         </div>
       </div>
 
-      <div class="hero-stage hero-anim" style="--d:160ms" aria-label="Prévia da interface real do ALECE">
+      <div class="hero-stage hero-anim" style="--d:160ms" aria-label="ALECE interface preview">
         <div class="stage-glow" aria-hidden="true"></div>
         <figure class="stage-desktop">
-          <img src="./assets/real-visao-geral-escura.webp" alt="Painel principal do ALECE com saldo em destaque verde, metas, planejamento e contas" loading="eager" />
+          <img src="./assets/real-visao-geral-escura.webp" alt="ALECE dashboard" loading="eager" />
         </figure>
         <figure class="stage-mobile float-slow">
-          <img src="./assets/painel-390.png" alt="Versão móvel responsiva do ALECE em tela de 390 px" loading="eager" />
+          <img src="./assets/painel-390.png" alt="ALECE mobile view" loading="eager" />
         </figure>
         <div class="stage-chip float-alt">
           <span class="chip-icon" aria-hidden="true">
             <svg class="ic-xs" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </span>
           <div>
-            <strong>100% Local</strong>
-            <span>SQLite + Go nativo</span>
+            <strong data-i18n="hero.chip_t">100% Local</strong>
+            <span data-i18n="hero.chip_s">SQLite + Go nativo</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Faixa de plataformas e stack -->
-    <section class="strip" aria-label="Plataformas e tecnologias">
+    <section class="strip" aria-label="Platforms and stack">
       <div class="wrap strip-inner">
         <span>Windows EXE</span>
         <span>Linux DEB · RPM · AppImage</span>
         <span>Docker &amp; ZimaOS</span>
         <span>Go + SQLite</span>
         <span>Vue 3 + TypeScript</span>
-        <span>Leitor Python sob demanda</span>
+        <span data-i18n="strip.py">Leitor Python sob demanda</span>
       </div>
     </section>
 
-    <!-- Como o ALECE funciona — 3 cards empilhados estilo alece.mp4 -->
     <section class="section wrap" id="como-funciona">
       <div class="section-head center" data-reveal>
-        <span class="kicker">• EXPLICADO</span>
-        <h2>Como o ALECE <span class="serif-accent">funciona</span></h2>
-        <p>Entenda a base do sistema em três passos diretos — sem contar o mesmo dinheiro duas vezes.</p>
+        <span class="kicker" data-i18n="how.kicker">• EXPLICADO</span>
+        <h2 data-i18n-html="how.title">Como o ALECE <span class="serif-accent">funciona</span></h2>
+        <p data-i18n="how.sub">Entenda a base do sistema em três passos diretos, sem contar o mesmo dinheiro duas vezes.</p>
       </div>
 
       <div class="steps-stack">
         <article class="step-card" data-reveal>
           <div class="step-copy">
             <span class="step-num">01</span>
-            <h3>Separe o que você <mark class="hl">tem hoje</mark> do que entrou no mês</h3>
-            <p>A renda explica de onde veio o recurso na competência; o saldo informa quanto está disponível agora. Se o salário já caiu na conta, ele não é somado uma segunda vez.</p>
+            <h3 data-i18n-html="how.s1_t">Separe o que você <mark class="hl">tem hoje</mark> do que entrou no mês</h3>
+            <p data-i18n="how.s1_d">A renda mostra de onde veio o recurso na competência; o saldo indica quanto está disponível agora. Se o salário já caiu na conta, ele não entra na soma uma segunda vez.</p>
           </div>
           <div class="step-visual">
             <div class="step-frame">
-              <img src="./assets/real-visao-geral-clara.webp" alt="Visão geral clara do saldo e competência no ALECE" loading="lazy" />
+              <img src="./assets/real-visao-geral-clara.webp" alt="ALECE light overview" loading="lazy" />
             </div>
             <div class="floating-badge fb-emerald float-alt">
-              <strong>Posição ≠ Fluxo</strong>
-              <span>Diferencia R$ 0,00 de conta não informada</span>
+              <strong data-i18n="how.s1_bt">Posição ≠ Fluxo</strong>
+              <span data-i18n="how.s1_bs">Diferencia R$ 0,00 de conta não informada</span>
             </div>
           </div>
         </article>
@@ -158,16 +159,16 @@
         <article class="step-card" data-reveal>
           <div class="step-copy">
             <span class="step-num">02</span>
-            <h3>Organize gastos por <mark class="hl">previsibilidade</mark> e finalidade</h3>
-            <p>Classifique cada saída entre Essencial, Estratégica ou Discricionária — previsível ou imprevisível. Compras no cartão e pagamento da fatura não duplicam o consumo.</p>
+            <h3 data-i18n-html="how.s2_t">Organize gastos por <mark class="hl">previsibilidade</mark> e finalidade</h3>
+            <p data-i18n="how.s2_d">Classifique cada saída entre Essencial, Estratégica ou Discricionária — previsível ou imprevisível. Compras no cartão e pagamento da fatura não duplicam o consumo.</p>
           </div>
           <div class="step-visual">
             <div class="step-frame">
-              <img src="./assets/real-despesas-escura.webp" alt="Despesas mensais por competência no ALECE" loading="lazy" />
+              <img src="./assets/real-despesas-escura.webp" alt="ALECE monthly expenses" loading="lazy" />
             </div>
             <div class="floating-badge fb-light float-slow">
-              <strong>Fatura sem duplicação</strong>
-              <span>Consumo e quitação tratados separadamente</span>
+              <strong data-i18n="how.s2_bt">Fatura sem duplicação</strong>
+              <span data-i18n="how.s2_bs">Consumo e quitação tratados separadamente</span>
             </div>
           </div>
         </article>
@@ -175,201 +176,175 @@
         <article class="step-card" data-reveal>
           <div class="step-copy">
             <span class="step-num">03</span>
-            <h3>Projete o livre e construa sua <mark class="hl">reserva</mark> com clareza</h3>
-            <p>Acompanhe a evolução acumulada dos investimentos, priorize objetivos e calcule sua reserva de emergência automaticamente a partir das despesas essenciais.</p>
+            <h3 data-i18n-html="how.s3_t">Projete o livre e construa sua <mark class="hl">reserva</mark> com clareza</h3>
+            <p data-i18n="how.s3_d">Acompanhe a evolução acumulada dos investimentos, priorize objetivos e calcule sua reserva de emergência automaticamente a partir das despesas essenciais.</p>
           </div>
           <div class="step-visual">
             <div class="step-frame">
-              <img src="./assets/real-investimentos-escura.webp" alt="Tela de investimentos e objetivos do ALECE" loading="lazy" />
+              <img src="./assets/real-investimentos-escura.webp" alt="ALECE investments and goals" loading="lazy" />
             </div>
             <div class="floating-badge fb-dark float-alt">
-              <strong>Meta padrão: 9 meses</strong>
-              <span>Calculada direto dos gastos essenciais</span>
+              <strong data-i18n="how.s3_bt">Meta padrão: 9 meses</strong>
+              <span data-i18n="how.s3_bs">Calculada direto dos gastos essenciais</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Vantagens por perfil — Abas segmentadas estilo alece.mp4 -->
     <section class="section wrap" id="cenarios">
       <div class="section-head center" data-reveal>
-        <span class="kicker">• PARA QUEM É</span>
-        <h2>Vantagens sob medida para</h2>
-        <div class="seg-tabs" role="tablist" aria-label="Perfis de uso do ALECE">
-          <button class="seg-tab is-active" role="tab" aria-selected="true" data-persona="individual" type="button">Uso individual</button>
-          <button class="seg-tab" role="tab" aria-selected="false" data-persona="familia" type="button">Família</button>
-          <button class="seg-tab" role="tab" aria-selected="false" data-persona="nas" type="button">NAS &amp; Docker</button>
+        <span class="kicker" data-i18n="who.kicker">• PARA QUEM É</span>
+        <h2 data-i18n="who.title">Vantagens sob medida para</h2>
+        <div class="seg-tabs" role="tablist" aria-label="ALECE usage profiles">
+          <button class="seg-tab is-active" role="tab" aria-selected="true" data-persona="individual" type="button" data-i18n="who.tab1">Uso individual</button>
+          <button class="seg-tab" role="tab" aria-selected="false" data-persona="familia" type="button" data-i18n="who.tab2">Família</button>
+          <button class="seg-tab" role="tab" aria-selected="false" data-persona="nas" type="button" data-i18n="who.tab3">NAS &amp; Docker</button>
         </div>
       </div>
 
       <div class="persona-grid" data-reveal>
         <div class="persona-media">
           <div class="persona-phone">
-            <img id="persona-img" src="./assets/painel-390.png" alt="Prévia do ALECE para uso individual" loading="lazy" />
+            <img id="persona-img" src="./assets/painel-390.png" alt="ALECE preview" loading="lazy" />
           </div>
         </div>
 
         <div class="persona-body">
-          <ol class="persona-list" id="persona-list">
-            <li>
-              <span class="p-idx">01</span>
-              <div>
-                <strong>Clareza mensal em segundos</strong>
-                <p>Abra o painel e veja imediatamente o saldo disponível, as pendências da competência e o valor livre projetado.</p>
-              </div>
-            </li>
-            <li>
-              <span class="p-idx">02</span>
-              <div>
-                <strong>Simulação sem sujar o histórico</strong>
-                <p>Teste compras parceladas ou imprevistos no simulador antes de assumir o compromisso no mundo real.</p>
-              </div>
-            </li>
-            <li>
-              <span class="p-idx">03</span>
-              <div>
-                <strong>Privacidade absoluta no desktop</strong>
-                <p>Sem conta em nuvem, sem login forçado e sem enviar extratos bancários para servidores de terceiros.</p>
-              </div>
-            </li>
-          </ol>
-
+          <ol class="persona-list" id="persona-list"></ol>
           <div class="persona-kpi">
-            <p id="persona-kpi-desc">Meta inicial sugerida para autonomia financeira, editável por perfil a qualquer momento.</p>
-            <strong id="persona-kpi-val">9 meses</strong>
+            <p id="persona-kpi-desc"></p>
+            <strong id="persona-kpi-val"></strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Bento Grid de Recursos — estilo alece.mp4 -->
     <section class="section wrap" id="recursos">
       <div class="section-head center" data-reveal>
-        <span class="kicker">• RECURSOS</span>
-        <h2>Finanças locais. <span class="serif-accent">Simplificadas.</span></h2>
-        <p>Tudo o que você precisa para acompanhar patrimônio, gastos e metas sem planilhas frágeis.</p>
+        <span class="kicker" data-i18n="feat.kicker">• RECURSOS</span>
+        <h2 data-i18n-html="feat.title">Finanças locais. <span class="serif-accent">Simplificadas.</span></h2>
+        <p data-i18n="feat.sub">Tudo o que você precisa para acompanhar patrimônio, gastos e metas sem planilhas frágeis.</p>
       </div>
 
       <div class="bento-grid">
         <article class="bento-card bento-sm" data-reveal>
-          <h3>Cadastro direto e acessível</h3>
-          <p>Rótulos permanentes, campos obrigatórios claros e confirmação antes de descartar alterações não salvas.</p>
+          <h3 data-i18n="feat.c1_t">Cadastro direto e acessível</h3>
+          <p data-i18n="feat.c1_d">Rótulos permanentes, campos obrigatórios claros e confirmação antes de descartar alterações não salvas.</p>
           <div class="bento-img-wrap">
-            <img src="./assets/despesa.png" alt="Formulário de cadastro de despesa do ALECE" loading="lazy" />
+            <img src="./assets/despesa.png" alt="ALECE expense form" loading="lazy" />
           </div>
         </article>
 
         <article class="bento-card bento-lg" data-reveal>
-          <h3>Instale onde você já trabalha</h3>
-          <p>O mesmo núcleo em Go + SQLite roda como app desktop no Windows e Linux ou como servidor contínuo na sua rede doméstica via Docker.</p>
+          <h3 data-i18n="feat.c2_t">Instale onde você já trabalha</h3>
+          <p data-i18n="feat.c2_d">O mesmo núcleo em Go + SQLite roda como app desktop no Windows e Linux ou como servidor contínuo na sua rede doméstica via Docker.</p>
           <div class="os-pills">
             <div class="os-pill">
               <span class="os-tag">Desktop</span>
               <strong>Windows</strong>
-              <span>EXE · ProgramData\ALECE</span>
+              <span>.exe</span>
             </div>
             <div class="os-pill">
               <span class="os-tag">Desktop / CLI</span>
               <strong>Linux</strong>
-              <span>DEB · RPM · AppImage</span>
+              <span>.AppImage</span>
             </div>
             <div class="os-pill">
-              <span class="os-tag">Servidor local</span>
-              <strong>NAS / ZimaOS</strong>
+              <span class="os-tag" data-i18n="feat.c2_nas">Servidor local</span>
+              <strong>NAS / Home Lab</strong>
               <span>Docker Compose</span>
             </div>
           </div>
           <div class="bento-code-strip">
             <code>docker compose up -d</code>
-            <span>Sem nuvem obrigatória · SQLite local</span>
+            <span data-i18n="feat.c2_strip">Sem nuvem obrigatória · SQLite local</span>
           </div>
         </article>
 
         <article class="bento-card bento-sm" data-reveal>
-          <h3>Backup rotativo e auditoria</h3>
-          <p>Cópias diárias automáticas mantidas em rotação de 3 dias, backup preventivo antes de restaurar e logs append-only.</p>
+          <h3 data-i18n="feat.c3_t">Backup rotativo e auditoria</h3>
+          <p data-i18n="feat.c3_d">Cópias diárias automáticas mantidas em rotação de 3 dias, backup preventivo antes de restaurar e logs append-only.</p>
           <div class="shield-box">
             <div class="shield-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
             </div>
             <ul class="shield-list">
-              <li><span>Retenção diária</span><strong>3 dias</strong></li>
-              <li><span>Antes de restaurar</span><strong>Backup prévio</strong></li>
-              <li><span>Padrão de log</span><code>AAAA-MM-DD-HH-MM.log</code></li>
+              <li><span data-i18n="feat.c3_r1k">Retenção diária</span><strong data-i18n="feat.c3_r1v">3 dias</strong></li>
+              <li><span data-i18n="feat.c3_r2k">Antes de restaurar</span><strong data-i18n="feat.c3_r2v">Backup prévio</strong></li>
+              <li><span data-i18n="feat.c3_r3k">Padrão de log</span><code>AAAA-MM-DD-HH-MM.log</code></li>
             </ul>
           </div>
         </article>
 
         <article class="bento-card bento-lg" data-reveal>
-          <h3>Seus dados nunca saem da rede</h3>
-          <p>Zero telemetria, zero anúncios, zero dependências externas para abrir o painel. A documentação explica cada regra de cálculo, rota e rotina de recuperação.</p>
+          <h3 data-i18n="feat.c4_t">Seus dados nunca saem da rede</h3>
+          <p data-i18n="feat.c4_d">Zero telemetria, zero anúncios e zero dependências externas para abrir o painel. A documentação detalha cada regra de cálculo, rota e rotina de recuperação.</p>
           <div class="bento-img-wrap bento-img-top">
-            <img src="./assets/real-visao-geral-clara.webp" alt="Visão geral local do ALECE sem dependências externas" loading="lazy" />
+            <img src="./assets/real-visao-geral-clara.webp" alt="ALECE local overview" loading="lazy" />
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Simulador interativo -->
     <section class="section wrap" id="simulador">
       <div class="section-head center" data-reveal>
-        <span class="kicker">• TESTE AGORA</span>
-        <h2>Simulador de <mark class="hl">projeção mensal</mark> e reserva</h2>
-        <p>Experimente exatamente a regra de cálculo usada pelo núcleo do ALECE diretamente no navegador.</p>
+        <span class="kicker" data-i18n="sim.kicker">• TESTE AGORA</span>
+        <h2 data-i18n-html="sim.title">Simulador de <mark class="hl">projeção mensal</mark> e reserva</h2>
+        <p data-i18n="sim.sub">Experimente a mesma regra de cálculo usada pelo núcleo do ALECE diretamente no navegador.</p>
       </div>
 
       <div class="sim-shell" data-reveal>
         <div class="sim-inputs">
           <div class="field">
-            <label for="sim-saldo">Saldo disponível hoje (R$)</label>
+            <label for="sim-saldo" data-i18n="sim.l_saldo">Saldo disponível hoje (R$)</label>
             <input id="sim-saldo" type="number" step="50" value="4800" />
           </div>
           <div class="field">
-            <label for="sim-pendencias">Pendências do mês (R$)</label>
+            <label for="sim-pendencias" data-i18n="sim.l_pend">Pendências do mês (R$)</label>
             <input id="sim-pendencias" type="number" step="50" value="1950" />
           </div>
           <div class="field">
-            <label for="sim-compra">Compra ou gasto simulado (R$)</label>
+            <label for="sim-compra" data-i18n="sim.l_compra">Compra ou gasto simulado (R$)</label>
             <input id="sim-compra" type="number" step="50" value="600" />
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="sim-essenciais">Essenciais/mês (R$)</label>
+              <label for="sim-essenciais" data-i18n="sim.l_ess">Essenciais/mês (R$)</label>
               <input id="sim-essenciais" type="number" step="50" value="2400" />
             </div>
             <div class="field">
-              <label for="sim-meses">Meta (meses)</label>
+              <label for="sim-meses" data-i18n="sim.l_meses">Meta (meses)</label>
               <input id="sim-meses" type="number" min="1" max="36" value="9" />
             </div>
           </div>
           <div class="field">
-            <label for="sim-reserva-atual">Reserva acumulada (R$)</label>
+            <label for="sim-reserva-atual" data-i18n="sim.l_res">Reserva acumulada (R$)</label>
             <input id="sim-reserva-atual" type="number" step="100" value="8500" />
           </div>
         </div>
 
         <div class="sim-results">
           <div class="sim-hero-card">
-            <span>Projeção livre (Saldo − Pendências)</span>
+            <span data-i18n="sim.o_proj">Projeção livre (Saldo − Pendências)</span>
             <strong class="num" id="out-projecao">R$ 2.850,00</strong>
-            <small>Valor disponível antes de simular novos gastos.</small>
+            <small data-i18n="sim.o_proj_s">Valor disponível antes de simular novos gastos.</small>
           </div>
           <div class="sim-mini-grid">
             <div class="sim-mini">
-              <span>Com simulação</span>
+              <span data-i18n="sim.o_sim">Com simulação</span>
               <strong class="num" id="out-simulado">R$ 2.250,00</strong>
-              <small>Após o gasto hipotético</small>
+              <small data-i18n="sim.o_sim_s">Após o gasto hipotético</small>
             </div>
             <div class="sim-mini">
-              <span>Meta da reserva</span>
+              <span data-i18n="sim.o_meta">Meta da reserva</span>
               <strong class="num" id="out-meta">R$ 21.600,00</strong>
               <small id="out-cobertura">Cobertura atual: 3,5 meses</small>
             </div>
           </div>
           <div class="sim-prog">
             <div class="sim-prog-head">
-              <span>Progresso da reserva</span>
+              <span data-i18n="sim.o_prog">Progresso da reserva</span>
               <strong class="num" id="out-pct">39,4%</strong>
             </div>
             <div class="prog-track" id="out-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39">
@@ -381,18 +356,17 @@
       </div>
     </section>
 
-    <!-- Carrossel de capturas reais — estilo alece.mp4 -->
     <section class="section wrap" id="telas">
       <div class="carousel-head" data-reveal>
         <div>
-          <span class="kicker">• INTERFACE REAL</span>
-          <h2>Um jeito mais calmo de olhar suas finanças</h2>
+          <span class="kicker" data-i18n="car.kicker">• INTERFACE REAL</span>
+          <h2 data-i18n="car.title">Um jeito mais calmo de olhar suas finanças</h2>
         </div>
         <div class="carousel-controls">
-          <button class="circle-btn" id="car-prev" type="button" aria-label="Tela anterior">
+          <button class="circle-btn" id="car-prev" type="button" data-i18n-attr="aria-label:car.prev" aria-label="Tela anterior">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
           </button>
-          <button class="circle-btn" id="car-next" type="button" aria-label="Próxima tela">
+          <button class="circle-btn" id="car-next" type="button" data-i18n-attr="aria-label:car.next" aria-label="Próxima tela">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </button>
         </div>
@@ -401,12 +375,12 @@
       <div class="carousel-stage" data-reveal>
         <figure class="carousel-figure">
           <div class="carousel-img-box">
-            <img id="car-img" src="./assets/real-visao-geral-clara.webp" alt="Visão geral clara do ALECE" loading="lazy" />
+            <img id="car-img" src="./assets/real-visao-geral-clara.webp" alt="ALECE" loading="lazy" />
           </div>
           <figcaption class="carousel-cap">
             <div>
-              <strong id="car-title">Visão geral (modo claro)</strong>
-              <p id="car-desc">Saldo disponível em destaque sólido verde, renda, despesas previsíveis, metas, planejamento e contas cadastradas.</p>
+              <strong id="car-title"></strong>
+              <p id="car-desc"></p>
             </div>
             <span class="car-counter num" id="car-counter">01 / 05</span>
           </figcaption>
@@ -415,22 +389,21 @@
       </div>
     </section>
 
-    <!-- Closing CTA -->
     <section class="closing wrap" data-reveal>
       <div class="closing-card">
         <div class="closing-copy">
-          <h2>Pronto para rodar o <mark class="hl">ALECE</mark> no seu ambiente?</h2>
-          <p>Leia o guia completo de arquitetura, regras de cálculo, instalação no Windows/Linux/Docker e rotinas de backup e restauração.</p>
+          <h2 data-i18n-html="close.title">Pronto para rodar o <mark class="hl">ALECE</mark> no seu ambiente?</h2>
+          <p data-i18n="close.sub">Leia o guia completo de arquitetura, regras de cálculo, instalação no Windows, Linux e Docker e rotinas de backup e restauração.</p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="./documentacao/">
-              <span>Abrir documentação</span>
+              <span data-i18n="close.btn_docs">Abrir documentação</span>
               <svg class="ic ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <a class="btn btn-outline" href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">Código no GitHub ↗</a>
+            <a class="btn btn-outline" href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer" data-i18n="close.btn_gh">Código no GitHub ↗</a>
           </div>
         </div>
         <div class="closing-visual">
-          <img src="./assets/real-backup-clara.webp" alt="Tela de backup e restauração do ALECE" loading="lazy" />
+          <img src="./assets/real-backup-clara.webp" alt="ALECE backup and restore" loading="lazy" />
         </div>
       </div>
     </section>
@@ -443,23 +416,23 @@
           <img src="./assets/alece.svg" alt="" width="28" height="28" />
           <strong>ALECE</strong>
         </div>
-        <p class="footer-sub">Gestão financeira pessoal e familiar, livre e auto-hospedada.</p>
+        <p class="footer-sub" data-i18n="ft.sub">Gestão financeira pessoal e familiar, livre e auto-hospedada.</p>
       </div>
       <div class="footer-cols">
         <div>
-          <h4>Produto</h4>
-          <a href="#como-funciona">Como funciona</a>
-          <a href="#cenarios">Para quem é</a>
-          <a href="#simulador">Simulador</a>
+          <h4 data-i18n="ft.c1">Produto</h4>
+          <a href="#como-funciona" data-i18n="nav.how">Como funciona</a>
+          <a href="#cenarios" data-i18n="nav.who">Para quem é</a>
+          <a href="#simulador" data-i18n="nav.sim">Simulador</a>
         </div>
         <div>
-          <h4>Documentação</h4>
-          <a href="./documentacao/#visao-geral">Visão geral</a>
-          <a href="./documentacao/#instalacao">Instalação</a>
-          <a href="./documentacao/#backup">Backup e restore</a>
+          <h4 data-i18n="ft.c2">Documentação</h4>
+          <a href="./documentacao/#visao-geral" data-i18n="ft.c2_1">Visão geral</a>
+          <a href="./documentacao/#instalacao" data-i18n="ft.c2_2">Instalação</a>
+          <a href="./documentacao/#backup" data-i18n="ft.c2_3">Backup e restore</a>
         </div>
         <div>
-          <h4>Código</h4>
+          <h4 data-i18n="ft.c3">Código</h4>
           <a href="https://github.com/caiotomaza/alece" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="./documentacao/#licenca">GPL-3.0-only</a>
         </div>
@@ -470,10 +443,12 @@
 
     <div class="footer-bottom">
       <span>© 2026 Caio Tomaz Araújo Silva</span>
-      <span>Software livre sob licença GNU GPL-3.0-only</span>
+      <span data-i18n="ft.lic">Software livre sob licença GNU GPL-3.0-only</span>
     </div>
   </footer>
 
+  <script src="../../assets/i18n.js"></script>
+  <script src="./i18n-alece.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>

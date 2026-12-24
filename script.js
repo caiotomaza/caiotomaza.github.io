@@ -8,9 +8,17 @@
   var masthead = document.getElementById("topo");
   var progressBar = document.getElementById("scroll-progress");
 
+  function currentLang() {
+    return (window.portfolioI18n && window.portfolioI18n.getLang()) || document.documentElement.getAttribute("data-lang") || "pt-BR";
+  }
+
+  function t(key, fallback) {
+    return window.portfolioI18n ? window.portfolioI18n.t(key, fallback) : fallback;
+  }
+
   function syncThemeUI(theme) {
     if (themeLabel) {
-      themeLabel.textContent = theme === "dark" ? "Claro" : "Escuro";
+      themeLabel.textContent = theme === "dark" ? t("ui.theme_light", "Claro") : t("ui.theme_dark", "Escuro");
     }
     var metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
@@ -36,13 +44,16 @@
     if (!nav || !menuBtn) return;
     nav.classList.remove("is-open");
     menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", t("ui.menu_open", "Abrir menu"));
     document.body.classList.remove("menu-open");
   }
 
   if (menuBtn && nav) {
-    menuBtn.addEventListener("click", function () {
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
       var open = nav.classList.toggle("is-open");
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      menuBtn.setAttribute("aria-label", open ? t("ui.menu_close", "Fechar menu") : t("ui.menu_open", "Abrir menu"));
       document.body.classList.toggle("menu-open", open);
     });
 
@@ -52,6 +63,10 @@
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") closeMenu();
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 820) closeMenu();
     });
   }
 
@@ -118,15 +133,42 @@
     });
   }
 
-  // Animated metric counters
+  // Animated metric counters (locale-aware)
   var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
   var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function formatCounterValue(val, format, el) {
+    var lang = currentLang();
+    var locale = lang === "en" ? "en-US" : "pt-BR";
+    var suffix = lang === "en"
+      ? (el.getAttribute("data-suffix-en") !== null ? el.getAttribute("data-suffix-en") : (el.getAttribute("data-suffix") || ""))
+      : (el.getAttribute("data-suffix") || "");
+    if (format === "int") {
+      return Math.round(val).toLocaleString(locale) + suffix;
+    }
+    if (format === "pct") {
+      return val.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+    }
+    return Math.round(val) + suffix;
+  }
+
+  function renderCountersStatic() {
+    counters.forEach(function (el) {
+      var target = parseFloat(el.getAttribute("data-count"));
+      var format = el.getAttribute("data-format");
+      if (!isNaN(target)) {
+        el.textContent = formatCounterValue(target, format, el);
+      }
+    });
+  }
 
   function animateCounter(el) {
     var target = parseFloat(el.getAttribute("data-count"));
     var format = el.getAttribute("data-format");
-    var suffix = el.getAttribute("data-suffix") || "";
-    if (isNaN(target) || reducedMotion) return;
+    if (isNaN(target) || reducedMotion) {
+      if (!isNaN(target)) el.textContent = formatCounterValue(target, format, el);
+      return;
+    }
 
     var duration = 900;
     var start = null;
@@ -134,15 +176,7 @@
       if (!start) start = ts;
       var progress = Math.min(1, (ts - start) / duration);
       var eased = 1 - Math.pow(1 - progress, 3);
-      var val = target * eased;
-
-      if (format === "int") {
-        el.textContent = Math.round(val).toLocaleString("pt-BR") + suffix;
-      } else if (format === "pct") {
-        el.textContent = val.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
-      } else {
-        el.textContent = Math.round(val) + suffix;
-      }
+      el.textContent = formatCounterValue(target * eased, format, el);
 
       if (progress < 1) {
         window.requestAnimationFrame(step);
@@ -165,7 +199,14 @@
     counters.forEach(function (c) {
       countObserver.observe(c);
     });
+  } else {
+    renderCountersStatic();
   }
+
+  window.addEventListener("site:langchange", function () {
+    syncThemeUI(root.getAttribute("data-theme") || "light");
+    renderCountersStatic();
+  });
 
   // Copy buttons in Contact with visual feedback
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
@@ -174,12 +215,13 @@
       if (!text || !navigator.clipboard) return;
       navigator.clipboard.writeText(text).then(function () {
         var label = btn.querySelector("span");
+        var key = label ? label.getAttribute("data-i18n") : null;
         var original = label ? label.textContent : btn.textContent;
         btn.classList.add("is-copied");
-        if (label) label.textContent = "Copiado!";
+        if (label) label.textContent = t("ui.copied", "Copiado!");
         window.setTimeout(function () {
           btn.classList.remove("is-copied");
-          if (label) label.textContent = original;
+          if (label) label.textContent = key ? t(key, original) : original;
         }, 1800);
       });
     });

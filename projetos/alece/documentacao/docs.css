@@ -123,14 +123,22 @@ button { font-family: inherit; }
 [data-theme="light"] .ic-sun { display: none; }
 [data-theme="dark"] .ic-moon { display: none; }
 
-.icon-btn {
-  width: 36px; height: 36px; border-radius: 8px;
+.icon-btn,
+.lang-btn {
+  height: 36px; border-radius: 8px;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; transition: border-color 0.18s ease;
 }
-.icon-btn:hover { border-color: var(--accent); }
+.icon-btn { width: 36px; }
+.lang-btn {
+  gap: 5px; padding: 0 9px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+}
+.icon-btn:hover,
+.lang-btn:hover { border-color: var(--accent); }
 .mobile-nav-btn { display: none; }
+body.sb-open { overflow: hidden; }
 
 /* Grid 3 colunas */
 .docs-shell {
@@ -416,6 +424,8 @@ tr:last-child td { border-bottom: 0; }
   .docs-toc { display: none; }
 }
 @media (max-width: 860px) {
+  .docs-topbar { padding: 0 12px; gap: 8px; }
+  .tb-left, .tb-right { gap: 6px; }
   .docs-shell { grid-template-columns: 1fr; }
   .mobile-nav-btn { display: inline-flex; }
   .tb-center { max-width: none; justify-content: flex-end; }
@@ -423,12 +433,21 @@ tr:last-child td { border-bottom: 0; }
   .search-trigger span, .search-trigger kbd { display: none; }
   .docs-sidebar {
     position: fixed; top: var(--topbar-h); left: 0; bottom: 0; z-index: 98;
-    width: min(290px, 84vw); transform: translateX(-100%);
+    width: min(300px, 86vw); transform: translateX(-100%);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   }
   .docs-sidebar.is-open { transform: translateX(0); }
-  .docs-main { padding: 26px 20px 64px; }
+  .sb-links a { padding: 10px 12px; min-height: 42px; display: flex; align-items: center; }
+  .docs-main { padding: 22px 16px 56px; }
+  .article-meta-bar { flex-wrap: wrap; gap: 10px; }
   .pager-nav { grid-template-columns: 1fr; }
   .pager-card.is-next { grid-column: auto; text-align: left; }
+}
+@media (max-width: 480px) {
+  .brand-sub { display: none; }
+  .docs-brand { font-size: 0.92rem; gap: 7px; }
+  .icon-btn, .search-trigger { width: 34px; height: 34px; max-width: 34px; }
+  .lang-btn { height: 34px; padding: 0 7px; font-size: 0.7rem; }
+  .tb-right { gap: 4px; }
 }
